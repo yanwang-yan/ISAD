@@ -9,6 +9,7 @@
 | 路径 | 内容 |
 | --- | --- |
 | [`html教材/`](html教材/) | 教材门户、章节正文及各章互动练习 |
+| [`html教材/project-packs.html`](html教材/project-packs.html) | 信息资源管理大类三套场景项目包（档案/政务、图书馆、竞争情报与流程自动化） |
 | [`pages/appendix.html`](pages/appendix.html) | 课程附录正文 |
 | [`pages/legacy/`](pages/legacy/) | 已归档的章节与附录旧网址跳转页 |
 | [`style.css`](style.css)、[`app.js`](app.js) | 全站样式与交互 |

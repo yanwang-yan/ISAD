@@ -25,32 +25,30 @@
   <aside class="side">
     <h4>第 7 章 目录</h4>
     <a href="#lead" class="cur">导语与学习目标</a>
-    <span class="navpart p1">第一部分　课程导学</span>
-    <a href="#theory">理论基石</a>
-    <a href="#ideo">课程思政</a>
+    <span class="navpart p1">课程导学</span>
     <a href="#casein">案例导入</a>
-    <span class="navpart p2">第二部分　课程内容</span>
+    <a href="#ideo">课程思政</a>
+    <a href="#theory">理论基石</a>
+    <span class="navpart p2">课程内容</span>
     <a href="#s71">7.1 业务逻辑节点</a>
     <a href="#s72">7.2 工作流嵌套</a>
     <a href="#s73">7.3 多 Agent 模式</a>
     <a href="#s74">7.4 选型</a>
     <a href="#s75">7.5 组合落地</a>
-    <span class="navpart p3">第三部分　拓展练习</span>
-    <a href="#kb">知识拓展与前沿</a>
-    <a href="#lit">↳ 前沿文献</a>
+    <span class="navpart p3">练习思考</span>
+    <a href="#lit">前沿文献</a>
     <a href="#exp">上机实验</a>
-    <span class="navpart p4">第四部分　本章小结</span>
+    <a href="#caseext">案例分析</a>
     <a href="#sum">本章小结</a>
-    <a href="#caseext">拓展案例 · 延伸思考</a>
   </aside>
 
   <main class="content">
     <h1>第 7 章　复杂工作流与多智能体系统</h1>
     <p class="progress-txt">当任务变复杂：用业务逻辑节点与多 Agent 协同攻坚。本章掌握选择器/批处理/循环/代码节点，理解工作流嵌套与多智能体分工。</p>
 
-    
 
-    <h2 class="part p1" id="lead">第一部分　课程导学</h2>
+
+    <h2 class="part p1" id="lead">课程导学</h2>
 
 <span class="mod mod-lead">导语 · 本章定位</span>
     <p>简单任务一个工作流搞定；复杂任务需要"逻辑分支 + 并行 + 协作"。本章是工程能力的分水岭——把庞大流程拆成可调试的模块（嵌套工作流），让多个专长 Agent 像团队一样分工（多 Agent）。这背后是业务流程管理与多智能体系统（MAS）的经典理论。</p>
@@ -62,33 +60,18 @@
       <div class="goal"><b>价值</b><br>培养模块化工程思维；培养精益求精的工匠精神；提升分析复杂问题的能力。</div>
     </div>
 
-            
-    
-      <h3 class="sec-h" id="theory">理论基石 · 信息系统分析与设计</h3>
-    <span class="mod mod-theory">理论 · 业务流程与工作流理论</span>
-    <p>BPMN（业务流程建模与标注，统一流程图形语言）；WfMC（工作流管理联盟参考模型：流程定义/引擎/客户端/互操作）；BPR（业务流程重组，根本性再设计）；Petri 网（并发、同步与资源竞争的严格建模）。</p>
-    <span class="mod mod-theory">理论 · 多智能体系统（MAS）协调理论</span>
-    <p>Agent = 角色（Role）+ 目标（Goal）+ 结构（Structure）；协调/协作/协商机制：黑板、合同网、市场机制；组织结构隐喻：将人类团队协作映射为 Agent 分工；与 BPM 映射：流程节点 ↔ Agent 职责。</p>
-    <span class="mod mod-theory">理论 ↔ 智能体能力 映射</span>
-    <div class="two">
-      <div class="card"><b>BPMN / WfMC</b> ↔ 工作流编排：节点、引擎、客户端与互操作</div>
-      <div class="card"><b>BPR</b> ↔ 用智能体重组端到端业务流程，而非仅自动化</div>
-      <div class="card"><b>Petri 网（并发/同步）</b> ↔ 多智能体并发执行与资源竞争建模</div>
-      <div class="card"><b>MAS 协调（合同网/协商）</b> ↔ 多智能体任务分配、出价与协商</div>
-      <div class="card"><b>组织结构隐喻</b> ↔ 父/子 Agent = 团队分工（角色+目标+结构）</div>
-    </div>
-    <p><b>映射解读：</b>单个智能体能力再强，面对“既有并行检索、又有条件审批、还要多角色校验”的复杂任务时也会顾此失彼。此时把人类组织的<b>分工协作（MAS）</b>和企业的<b>流程引擎（BPMN/Petri 网）</b>搬进工作流，就能让每个节点各司其职、有条不紊。</p>
-    <div class="callout tip">
-      💡 <b>场景案例 · “学术会议新闻采编流水线”的多智能体映射：</b><br>
-      • <b>组织结构隐喻</b>：设 1 个“主编 Agent（主管）”，下辖“资料搜集 Agent”“初稿撰写 Agent”“事实核查 Agent（监督者）”；<br>
-      • <b>BPMN 条件与并行（Petri 网同步）</b>：收到会议议程后，系统<b>并行</b>派发 3 个“资料搜集”批处理分支抓取嘉宾简介；全部汇合（同步）后再交给撰写节点；<br>
-      • <b>BPR 流程重组</b>：不是让人写完再让 AI 润色，而是直接让“核查 Agent”比对原文与初稿——若发现无出处数据，自动打回重做（闭环重试），把传统 2 小时的采编流程压缩到 3 分钟。
-    </div>
 
-          <div class="callout method" id="classicmap"><span class="m-tag">经典方法论对照 · 交互与架构</span><p>原版 ch12-13 的<b>顺序图/协作图</b>（刻画多智能体消息交互，H.4）、<b>SOLID/GoF</b>（指导 Agent 职责单一与可替换，H.5）、<b>面向服务设计</b>（"每个智能体 = 一个业务能力/微服务"，H.6）是理解多智能体编排的经典地基。把智能体互联网 IoA 拓扑画成协作图最直观。</p></div>
+
+      <h3 class="sec-h" id="casein">案例导入 · 多智能体协同故障调度</h3>
+      <div class="casebox">
+        <p><span class="tagx">案例 B1-05</span> <b>基于多智能体协同的故障调度新实践</b><br><span class="cunit">申报单位：中国移动通信集团福建有限公司</span></p>
+        <p>在“人工智能+”行动计划深入推进的背景下，中国移动福建公司将九天大模型能力深度融入通信网络运维体系，开创了AI 赋能传统基础设施智能化升级的创新范式。此举积极响应数字经济发展与数字中国建设战略，以人工智能驱动网络运维从自动化向认知化、自优化跃迁，加速构建以AI 为核心引擎的新质生产力，为通信行业数智化转型树立标杆，助力国家智能化基础设施体系高质量发展。面对日均4500 起故障任务，传统调度模式凸显三大结构性痛点：一是跨域调度定界定位能力不足，重复派单严重；二是传统调度流程依赖预定义、硬编码的传统集成方式，无法适应快速变化的网络环境；三是单故障需6 次通话、20 次信息查询。</p>
+        <p><b>导学解读 · 与本章的对接</b>：本章讲工作流编排，最怕的是“为了多智能体而多智能体”。本案例给出了一个可检验的判据：日均 4500 起故障、单故障需 6 次通话与 20 次信息查询——<b>复杂度与规模都已越过单点处理的能力边界</b>，才需要拆分专业智能体并协同。请重点看它的三层设计：PrefixSpan 序列挖掘 + 资源图谱做事件关联（相当于工作流中的条件分支依据）、业务 SLA 模型做优先级判定（相当于路由规则）、“事件调度控制模块”做调度大脑（相当于编排器）。定界定位时长由 40 分钟压缩至 20 分钟、首调准确率提升至 80%，正是工作流优化的直接收益，也是本章学习成果的可量化标尺。</p>
+
+      </div>
 
 <h3 class="sec-h" id="ideo">课程思政 · 价值引领</h3>
-    
+
 <!-- wxfig-inject -->
 <figure class="wxfig">
   <img src="../media/weixin/ch07_multiagent_arch.png" alt="ch07_multiagent_arch.png" loading="lazy">
@@ -133,7 +116,7 @@
     <div class="callout warn">🎓 清华软件学院 刘玉身团队《基于 AI 智能博弈的对战游戏程序设计》（全国教学案例大赛特等奖）：面向大一"程序设计基础"大作业，将"寻路·博弈对抗·智能检测"作为 AI 目标，"推动学生在大一就思考：如何让程序自己做决策"。</div>
     <p><b>本章映射：</b>多智能体系统像一支团队，恰是"团结协作"的算法写照。博弈对抗中的自主决策，正是多智能体"让程序自己做决策"的能力内核。</p>
 
-    
+
 <span class="mod mod-ideo">课程思政案例 · IMA 知识库</span>
 <div class="kbcase">
   <h4>复杂系统里的协同治理：多 Agent 也是"系统工程"</h4>
@@ -144,15 +127,51 @@
   <span class="src">来源：IMA 知识库《AI思政课》· 新质生产力与系统观念；习近平关于"新型举国体制"论述</span>
   <span class="think"><b>本章映射：</b>编排多 Agent 时，既要效率也要"可治理"——明确的角色分工、可审计的消息流、失败兜底，正对应国家治理中"全国一盘棋"的协同思维。</span>
 </div>
-      <h3 class="sec-h" id="casein">案例导入 · 多智能体协同故障调度</h3>
-      <div class="casebox">
-        <p><span class="tagx">案例 B1-05</span> <b>基于多智能体协同的故障调度新实践</b><br><span class="cunit">申报单位：中国移动通信集团福建有限公司</span></p>
-        <p>在“人工智能+”行动计划深入推进的背景下，中国移动福建公司将九天大模型能力深度融入通信网络运维体系，开创了AI 赋能传统基础设施智能化升级的创新范式。此举积极响应数字经济发展与数字中国建设战略，以人工智能驱动网络运维从自动化向认知化、自优化跃迁，加速构建以AI 为核心引擎的新质生产力，为通信行业数智化转型树立标杆，助力国家智能化基础设施体系高质量发展。面对日均4500 起故障任务，传统调度模式凸显三大结构性痛点：一是跨域调度定界定位能力不足，重复派单严重；二是传统调度流程依赖预定义、硬编码的传统集成方式，无法适应快速变化的网络环境；三是单故障需6 次通话、20 次信息查询。</p>
-        <p><b>导学解读 · 与本章的对接</b>：本章讲工作流编排，最怕的是“为了多智能体而多智能体”。本案例给出了一个可检验的判据：日均 4500 起故障、单故障需 6 次通话与 20 次信息查询——<b>复杂度与规模都已越过单点处理的能力边界</b>，才需要拆分专业智能体并协同。请重点看它的三层设计：PrefixSpan 序列挖掘 + 资源图谱做事件关联（相当于工作流中的条件分支依据）、业务 SLA 模型做优先级判定（相当于路由规则）、“事件调度控制模块”做调度大脑（相当于编排器）。定界定位时长由 40 分钟压缩至 20 分钟、首调准确率提升至 80%，正是工作流优化的直接收益，也是本章学习成果的可量化标尺。</p>
-        
-      </div>
 
-    <h2 class="part p2">第二部分　课程内容</h2>
+<h3 class="sec-h" id="theory">理论基石 · 信息系统分析与设计</h3>
+    <span class="mod mod-theory">理论 · 业务流程与工作流理论</span>
+    <p>BPMN（业务流程建模与标注，统一流程图形语言）；WfMC（工作流管理联盟参考模型：流程定义/引擎/客户端/互操作）；BPR（业务流程重组，根本性再设计）；Petri 网（并发、同步与资源竞争的严格建模）。</p>
+    <span class="mod mod-theory">理论 · 多智能体系统（MAS）协调理论</span>
+    <p>Agent = 角色（Role）+ 目标（Goal）+ 结构（Structure）；协调/协作/协商机制：黑板、合同网、市场机制；组织结构隐喻：将人类团队协作映射为 Agent 分工；与 BPM 映射：流程节点 ↔ Agent 职责。</p>
+    <span class="mod mod-theory">理论 ↔ 智能体能力 映射</span>
+    <div class="two">
+      <div class="card"><b>BPMN / WfMC</b> ↔ 工作流编排：节点、引擎、客户端与互操作</div>
+      <div class="card"><b>BPR</b> ↔ 用智能体重组端到端业务流程，而非仅自动化</div>
+      <div class="card"><b>Petri 网（并发/同步）</b> ↔ 多智能体并发执行与资源竞争建模</div>
+      <div class="card"><b>MAS 协调（合同网/协商）</b> ↔ 多智能体任务分配、出价与协商</div>
+      <div class="card"><b>组织结构隐喻</b> ↔ 父/子 Agent = 团队分工（角色+目标+结构）</div>
+    </div>
+    <p><b>映射解读：</b>单个智能体能力再强，面对“既有并行检索、又有条件审批、还要多角色校验”的复杂任务时也会顾此失彼。此时把人类组织的<b>分工协作（MAS）</b>和企业的<b>流程引擎（BPMN/Petri 网）</b>搬进工作流，就能让每个节点各司其职、有条不紊。</p>
+    <div class="callout tip">
+      💡 <b>场景案例 · “学术会议新闻采编流水线”的多智能体映射：</b><br>
+      • <b>组织结构隐喻</b>：设 1 个“主编 Agent（主管）”，下辖“资料搜集 Agent”“初稿撰写 Agent”“事实核查 Agent（监督者）”；<br>
+      • <b>BPMN 条件与并行（Petri 网同步）</b>：收到会议议程后，系统<b>并行</b>派发 3 个“资料搜集”批处理分支抓取嘉宾简介；全部汇合（同步）后再交给撰写节点；<br>
+      • <b>BPR 流程重组</b>：不是让人写完再让 AI 润色，而是直接让“核查 Agent”比对原文与初稿——若发现无出处数据，自动打回重做（闭环重试），把传统 2 小时的采编流程压缩到 3 分钟。
+    </div>
+
+          <div class="callout method" id="classicmap"><span class="m-tag">经典方法论对照 · 交互与架构</span><p>原版 ch12-13 的<b>顺序图/协作图</b>（刻画多智能体消息交互，H.4）、<b>SOLID/GoF</b>（指导 Agent 职责单一与可替换，H.5）、<b>面向服务设计</b>（"每个智能体 = 一个业务能力/微服务"，H.6）是理解多智能体编排的经典地基。把智能体互联网 IoA 拓扑画成协作图最直观。</p></div>
+
+<span class="mod mod-theory">章际映射 · 理论衔接与知识网络</span>
+<h4>上游承接：时序图是"一次调用"，工作流是"一部连续剧"</h4>
+<p>第 4 章的时序图回答"一次请求如何在组件间传递"；本章把视野放大到"多次请求、多类角色、跨时间的业务过程"。三个上游概念在这里升级：其一，第 3 章业务流程调研中画的业务流程图，本章升级为可执行的工作流定义——业务流程图描述"现实怎么运作"，工作流定义描述"系统怎么接管"；其二，第 4 章架构中的编排层组件，本章充实为具体的状态机与节点设计；其三，第 6 章的共享状态 <code>session_context</code>，本章成为跨节点传递信息的标准载体。补两个本章应展开的经典理论：<b>工作流参考模型（WfMC）</b>提出工作流引擎、过程定义工具、客户端应用、被调应用、管理与监控工具五个接口——今天的 Dify/n8n/Coze 工作流面板，正是这五个接口的产品化；<b>编排与协奏（Orchestration vs Choreography）</b>之辨：编排有中心指挥者（主 Agent 调度子 Agent），协奏无中心（各 Agent 按事件自主响应）。A 包用一个主管 Agent 编排检索与审核，是编排式；C 包"定时触发 → 采集 → 推送"各节点独立运行，更接近协奏式。选型的判断依据是失败责任：需要明确责任人时选编排，松耦合低风险时选协奏。</p>
+<h4>本章定位：把前六章的"零件"装配成"机器"</h4>
+<p>本章理论字数最少，却是全书能力的装配车间：需求（第 3 章）定义了流程要完成什么，架构（第 4 章）给出了节点之间的连接规范，知识库（第 5 章）供给检索节点，记忆（第 6 章）供给状态节点——本章把它们串成一条真正能跑、能出错、能恢复的流程。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>上游章节零件</th><th>本章装配方式</th><th>下游章节去向</th></tr></thead>
+    <tbody>
+      <tr><td>第 3 章 用例与异常分支</td><td>每个分支对应工作流一条路径</td><td>第 9 章 分流测试 T- 逐条覆盖</td></tr>
+      <tr><td>第 4 章 失效点 F- 清单</td><td>每个失效点设计回退/重试节点</td><td>第 9 章 上线检查清单核验</td></tr>
+      <tr><td>第 5 章 检索配置（top-k、过滤）</td><td>检索节点的参数直接引用</td><td>第 9 章 出处完整率统计</td></tr>
+      <tr><td>第 6 章 记忆变量 M-</td><td>写入共享状态，跨节点传递</td><td>第 9 章 数据生命周期检查</td></tr>
+      <tr><td>本章 工作流节点图 W-</td><td>—</td><td>第 8 章 界面事件映射 U- 的入口</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>C 包简报流水线最能体现"装配"意味：第 3 章需求说"每天早上 8 点给订阅者发行业简报"，拆成工作流后是 S0 定时触发 → S1 采集 → S2 去重 → S3 生成 → S4 推送五个状态。S1 的幂等键"URL+日期"来自第 3 章数据字典中对"条目唯一性"的定义；S3 生成调用的知识库来自第 5 章；S4 失败的补偿动作（撤回重发）来自第 4 章失效点 F- 的预设计；全程的会话状态由第 6 章的三分法约束（日志是情景记忆，行业规则是程序性记忆）。一条流程，四层上游——<b>工作流设计做得快不快，取决于上游文档做得全不全。</b></p>
+<div class="callout tip">💡 <b>实验衔接：</b>本章任务书要求"分流测试 ≥3 类输入"，这三类输入应与第 3 章用例图中的主流程、备选流、异常流一一对应——用例覆盖率就这样从纸面数字变成测试清单。</div>
+
+<h2 class="part p2">课程内容</h2>
       <h3 class="sec-h" id="s71">7.1　业务逻辑节点家族</h3>
     <ul>
       <li><b>选择器</b>：条件分支，常配合意图识别做分类，可用"否则"兜底，提升可靠性。</li>
@@ -162,81 +181,49 @@
       <li><b>变量聚合</b>：读取多路分支第一个"非空值"，避免未运行分支读空报错。</li>
     </ul>
 
-    
-    <div class="pptgrid" data-cnt="20">
-      <figure class="wxfig">
-  <img src="../media/coze/p251.jpg" alt="课件第 251 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p252.jpg" alt="课件第 252 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p254.jpg" alt="课件第 254 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p255.jpg" alt="课件第 255 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p256.jpg" alt="课件第 256 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p257.jpg" alt="课件第 257 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p258.jpg" alt="课件第 258 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p259.jpg" alt="课件第 259 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p262.jpg" alt="课件第 262 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p263.jpg" alt="课件第 263 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p269.jpg" alt="课件第 269 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p270.jpg" alt="课件第 270 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p271.jpg" alt="课件第 271 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p272.jpg" alt="课件第 272 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p273.jpg" alt="课件第 273 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p274.jpg" alt="课件第 274 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p275.jpg" alt="课件第 275 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p313.jpg" alt="课件第 313 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p314.jpg" alt="课件第 314 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p321.jpg" alt="课件第 321 页" loading="lazy">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s72">7.2　工作流嵌套：复杂业务的模块化</h3>
+
+
+<span class="mod mod-kb">拓展 · 四大 Agentic Workflow 模式</span>
+    <p>① 规划 Planning（任务分解）；② 工具使用 Tool Use（与外部资源动态交互）；③ 反思 Reflection（自评迭代纠错）；④ 组合 Compose（原子模式 + 人在环 + 分级自主权）。</p>
+
+<div class="termbox">
+  <h4>📌 复杂工作流与多智能体 · 核心术语</h4>
+  <ul>
+    <li><span class="term" data-def="将多个节点（插件/大模型/代码）按确定逻辑串联，实现可控、可复用的业务流程。">工作流编排</span></li>
+    <li><span class="term" data-def="可被主工作流嵌套调用的独立工作流，需发布后调用，利于分工与复用。">子工作流</span></li>
+    <li><span class="term" data-def="由多个分工明确的智能体协作完成复杂任务的组织形态，如规划者+执行者+评审者。">多智能体</span></li>
+    <li><span class="term" data-def="对无依赖的任务并行批量执行，适合大规模生成等场景。">批处理节点</span></li>
+    <li><span class="term" data-def="依据条件在多个分支间路由的工作流节点。">选择器</span></li>
+  </ul>
+</div>
+
+<span class="mod mod-kb">深度 · 工作流的状态机本质</span>
+<h4>专题：节点、边、条件与补偿</h4>
+<p>工作流不是“把节点连成一条线”，而是一个状态机：系统在每个节点处于某种状态，收到事件或满足条件下一步才迁移。理解这一点，才能处理三个真实问题。① <b>循环与终止</b>：反思型工作流会回到“重新检索”节点，必须设置最大轮次或收敛条件，否则陷入死循环；② <b>幂等性</b>：定时任务重试时，同一批数据不能重复入库或重复推送，需要用去重键保证“执行一次和执行十次结果相同”；③ <b>补偿</b>：流程走到第三步失败时，前两步已产生的副作用（工单、邮件、日志）如何回滚，需要预先定义补偿节点，而不是简单报错。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>状态 / 节点</th><th>进入条件</th><th>成功迁移</th><th>失败处理</th><th>幂等键</th></tr></thead>
+    <tbody>
+      <tr><td>S0 定时触发</td><td>每天 08:00</td><td>进入 S1 采集</td><td>记录失败并告警，不重复触发</td><td>日期</td></tr>
+      <tr><td>S1 采集</td><td>S0 完成</td><td>进入 S2 去重</td><td>换备用数据源</td><td>URL + 日期</td></tr>
+      <tr><td>S2 去重</td><td>采集成功</td><td>进入 S3 生成简报</td><td>空结果则跳过本期</td><td>内容哈希</td></tr>
+      <tr><td>S3 生成简报</td><td>去重完成</td><td>进入 S4 推送</td><td>最多重试 2 次，仍失败转人工</td><td>期号</td></tr>
+      <tr><td>S4 推送</td><td>简报通过校验</td><td>结束，归档日志</td><td>补偿：撤回已发通知并重生成</td><td>期号 + 接收人</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>C 包“竞争情报与流程自动化”最常见的 bug 是“早上收到两封相同简报”。按状态机复盘：定时任务因网络超时重试，S1 采集节点没有幂等键，同一批网页被抓两次；S3 生成时又各自生成一期，S4 推送两次。修复不是加一句“请勿重复”，而是在 S1 用“URL + 日期”做去重键、在 S4 用“期号 + 接收人”做推送幂等，并在状态图上标出重试路径。<b>能画出重试与补偿路径的流程图，才算真正的工程流程图</b>——第 7 章任务书要求“分流测试 ≥3 类输入”，其中一类应当是“失败后重试”。</p>
+<h3 class="sec-h" id="s72">7.2　工作流嵌套：复杂业务的模块化</h3>
     <p>将庞大工作流拆为单一职责子工作流，遵循模块化思想。主工作流负责任务"调度"与"整合"（如 multiplatform_copywriting：开始→嵌套子流→代码 JSON 转数组→循环→结束）；子工作流专注单项能力（generate_article / adapt_content / text2image），各 3~4 节点独立调试。<b>关键约束：只有已发布的工作流才能被主工作流嵌套调用。</b></p>
 
-    
-    <div class="pptgrid" data-cnt="1">
-      <figure class="wxfig">
-  <img src="../media/coze/p250.jpg" alt="课件第 250 页" loading="lazy">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s73">7.3　多 Agent 模式</h3>
+
+
+<span class="mod mod-kb">案例 · 生产级 Agentic Workflow</span>
+    <p>Claygent（网络扫描做潜客研究）；ServiceNow AI Agents（工单触发→知识库 RAG→生成处理建议，决策权留人类）。</p>
+    <div class="callout src">📚 来源：ima 知识库《智能体宇宙》。</div>
+<h3 class="sec-h" id="s73">7.3　多 Agent 模式</h3>
     <p><b>父 Agent</b>：调度中心，按各子 Agent"适用场景"分发，保留全局配置；不满足时回退父 Agent。<b>子 Agent A/B/C</b>：各具专长（订单/促销/人工），独立提示词与技能。<b>跳转机制</b>：输入满足某 Agent 触发条件即移交（如含"人工/投诉"跳转人工客服）。适用于智能客服、深度报告、虚拟公司等。</p>
     <div class="callout tip">
       💡 <b>多智能体两大经典工程范式对照（MetaGPT vs AutoGen）：</b><br>
@@ -244,44 +231,43 @@
       • <b>AutoGen（对话驱动协作，2023/2024）</b>：让可定制、可接工具的多个智能体通过彼此对话自主推进任务（早期代表为 <b>CAMEL</b> 角色扮演框架）。<b>选型原则</b>：步骤规范、容错要求高选 SOP 流水线；开放探索、需多方协商选对话驱动。
     </div>
 
-    
-    <div class="pptgrid" data-cnt="9">
-      <figure class="wxfig">
-  <img src="../media/coze/p316.jpg" alt="课件第 316 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p317.jpg" alt="课件第 317 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p318.jpg" alt="课件第 318 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p319.jpg" alt="课件第 319 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p320.jpg" alt="课件第 320 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p322.jpg" alt="课件第 322 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p323.jpg" alt="课件第 323 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p324.jpg" alt="课件第 324 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p325.jpg" alt="课件第 325 页" loading="lazy">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s74">7.4　多 Agent vs 工作流</h3>
+
+
+<span class="mod mod-kb">前沿 · 多智能体协作主流范式</span>
+    <p>① 单智能体自主循环（思考-规划-执行-反思）；② 角色扮演式对话（CAMEL）；③ 组织化工作流（MetaGPT、CrewAI）；④ 高级控制流（LangGraph，状态图支持循环/分支/人工）。选型：简单可预测→工作流；开放复杂→多智能体。</p>
+<h3 class="sec-h" id="s74">7.4　多 Agent vs 工作流</h3>
     <p>多 Agent：多个具决策能力的智能体动态交互，灵活、可自主规划，适合复杂开放问题，但调试复杂。工作流：执行预设固定流水线，可控、清晰、可视化易调试，适合流程明确、结果可预测的任务。</p>
 
-          <h3 class="sec-h" id="s75">7.5　代码节点与变量聚合实操</h3>
+
+<div class="casebox">
+  <h4>🧩 案例 · 电商客服多智能体协作</h4>
+  <ul>
+    <li><b>场景：</b>订单、促销、人工三条线由三个专业智能体分工，一个“主管 Agent”按问题类型派单——复杂业务拆给专家，而非塞进一个万能体。</li>
+    <li><b>编排：</b>用批处理节点并行生成 100 张商品文案；用选择器在‘能答/转人工’间路由——节点即总体设计的模块落地。</li>
+    <li><b>映射：</b>多智能体 = 现实里‘科室协作’的软件映射；本章把你从‘写提示词’升级到‘搭组织’。</li>
+  </ul>
+</div>
+
+<span class="mod mod-kb">深度 · 多智能体的四种失败模式</span>
+<h4>专题：为什么多 Agent 有时不如一个 Agent</h4>
+<p>多智能体不是越多越聪明。常见失败模式有四种：① <b>信息孤岛</b>——子 Agent 各自持有上下文，主管拿不到完整轨迹，导致重复提问或前后矛盾；② <b>职责重叠</b>——两个子 Agent 都认为对方会做某件事，结果谁都没做；③ <b>死亡螺旋</b>——子 Agent 互相否定、循环返工，消耗大量 token 却不收敛；④ <b>上下文污染</b>——一个子 Agent 的错误结论被当成事实传给下游，错误被逐级放大。对应对策分别是：统一共享状态与交接格式、在契约中写明唯一责任人、设定最大轮次与升级人工的阈值、对跨 Agent 传递的结论标注来源与置信度。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>失败模式</th><th>典型表现</th><th>对策</th><th>在课程案例中的落点</th></tr></thead>
+    <tbody>
+      <tr><td>信息孤岛</td><td>主管重复问用户已答过的问题</td><td>共享会话状态，交接带结构化摘要</td><td>B 包“查书 Agent → 转人工”必须带上下文工单</td></tr>
+      <tr><td>职责重叠</td><td>权限检查无人执行</td><td>RACI 式职责表，唯一责任人</td><td>A 包鉴权固定由“权限网关”组件承担</td></tr>
+      <tr><td>死亡螺旋</td><td>两个 Agent 反复互相纠错</td><td>最大轮次 3，超限转人工</td><td>C 包简报校验失败两次即停</td></tr>
+      <tr><td>上下文污染</td><td>错误年份被下游当事实</td><td>传递时附来源与置信度，低置信不采信</td><td>流行语案例中的年份必须来自检索片段</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>学生搭 B 包多 Agent 时常设“查书 Agent + 推荐 Agent + 人工 Agent”，结果用户说了“我在找知识组织方面的书”，推荐 Agent 又问一遍需求——典型信息孤岛。改造方法：定义一个共享状态对象 <code>session_context</code>，查书 Agent 写入“已识别主题=知识组织、文献类型=图书”，推荐与人工 Agent 直接读取，不再重复提问；转人工时把该对象连同对话摘要一起写进工单。<b>多 Agent 协作的本质不是“多几个角色”，而是“定义清楚交接什么”</b>——这与第 3 章 RTM、第 9 章追踪矩阵是同一种工程思维：凡交接，必有编号与格式。</p>
+<h3 class="sec-h" id="s75">7.5　代码节点与变量聚合实操</h3>
     <p>代码节点输入/输出：所有上游数据封装在 params（如 const city = params['city']）；输出必须对象返回（即使单值）。能力：数据转换、计算、调外部 API。变量聚合"取首个非空"避免分支不确定性报错。组合案例：合同金额审查 = 读取→解析(大模型,Object)→代码(Python审查)→报告；知识问答 = 联网/头条/大模型三路并行，变量聚合按优先级取首非空。</p>
 
-    
+
     <div class="pptgrid" data-cnt="8">
       <figure class="wxfig">
   <img src="../media/coze/p253.jpg" alt="课件第 253 页" loading="lazy">
@@ -309,40 +295,10 @@
 </figure>
     </div>
 
-      
 
-    
-    <h2 class="part p3">第三部分　拓展练习</h2>
-      <h3 class="sec-h" id="kb">知识拓展与前沿</h3>
-    <span class="mod mod-kb">拓展 · 四大 Agentic Workflow 模式</span>
-    <p>① 规划 Planning（任务分解）；② 工具使用 Tool Use（与外部资源动态交互）；③ 反思 Reflection（自评迭代纠错）；④ 组合 Compose（原子模式 + 人在环 + 分级自主权）。</p>
-    <span class="mod mod-kb">前沿 · 多智能体协作主流范式</span>
-    <p>① 单智能体自主循环（思考-规划-执行-反思）；② 角色扮演式对话（CAMEL）；③ 组织化工作流（MetaGPT、CrewAI）；④ 高级控制流（LangGraph，状态图支持循环/分支/人工）。选型：简单可预测→工作流；开放复杂→多智能体。</p>
-    <span class="mod mod-kb">案例 · 生产级 Agentic Workflow</span>
-    <p>Claygent（网络扫描做潜客研究）；ServiceNow AI Agents（工单触发→知识库 RAG→生成处理建议，决策权留人类）。</p>
-    <div class="callout src">📚 来源：ima 知识库《智能体宇宙》。</div>
 
-    
-<div class="termbox">
-  <h4>📌 复杂工作流与多智能体 · 核心术语</h4>
-  <ul>
-    <li><span class="term" data-def="将多个节点（插件/大模型/代码）按确定逻辑串联，实现可控、可复用的业务流程。">工作流编排</span></li>
-    <li><span class="term" data-def="可被主工作流嵌套调用的独立工作流，需发布后调用，利于分工与复用。">子工作流</span></li>
-    <li><span class="term" data-def="由多个分工明确的智能体协作完成复杂任务的组织形态，如规划者+执行者+评审者。">多智能体</span></li>
-    <li><span class="term" data-def="对无依赖的任务并行批量执行，适合大规模生成等场景。">批处理节点</span></li>
-    <li><span class="term" data-def="依据条件在多个分支间路由的工作流节点。">选择器</span></li>
-  </ul>
-</div>
 
-<div class="casebox">
-  <h4>🧩 案例 · 电商客服多智能体协作</h4>
-  <ul>
-    <li><b>场景：</b>订单、促销、人工三条线由三个专业智能体分工，一个“主管 Agent”按问题类型派单——复杂业务拆给专家，而非塞进一个万能体。</li>
-    <li><b>编排：</b>用批处理节点并行生成 100 张商品文案；用选择器在‘能答/转人工’间路由——节点即总体设计的模块落地。</li>
-    <li><b>映射：</b>多智能体 = 现实里‘科室协作’的软件映射；本章把你从‘写提示词’升级到‘搭组织’。</li>
-  </ul>
-</div>
-
+    <h2 class="part p3">练习思考</h2>
 <span class="mod mod-kb" id="lit">前沿文献 · 近三年精选（2023–2026）</span>
     <p>以下文献反映本章主题在智能体时代的最新进展，供学有余力的同学延伸阅读（链接指向原文/预印本）。</p>
           <div class="callout src">🎓 <b>学界观点</b>：储节旺等（2025）与付芸等（2024）解构了智慧图书馆与情报智能体的能力框架；刘细文等（2024）指出情报智能体正成为面向“十五五”的科技情报工作新范式；蒲云强等（2026）、吴田等（2026）构建了面向科研与科技战略情报的多智能体协同系统。这恰是本章“多智能体 = 组织化工作流”在本专业领域的学界注脚。</div>
@@ -363,54 +319,61 @@
         <div class="lit-meta">Li et al., 2023, NeurIPS 2023 (arXiv:2303.17760)</div>
         <div class="lit-note">首个角色扮演多智能体协作框架</div></li>
 
-      <li><a href="https://scholar.google.com/scholar?q=Chain-of-Agents+Large+Language+Models+Collaborating+on+Long-Context+Tasks" target="_blank" rel="noopener">Chain-of-Agents：LLM 在长上下文任务上的协作（Chain-of-Agents: Large Language Models Collaborating on Long-Context Tasks）</a>
+      <li><a href="https://arxiv.org/abs/2406.02818" target="_blank" rel="noopener">Chain-of-Agents：LLM 在长上下文任务上的协作（Chain-of-Agents: Large Language Models Collaborating on Long-Context Tasks）</a>
         <div class="lit-meta">Google Research, 2024, arXiv</div>
         <div class="lit-note">链式推理缓解长文本“中段遗失”</div></li>
 
-          <li><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E6%99%BA%E8%83%BD%E4%BD%93%E5%9C%A8%E6%99%BA%E6%85%A7%E5%9B%BE%E4%B9%A6%E9%A6%86%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8%EF%BC%9A%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%9C%BA%E6%99%AF" target="_blank" rel="noopener">智能体在智慧图书馆中的应用：框架与场景</a>
+          <li><a href="https://www.lis.ac.cn/CN/10.13266/j.issn.0252-3116.2026.23.001" target="_blank" rel="noopener">智能体在智慧图书馆中的应用：框架与场景</a>
         <div class="lit-meta">储节旺, 等. 智能体在智慧图书馆中的应用：框架与场景[J]. 图书情报工作, 2025, 69(14): 3-13.</div>
         <div class="lit-note">给出图书馆智能体的能力框架与典型场景，对应多智能体协作</div></li>
 
-      <li><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E9%9D%A2%E5%90%91%E7%A7%91%E7%A0%94%E6%83%85%E6%8A%A5%E5%88%86%E6%9E%90%E7%9A%84%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E5%90%8C%E6%A8%A1%E5%9E%8B" target="_blank" rel="noopener">面向科研情报分析的多智能体协同模型</a>
+      <li><a href="https://journals.istic.ac.cn/dlf/ch/reader/view_abstract.aspx?file_no=202602007" target="_blank" rel="noopener">面向科研情报分析的多智能体协同模型</a>
         <div class="lit-meta">吴田, 等. 面向科研情报分析的多智能体协同模型[J]. 图书情报工作, 2026, 70(10): 1-12.</div>
         <div class="lit-note">角色化多智能体协同完成复杂情报任务，呼应 MetaGPT/CrewAI</div></li>
 
-      <li><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E9%9D%A2%E5%90%91%E7%A7%91%E6%8A%80%E6%88%98%E7%95%A5%E6%83%85%E6%8A%A5%E5%88%86%E6%9E%90%E7%9A%84%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E5%90%8C%E7%B3%BB%E7%BB%9F%E7%A0%94%E7%A9%B6" target="_blank" rel="noopener">面向科技战略情报分析的多智能体协同系统研究</a>
+      <li><a href="https://www.lis.ac.cn/CN/10.13266/j.issn.0252-3116.2026.11.010" target="_blank" rel="noopener">面向科技战略情报分析的多智能体协同系统研究</a>
         <div class="lit-meta">蒲云强, 等. 面向科技战略情报分析的多智能体协同系统研究[J]. 情报理论与实践, 2026, 49(3): 40-52.</div>
         <div class="lit-note">多智能体分工 + 控制流，对应本章工作流与多智能体范式</div></li>
 
-      <li><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E6%83%85%E6%8A%A5%E6%99%BA%E8%83%BD%E4%BD%93%E6%8A%80%E6%9C%AF%E8%A7%A3%E6%9E%84%E4%B8%8E%E8%83%BD%E5%8A%9B%E6%A1%86%E6%9E%B6" target="_blank" rel="noopener">情报智能体技术解构与能力框架</a>
+      <li><a href="https://www.lis.ac.cn/CN/10.13266/j.issn.0252-3116.2025.01.001" target="_blank" rel="noopener">情报智能体技术解构与能力框架</a>
         <div class="lit-meta">付芸, 等. 情报智能体技术解构与能力框架[J]. 图书情报工作, 2024, 68(20): 1-11.</div>
         <div class="lit-note">对情报智能体的能力组件做拆解，对应智能体能力建模</div></li>
 
-      <li><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E6%83%85%E6%8A%A5%E6%99%BA%E8%83%BD%E4%BD%93%EF%BC%9A%E9%9D%A2%E5%90%91%E5%8D%81%E4%BA%94%E4%BA%94%E7%9A%84%E7%A7%91%E6%8A%80%E6%83%85%E6%8A%A5%E5%B7%A5%E4%BD%9C%E6%96%B0%E8%8C%83%E5%BC%8F" target="_blank" rel="noopener">情报智能体：面向十五五的科技情报工作新范式</a>
+      <li><a href="http://dtjc.gdinfo.net/reportFront/getIssueeditDetail.htm?controlType=&issueidDetail=36599&periodUuid=ef0de8a234d122f81f00e713e0bb4a24" target="_blank" rel="noopener">情报智能体：面向十五五的科技情报工作新范式</a>
         <div class="lit-meta">刘细文, 等. 情报智能体：面向十五五的科技情报工作新范式[J]. 农业图书情报学报, 2024, 36(12): 1-12.</div>
         <div class="lit-note">提出情报智能体作为十五五科技情报新范式，呼应课程战略视角</div></li>
 
     </ul>
         <div class="callout tip">💡 <b>软考/职业考点</b>：本章对应软考高项「项目整合管理 / 制定项目管理计划」「进度管理」与 CISA「运营(D4)」。复杂工作流离不开“计划 + 监控”。</div>
 
-      <!-- 本章学习方法 -->
-    <div class="callout method">
-      <span class="m-tag">本章学习方法 · 结对编程 / 角色扮演法（Pair & Role Play）</span>
-      <p><b>核心理念：</b>让两个「角色」(如架构师 + 审查员)互相质疑，或你与 AI 结对，能在协作中暴露盲区——比独自闷头写更稳。</p>
-      <p><b>四步/要点：</b>① 分角色设定设计者与质疑者两类视角　② 出方案设计者给出架构 / 流程方案　③ 挑漏洞质疑者从边界 / 异常处发难　④ 迭代收敛据反馈修订，直至双方认可</p>
-      <p><b>与录屏结合：</b>录屏时，扮演「主管 Agent」给两个子 Agent 派活，演示「角色分工如何提升复杂任务质量」。</p>
-    </div>
 
-              <!-- G3. 知识巩固与提高 -->
-    <h3 class="sec-h" id="review">知识巩固与提高</h3>
+
+<!-- AGENT-LIT-INJECT -->
+    <span class="mod mod-kb">📚 智能体工程必读文献 · 工程层 · 多智能体框架（AutoGen）</span>
+    <ul class="lit-list">
+      <li>
+        <a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener">Wu et al.《AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation》(COLM 2024)</a>
+        <div class="lit-meta">arXiv:2308.08155 · DOI https://doi.org/10.48550/arXiv.2308.08155</div>
+        <div class="lit-note">多智能体对话框架，第7章“多智能体协作”的工业级参考</div>
+      </li>
+    </ul>
+<!-- /AGENT-LIT-INJECT -->
+
 
 <h3 class="sec-h" id="exp">上机实验 · 构建复杂工作流或多 Agent 系统</h3>
     <div class="labtask">
-      <h3>📋 实验任务书</h3>
-      <p><b>目标：</b>实现一个复杂工作流或多 Agent 原型，体现模块化与协同。</p>
-      <p><b>环境：</b>任一支持流程编排或多智能体协作的工具；也可用流程图和角色模拟完成概念验证。</p>
-      <p><b>步骤：</b>① 代码节点+变量聚合实现业务逻辑；② 或改造成主/子工作流嵌套；③ 进阶搭多 Agent（父+2~3 子）；④ 测试分流与协同。</p>
-      <p><b>交付物：</b>架构图 + 代码节点逻辑说明 + 分流测试记录（≥3 类输入）。</p>
-      <p><b>评分点：</b>逻辑正确性(30%) · 模块化(25%) · 多Agent/嵌套(25%) · 测试记录(20%)。</p>
-    </div>
+  <h3>📋 实验任务书（平台无关版）</h3>
+  <p><b>项目编号：</b>W- / T-&lt;学号后三位&gt; · <b>上游输入：</b>第 4 章架构、第 5 章知识库、第 6 章记忆 · <b>本章输出：</b>工作流节点图 W- + 分流测试 T-（交第 8 章）</p>
+  <p><b>目标：</b>把前期能力编排成有分支、有回退的工作流，并用多类输入验证协同逻辑。</p>
+  <p><b>环境：</b>平台型、框架型、本地脚本或纸笔概念验证任选，只需提供等价能力证据；不要求特定平台账号、截图或发布渠道。</p>
+  <p><b>步骤：</b>① 画节点图 W-（含分支与失败回退路径）；② 设计 ≥3 类输入做分流测试 T-；③ 用个人数据中的异常记录触发失败分支并验证回退；④ 说明主 / 子流程拆分或角色分工；⑤ 记录一次 AI 生成流程缺少回退节点的修正。</p>
+  <p><b>交付物：</b>W- 节点图 + T- 分流测试记录（≥3 类输入）+ 失败回退验证 + 修正记录。</p>
+  <p><b>评分点（九章统一口径）：</b>能力实现 40（流程逻辑 15 · 模块化与协同 15 · 分流测试 10） · 过程证据 25（首次失败、参数/版本痕迹、原始运行记录、纠错记录） · 跨章衔接 20（复用上游编号与数据、输出可交接） · 合规与披露 15（权限边界、出处、AI 使用披露）。不及格红线见 <a href="lab-redesign.html">实验体系重构</a> 第四节。</p>
+</div>
+
     <h3 class="sec-h" id="labexp">🛠 分步操作 · 构建复杂工作流或多 Agent 系统</h3>
+<div class="callout tip">💡 <b>平台说明：</b>以下分步操作只是<b>某一种工具上的示例路径</b>，用于建立操作直觉，不是必选环境或评分依据。用其他智能体平台、框架、本地脚本，甚至纸笔流程图完成同等能力证据，均可达成同一实验目标。评分以本节上方“平台无关版任务书”为准。</div>
+
     <span class="mod mod-lab">动手 · 分步操作</span>
     <ol>
       <li>用代码节点 + 变量聚合，为项目实现一段结构化业务逻辑（如合同/表单审查）。</li>
@@ -422,24 +385,7 @@
       <summary>📝 代码节点输出规范</summary>
       <p>// 所有上游数据在 params 中<br>const city = params['city'];<br>// 输出必须封装为对象<br>return { result: processed, ok: true };<br>// 否则工作流无法读取返回值</p>
     </details>
-<h3 class="exp-h">🔬 扩展实验（选做 2–3 项，巩固本章学法）</h3>
-    <div class="expext">
-      <h4>扩展实验 1 · A2A 协议<span class="tag">协作</span></h4>
-      <p><b>任务：</b>实现一个 Agent 间消息传递，对比「单 Agent 硬扛 vs 多 Agent 协作」。</p>
-      <p><b>交付：</b>录屏讲清 A2A 价值，给出协作拓扑。</p>
-    </div>
-    <div class="expext">
-      <h4>扩展实验 2 · 层级 vs 对等<span class="tag">架构</span></h4>
-      <p><b>任务：</b>同一任务分别用「主管-下属」层级与「平级协商」实现对等。</p>
-      <p><b>交付：</b>录屏对比优劣，给出选型建议。</p>
-    </div>
-    <div class="expext">
-      <h4>扩展实验 3 · 监督者模式<span class="tag">治理</span></h4>
-      <p><b>任务：</b>加一个「监督 Agent」做质量把关。</p>
-      <p><b>交付：</b>费曼式讲清「为何复杂系统需要监督者」，录屏演示。</p>
-    </div>
-
-    <h3 class="exp-h">🏛️ 名校对标进阶实验（选做，含操作要点与范例）</h3>
+<h3 class="exp-h">🏛️ 名校对标进阶实验（选做，含操作要点与范例）</h3>
     <div class="expext">
       <h4>进阶实验 · 敏捷迭代看板与工作流故障注入<span class="tag">Berkeley CS169 · CMU 17-313</span></h4>
       <p><b>目标：</b>将复杂工作流/多智能体开发纳入敏捷工程迭代，并验证系统在外部节点异常时的容错能力。</p>
@@ -454,8 +400,28 @@
       </details>
     </div>
 
-<h2 class="part p4">第四部分　本章小结</h2>
-      <h3 class="sec-h" id="sum">本章小结</h3>
+      <h3 class="sec-h" id="caseext">案例分析 · AgentOS 集群与联邦协同</h3>
+      <div class="casebox">
+        <p><span class="tagx">案例 B7-06</span> <b>多智能体集群与联邦协同平台</b><br><span class="cunit">申报单位：中国电信股份有限公司研究院</span></p>
+        <p>电信研究院面向复杂任务协同合作场景，研发“AgentOS”多智能体集群与“AgentFed”联邦协同平台。目前，单一智能体能力边界受限，无法独立完成长流程、多角色、跨系统参与的复杂任务，并且在实现多人、多机器协同时，存在上下文割裂，任务接续困难、协作效率低下的问题。为解决上述问题，平台采用端云协同架构设计：通过AgentOS 构建本地智能体运行底座，提供任务规划、流程路由、指令执行、工具调用、工作流记忆及集群协同全链路能力；通过AgentFed 打造云端联邦协同层，实现跨设备、跨用户上下文与工作空间安全共享。</p>
+        <p><b>看点</b>：AgentOS 用 Plan-Route-Action 三层编排把“规划—路由—执行”拆开，AgentFed 则解决跨设备、跨用户的上下文接续。前者是工作流引擎的骨架，后者是协作记忆的载体。</p>
+      <p><b>🔗 与本章理论的关联：</b>① 「集群与联邦」对应 <b>7.3 多 Agent 模式</b>从组内协作到跨域联邦的扩展——每个智能体既是执行者又是服务节点；② 「任务路由与分级派发」即 <b>7.1 业务逻辑节点家族</b>（意图识别 + 选择器）在平台层的规模化应用；③ 「失败回滚与补偿」印证 <b>7.1 专题</b>的工作流状态机本质：节点、边、条件之外，还必须有补偿边兜底；④ 「何时联邦、何时单体」的判断可用 <b>7.4 多 Agent vs 工作流</b>的取舍框架收口——协同收益必须大于通信与一致性成本。</p>
+        <h4>延伸思考题</h4>
+        <ol>
+          <li>AgentOS 采用 Plan-Route-Action 三层编排架构。请把所选工具中的流程节点或工具调用映射到这三层，并指出哪一类最容易成为性能瓶颈、为什么。</li>
+          <li>Router 结合 BM25、向量相似度与 RRF 融合排序来匹配执行单元。请解释为什么单一检索策略不够用，并说明 RRF 融合相比简单加权求和的优势。</li>
+          <li>AgentFed 让不同成员、不同终端的上下文与工作空间安全共享。请列出至少三项共享带来的风险，并给出对应的权限设计。</li>
+        </ol>
+
+      </div>
+
+
+<div class="btnrow">
+      <button class="btn" id="exportPdf">⬇ 导出本章 PDF</button>
+      <a class="btn ghost" href="index.html">← 返回门户</a>
+    </div>
+
+<h3 class="sec-h" id="sum">本章小结</h3>
     <div class="summary">
             <h4>核心要点回顾</h4>
       <ul>
@@ -467,35 +433,6 @@
         <li>下一章：把能力封装为可部署的低代码应用。</li>
       </ul>
       <p class="progress-txt">延伸阅读：ima 知识库《智能体宇宙》"四大 Agentic Workflow 模式""多智能体协作范式"；业务流程管理（BPMN/Petri 网）与 MAS 协调理论相关教材；清华 AI 博弈教学案例。</p>
-    </div>
-      <h3 class="sec-h" id="caseext">拓展案例 · AgentOS 集群与联邦协同</h3>
-      <div class="casebox">
-        <p><span class="tagx">案例 B7-06</span> <b>多智能体集群与联邦协同平台</b><br><span class="cunit">申报单位：中国电信股份有限公司研究院</span></p>
-        <p>电信研究院面向复杂任务协同合作场景，研发“AgentOS”多智能体集群与“AgentFed”联邦协同平台。目前，单一智能体能力边界受限，无法独立完成长流程、多角色、跨系统参与的复杂任务，并且在实现多人、多机器协同时，存在上下文割裂，任务接续困难、协作效率低下的问题。为解决上述问题，平台采用端云协同架构设计：通过AgentOS 构建本地智能体运行底座，提供任务规划、流程路由、指令执行、工具调用、工作流记忆及集群协同全链路能力；通过AgentFed 打造云端联邦协同层，实现跨设备、跨用户上下文与工作空间安全共享。</p>
-        <p><b>看点</b>：AgentOS 用 Plan-Route-Action 三层编排把“规划—路由—执行”拆开，AgentFed 则解决跨设备、跨用户的上下文接续。前者是工作流引擎的骨架，后者是协作记忆的载体。</p>
-        <h4>延伸思考题</h4>
-        <ol>
-          <li>AgentOS 采用 Plan-Route-Action 三层编排架构。请把所选工具中的流程节点或工具调用映射到这三层，并指出哪一类最容易成为性能瓶颈、为什么。</li>
-          <li>Router 结合 BM25、向量相似度与 RRF 融合排序来匹配执行单元。请解释为什么单一检索策略不够用，并说明 RRF 融合相比简单加权求和的优势。</li>
-          <li>AgentFed 让不同成员、不同终端的上下文与工作空间安全共享。请列出至少三项共享带来的风险，并给出对应的权限设计。</li>
-        </ol>
-        
-      </div>
-
-    <!-- AGENT-LIT-INJECT -->
-    <span class="mod mod-kb">📚 智能体工程必读文献 · 工程层 · 多智能体框架（AutoGen）</span>
-    <ul class="lit-list">
-      <li>
-        <a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener">Wu et al.《AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation》(COLM 2024)</a>
-        <div class="lit-meta">arXiv:2308.08155 · DOI https://doi.org/10.48550/arXiv.2308.08155</div>
-        <div class="lit-note">多智能体对话框架，第7章“多智能体协作”的工业级参考</div>
-      </li>
-    </ul>
-<!-- /AGENT-LIT-INJECT -->
-
-<div class="btnrow">
-      <button class="btn" id="exportPdf">⬇ 导出本章 PDF</button>
-      <a class="btn ghost" href="index.html">← 返回门户</a>
     </div>
 
     <div class="readbox">

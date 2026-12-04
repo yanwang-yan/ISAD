@@ -25,32 +25,31 @@
   <aside class="side" data-page-node-id="Z3GEPoumNYKuCkk9Hy0lKD">
     <h4 data-page-node-id="376aTHa4v0yWvkLtCebwHa">第 4 章 目录</h4>
     <a href="#lead" class="cur" data-page-node-id="OGaSWFfzEDSbYGcemVcPmi">导语与学习目标</a>
-    <span class="navpart p1" data-page-node-id="xTx0NMNC6o3T8i4NRbizzU">第一部分　课程导学</span>
-    <a href="#theory" data-page-node-id="9NNkF1KKTB7q4L9oQxO1ad">理论基石</a>
-    <a href="#ideo" data-page-node-id="uGnM4Y9H00HfVxSvylXXAP">课程思政</a>
+    <span class="navpart p1" data-page-node-id="xTx0NMNC6o3T8i4NRbizzU">课程导学</span>
     <a href="#casein" data-page-node-id="4swItIjoQR94hgjuo7mYJm">案例导入</a>
-    <span class="navpart p2" data-page-node-id="DsH9FHgaeXrwVWcZ8PxcMe">第二部分　课程内容</span>
+    <a href="#ideo" data-page-node-id="uGnM4Y9H00HfVxSvylXXAP">课程思政</a>
+    <a href="#theory" data-page-node-id="9NNkF1KKTB7q4L9oQxO1ad">理论基石</a>
+    <span class="navpart p2" data-page-node-id="DsH9FHgaeXrwVWcZ8PxcMe">课程内容</span>
     <a href="#s41" data-page-node-id="1V3hOkFzBYnnQX46FqNtJ7">4.1 总体设计原则</a>
     <a href="#s42" data-page-node-id="TyhJIBu9hmZJ5SG4DkQ6G2">4.2 智能体架构组成</a>
     <a href="#s43" data-page-node-id="LzDwzAoeUBpsoVXSOVMxVI">4.3 组件对比选型</a>
     <a href="#s44" data-page-node-id="2HD06TyJ3ClM2K0UYDh2Ad">4.4 防御性设计</a>
     <a href="#s45" data-page-node-id="7SeHspBFo6QCFvkAgmaODp">4.5 插件 / 4.6 编排</a>
-    <span class="navpart p3" data-page-node-id="5pbYmXUPHDxIaRiAQU7NYz">第三部分　拓展练习</span>
-    <a href="#kb" data-page-node-id="FwJF4X5Ncc92U1Dy4ova7R">知识拓展与前沿</a>
-    <a href="#lit" data-page-node-id="MU2gTECOuKHAJjYEn0sgDH">↳ 前沿文献</a>
+    <a href="#s47">4.7 组件/时序/MCP</a>
+    <span class="navpart p3" data-page-node-id="5pbYmXUPHDxIaRiAQU7NYz">练习思考</span>
+    <a href="#lit" data-page-node-id="MU2gTECOuKHAJjYEn0sgDH">前沿文献</a>
     <a href="#exp" data-page-node-id="MRXFcxBHlYLj2oCb9je27w">上机实验</a>
-    <span class="navpart p4" data-page-node-id="BKR82Xsb7CuguY6N7V06zY">第四部分　本章小结</span>
-    <a href="#sum" data-page-node-id="MAAN5EN2X3KtaNBmgjy0xe">本章小结</a>
-    <a href="#caseext" data-page-node-id="FptsrJrmnltF4FLQfOjz2l">拓展案例 · 延伸思考</a>
+    <a href="#caseext">案例分析</a>
+    <a href="#sum">本章小结</a>
   </aside>
 
   <main class="content" data-page-node-id="OnvlICQhdmj2FOTDw9MPFT">
     <h1 data-page-node-id="3Zb0JhxaiJjHJ3BE0DmQmO">第 4 章　系统总体设计与智能体架构</h1>
     <p class="progress-txt" data-page-node-id="D8JBWPR5gGloDa8Antsokr">好的设计让系统模块化、易维护；智能体架构亦然。本章把需求落成智能体总体架构，理解插件/工作流/对话流/卡片的职责与选型。</p>
 
-    
 
-    <h2 class="part p1" id="lead" data-page-node-id="PSrzYzOJSpsV504BOoMNCx">第一部分　课程导学</h2>
+
+    <h2 class="part p1" id="lead" data-page-node-id="PSrzYzOJSpsV504BOoMNCx">课程导学</h2>
 
 <span class="mod mod-lead" data-page-node-id="s8FQ9x10BSBBXg0coaRUnu">导语 · 本章定位</span>
     <p data-page-node-id="9QrOGeyM8EdXOjTSHykJpp">设计回答"系统怎么搭"。经典的总体设计追求模块化、高内聚低耦合；在智能体世界里，这套思想一点没过时——人设、技能、记忆就是模块，工作流就是低耦合的编排。本章让你学会画一张智能体总体架构图，并知道每个组件该干什么。</p>
@@ -62,9 +61,57 @@
       <div class="goal" data-page-node-id="6txsII7CtOlOowKVlhLu9G"><b data-page-node-id="5YwD0o6Od3v92pjgFGGRWQ">价值</b><br data-page-node-id="HETwfGy9BPjCziGAtKekFh">培养模块化与高内聚低耦合思维；理解"设计决定可维护性"；善用防御性设计降低故障。</div>
     </div>
 
-            
-    
-      <h3 class="sec-h" id="theory" data-page-node-id="w1Pwi0nG0DCxxACjdeAcyN">理论基石 · 信息系统分析与设计</h3>
+
+
+      <h3 class="sec-h" id="casein" data-page-node-id="NKFte9tz05tArk4xzdwSK0">案例导入 · 中兴 AIOS 企业级智能体平台</h3>
+      <div class="casebox" data-page-node-id="zz9BcY1OKCUqaVC8HziuH4">
+        <p data-page-node-id="uFWB32eE2Bm4TISBNCkGTw"><span class="tagx" data-page-node-id="wZSFGCL81vAwtRBUGBuyz5">案例 B1-06</span> <b data-page-node-id="53SVrqzwbeRLPbDIuDAxAg">基于中兴通讯AIOS 的企业级智能体平台建设方案</b><br data-page-node-id="UJ6AkiKHENoCmnAjdMhC9u"><span class="cunit" data-page-node-id="qx7vpwKaJIGVdp1CMCFLuc">申报单位：中兴通讯股份有限公司</span></p>
+        <p data-page-node-id="KIsqVrwp3M6AaCsWwCmwCn">2026 年通用人工智能进入产业规模化落地关键期，但企业普遍面临AI 能力孤岛、开发门槛高、系统集成难、安全合规缺失等痛点。中兴通讯联合全资子公司北京兴云数科，依托自研AIOS 智能操作系统打造Co- Claw 企业级AI 智能体平台，创新实现端云协同双形态部署、标准化Skill 资产生态、全流程自动化研发流水线、四重企业级安全防护四大核心能力突破，彻底打破传统AI 应用碎片化、定制化、难推广的建设瓶颈。平台已覆盖营销、供应链、财务、人力等全业务域，服务用户3.5 万+，沉淀技能1400+、下载量48 万次、调用量200 万次，孵化120 余个成熟的智能体应用场景。</p>
+        <p data-page-node-id="c84CWsvVhTCxpkZsytPlwH"><b data-page-node-id="Uch25FEyqPdLNrzdhlXWYE">导学解读 · 与本章的对接</b>：请把这份材料当作一份<b data-page-node-id="ILLFNbkEQwfKkBMnUvj3dw">平台型系统的总体设计说明书</b>来读。面对“AI 能力孤岛、开发门槛高、系统集成难、安全合规缺失”四类问题，中兴给出的不是四个补丁，而是一个统一底座：端云协同双形态回应“集中管控 vs 隐私安全”的架构权衡，标准化 Skill 资产生态回应复用与集成，全流程自动化研发流水线回应交付效率，四重企业级安全防护回应合规。这与本章“总体设计要做的是架构决策，而非功能罗列”完全同构。请带着一个线索读下去：为什么一个底座能沉淀 1400+ 技能、孵化 120 余个应用场景？架构决策如何决定了一个生态的规模上限？</p>
+
+      </div>
+
+
+<h3 class="sec-h" id="ideo" data-page-node-id="V1PUOC30fqDQdPCANdOGgm">课程思政 · 价值引领</h3>
+
+<!-- wxfig-inject -->
+<figure class="wxfig" data-page-node-id="Q5cH3iQCPPalenDhBAnYxf">
+  <img src="../media/weixin/ch04_agent_fullstack_mcp.png" alt="ch04_agent_fullstack_mcp.png" loading="lazy" data-page-node-id="8ZdU2J0POyg3cnA1XCvQrZ">
+  <figcaption data-page-node-id="DR7Bm7IAGJrnKtUAFDIukH">
+    <strong data-page-node-id="LhHQ13mqsuGLadiaqX2fNG">图：从零搭建 AI Agent 全流程 | 含 MCP 与 A2A 协议</strong><br data-page-node-id="8KX41iGHOYypdwHmh5KSBA">Agent 分为 Context-Oriented（面向上下文）和 Inter-Agent（面向 Agent 间）两种协议；MCP 采用 Client-Server 架构解决"Agent 如何从外部世界获取任务所需信息"的问题。
+    <span class="src" data-page-node-id="YDg9hxi6TuSpqRl31cWAgx">来源：公众号·大模型助理</span>
+  </figcaption>
+</figure>
+<span class="mod mod-kb" data-page-node-id="bByjWyWDV8fBKzPwPDFyT3">前沿动态 · 行业速递（2026-08）</span>
+<div class="callout frontier" data-page-node-id="6DM1yxdwIY3WUttgvfu0RW">
+  <span class="f-tag" data-page-node-id="K4ZHcYo4NRewrbBiBiLCtP">动态更新 2026-08</span>
+  <p data-page-node-id="Q1m226tR6NPdzCYN5f6fas"><b data-page-node-id="ZZ41eOUVGoCkDj7m0Rsu1K">1</b> MCP 于 2026-07-28 发布规范候选版（RC）：无状态核心、可路由 HTTP 头、扩展机制，由 Linux Foundation「Agentic AI Foundation」治理，已成 agent 互联事实标准（类比“USB-C”）。</p>
+  <p data-page-node-id="tDw9I2j6DqXirSQzzwXthc"><b data-page-node-id="GwazdcKlASktPMgrgVGAF0">2</b> 编排器（Orchestrator）模式兴起：任务成功率由单体 Agent 的 68% 提升至 94%，故障定位时间缩短 76%。</p>
+  <p data-page-node-id="sMzMb12qRMfWzly2ihkCwy"><b data-page-node-id="mEXca1UHFwFVywkgMg5upI">3</b> 对架构设计启示：“架构设计能力 > 写代码”，智能体系统的可插拔与容错成为核心。</p>
+  <p class="src" data-page-node-id="R3La8BorqRCH9UTvCB1Xhg">来源：MCP News 2026-07、yonbaos Agentic AI 架构分析 2026</p>
+</div>
+
+<span class="mod mod-ideo" data-page-node-id="TvM5tyfp4j6S6AxIElIyam">精神坐标 · 人民日报金句</span>
+    <div class="callout quote" data-page-node-id="BcAZSKfMKDyqWBWjrPh4YN">"真正的优秀不是别人逼出来的，而是自己和自己死磕。"——人民日报金句库</div>
+    <div class="callout quote" data-page-node-id="ElwS3gLVNhLyb2yAkDGVzQ">"流水不争先，争的是滔滔不绝。"</div>
+    <p data-page-node-id="SGjPUmEe1Ar0YQUZbVBPlT"><b data-page-node-id="9CbU0N0evj455HX17RGlBe">本章映射：</b>总体设计是"工匠精神"的舞台——高内聚低耦合、SOLID 原则，都是对"把系统做对、做久"的较真。架构不是一次成型的，要在可持续的"滔滔不绝"中迭代演进。</p>
+    <span class="mod mod-ideo" data-page-node-id="fuN56Ndx7DKHkXuebmCuPI">名校范式 · 清华课程思政案例</span>
+    <div class="callout warn" data-page-node-id="bYEAaEP3Uvj04vN6sbud5G">🎓 清华《计算机程序设计基础》（黄永峰 + 邓俊辉算法课）：工匠精神落地——以"分而治之"的工程匠心拆解复杂问题；由"严谨性"引申培养严谨认真态度与高标准自我要求。</div>
+    <p data-page-node-id="k2Umz5BgVw0pHmM02LESMF"><b data-page-node-id="HA0OUdFttEwcGrhyfHVJBr">本章映射：</b>总体设计是"工匠精神"的舞台——架构如算法，常需"分而治之"；严谨性则是设计质量的底线。</p>
+
+
+<span class="mod mod-ideo" data-page-node-id="xoIV7qTAkeaAwbgdJe0yoU">课程思政案例 · IMA 知识库</span>
+<div class="kbcase" data-page-node-id="G2odySCeVCqr0c5eAhLyC6">
+  <h4 data-page-node-id="UsU38jI99Wo72lF6GdELpu">设计即伦理：总体设计中的公平、隐私与责任</h4>
+  <ul data-page-node-id="0nkimYF7wQtIz1Nf8AyJmo">
+    <li data-page-node-id="bBJtTIj09K0XqE14JSARO6">古天龙（暨南大学）《人工智能推荐系统中的大数据杀熟》课程思政样例：定位 Bloom"元认知知识"、认知过程"评估"层次，关注点落在计算学科思维框架中的"社会与职业的问题"。</li>
+    <li data-page-node-id="qSc6O6jmWYj6rzZ2Oeobuz">推荐系统的大数据杀熟 = 同一商品对老用户定更高价，是<b data-page-node-id="EuUD97u5xsmf5yVs3Tn3fn">算法偏见与价格歧视</b>的典型，直接损害消费者权益。</li>
+  </ul>
+  <span class="src" data-page-node-id="lNWgVJCCJZ9L9nUxewNIiX">来源：IMA 知识库《课程思政示范案例》· 古天龙《人工智能推荐系统中的大数据杀熟》(2022)</span>
+  <span class="think" data-page-node-id="WYvRnu0iVVfWA8KJnbAIPf"><b data-page-node-id="kfEnwsBDp1CoKkOeXiUA6C">本章映射：</b>总体设计不是只画架构图。在 4.4 防御性设计之外，把"公平性、可解释性、隐私保护"列为架构的非功能需求——设计阶段就埋下伦理护栏。</span>
+</div>
+
+<h3 class="sec-h" id="theory" data-page-node-id="w1Pwi0nG0DCxxACjdeAcyN">理论基石 · 信息系统分析与设计</h3>
     <span class="mod mod-theory" data-page-node-id="T5PgyaHOrKewHq0Ttg0KjE">理论 · 结构化设计（SD）</span>
     <p data-page-node-id="Gh6DKpN2WaxuO5LC8NfmOq">① 模块独立性：耦合 Coupling 越低越好、内聚 Cohesion 越高越好；② 结构图 SC：表达模块调用关系与数据/控制标记传递；③ 变换/事务分析：由 DFD 映射为程序结构；④ IPO 图：输入—处理—输出描述模块内部逻辑。</p>
       <div class="callout method">
@@ -243,52 +290,39 @@
 
           <div class="callout method" id="classicmap" data-page-node-id="dOZVOEHZQBVSFnrn6HIUJR"><span class="m-tag" data-page-node-id="OKjDRh75s4KdrkCJ7EbEbS">经典方法论对照 · 设计建模</span><p data-page-node-id="37FhMMZlxFwZ4JL01k4lsp">原版 ch8-14 与附录A 的设计硬核，本书 ch04 已融入架构主线，深度速查见 <a href="../pages/appendix.html#modeling" data-page-node-id="Cb0233t72tfAoNtukNTG6t">附录 H</a>：<b data-page-node-id="BElcTgmC7AhLVTkGBdWZnF">类图/状态图</b>（H.3）、<b data-page-node-id="acBaQClO9Lm2lPbtqQE2VJ">顺序图/协作图</b>（H.4）、<b data-page-node-id="hTCWjkpb2FnTXWQkUzAO90">SOLID 原则与 GoF 23 设计模式</b>（H.5）、<b data-page-node-id="YcQRKWG0VyLNR67QyxXIoE">面向服务与微服务 / API</b>（H.6）、<b data-page-node-id="L98INQi5L5WAT2AxE432Ip">数据层 SQL/NoSQL/范式/ORM</b>（H.7）、<b data-page-node-id="UbcDg4ijxGQy1LfwtbVXK4">非功能需求与性能/可用性架构</b>（H.8）。</p></div>
 
-<h3 class="sec-h" id="ideo" data-page-node-id="V1PUOC30fqDQdPCANdOGgm">课程思政 · 价值引领</h3>
-    
-<!-- wxfig-inject -->
-<figure class="wxfig" data-page-node-id="Q5cH3iQCPPalenDhBAnYxf">
-  <img src="../media/weixin/ch04_agent_fullstack_mcp.png" alt="ch04_agent_fullstack_mcp.png" loading="lazy" data-page-node-id="8ZdU2J0POyg3cnA1XCvQrZ">
-  <figcaption data-page-node-id="DR7Bm7IAGJrnKtUAFDIukH">
-    <strong data-page-node-id="LhHQ13mqsuGLadiaqX2fNG">图：从零搭建 AI Agent 全流程 | 含 MCP 与 A2A 协议</strong><br data-page-node-id="8KX41iGHOYypdwHmh5KSBA">Agent 分为 Context-Oriented（面向上下文）和 Inter-Agent（面向 Agent 间）两种协议；MCP 采用 Client-Server 架构解决"Agent 如何从外部世界获取任务所需信息"的问题。
-    <span class="src" data-page-node-id="YDg9hxi6TuSpqRl31cWAgx">来源：公众号·大模型助理</span>
-  </figcaption>
-</figure>
-<span class="mod mod-kb" data-page-node-id="bByjWyWDV8fBKzPwPDFyT3">前沿动态 · 行业速递（2026-08）</span>
-<div class="callout frontier" data-page-node-id="6DM1yxdwIY3WUttgvfu0RW">
-  <span class="f-tag" data-page-node-id="K4ZHcYo4NRewrbBiBiLCtP">动态更新 2026-08</span>
-  <p data-page-node-id="Q1m226tR6NPdzCYN5f6fas"><b data-page-node-id="ZZ41eOUVGoCkDj7m0Rsu1K">1</b> MCP 于 2026-07-28 发布规范候选版（RC）：无状态核心、可路由 HTTP 头、扩展机制，由 Linux Foundation「Agentic AI Foundation」治理，已成 agent 互联事实标准（类比“USB-C”）。</p>
-  <p data-page-node-id="tDw9I2j6DqXirSQzzwXthc"><b data-page-node-id="GwazdcKlASktPMgrgVGAF0">2</b> 编排器（Orchestrator）模式兴起：任务成功率由单体 Agent 的 68% 提升至 94%，故障定位时间缩短 76%。</p>
-  <p data-page-node-id="sMzMb12qRMfWzly2ihkCwy"><b data-page-node-id="mEXca1UHFwFVywkgMg5upI">3</b> 对架构设计启示：“架构设计能力 > 写代码”，智能体系统的可插拔与容错成为核心。</p>
-  <p class="src" data-page-node-id="R3La8BorqRCH9UTvCB1Xhg">来源：MCP News 2026-07、yonbaos Agentic AI 架构分析 2026</p>
+<span class="mod mod-theory">章际映射 · 理论衔接与知识网络</span>
+<h4>上游承接：从分析模型到设计模型的"翻译规则"</h4>
+<p>第 3 章的分析产物是"问题世界的模型"，本章把它翻译成"解法世界的模型"。翻译有章法：DFD 的每个加工，对应结构图中的一个模块或组件图中的一个组件；DFD 的每条数据流，对应模块间接口的一个参数；用例的每个参与者交互，对应时序图上的一条消息。补齐一组本章应明确给出的经典概念——<b>内聚与耦合的等级</b>：内聚从低到高有偶然、逻辑、时间、过程、通信、顺序、功能内聚七级；耦合从低到高有数据、特征、控制、公共、内容耦合等。设计追求<b>高内聚、低耦合</b>：一个组件只做一件事（功能内聚），组件之间只传数据不传控制（数据耦合）。</p>
+<h4>本章定位：架构风格是"预制的设计决策包"</h4>
+<p>架构风格不是新发明，而是被反复验证过的设计决策组合。智能体系统最常见的三种风格各有传统出处：</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>架构风格</th><th>传统出处</th><th>智能体形态</th><th>适用场景</th></tr></thead>
+    <tbody>
+      <tr><td>分层风格</td><td>经典 IS：表现 / 逻辑 / 数据三层</td><td>界面层 → 编排层 → 模型与工具层 → 数据层</td><td>权限要求严格的场景（A 包）</td></tr>
+      <tr><td>管道—过滤器</td><td>编译器、批处理系统</td><td>采集 → 清洗 → 切分 → 嵌入 → 召回 → 生成</td><td>流水线式数据处理（C 包）</td></tr>
+      <tr><td>事件驱动 / 黑板</td><td>GUI 系统、专家系统</td><td>事件总线 + 订阅式子 Agent</td><td>多来源并发触发（B 包转人工工单）</td></tr>
+    </tbody>
+  </table>
 </div>
+<p><b>案例论述：</b>用内聚耦合标准复查 A 包的一个高频错误：把"权限检查、检索、生成、日志"写进一个组件。按七级内聚衡量，这是<b>时间内聚</b>（只因"同一次请求"凑在一起），等级偏低；任何一处修改（比如日志格式变了）都要动整个组件。重构方向是把权限检查独立成组件——它恰好是功能内聚（唯一职责：判定角色与目录的可见性），并且与检索之间只传"过滤后的结果集 + 角色标识"（数据耦合）。这一改，第 9 章伦理测试的越权拦截率就从"看运气"变成"结构性保证"。<b>高内聚低耦合不是审美偏好，而是把正确性固化进结构的手段。</b></p>
+<div class="callout tip">💡 <b>下游预告：</b>接口契约 C- 将在第 8 章成为低代码集成的对接依据、在第 9 章成为部署与安全检查的清单项；失效点 F- 将在第 7 章变成工作流的回退分支设计输入。设计文档不是画完就归档的作业，而是后续章节反复引用的"施工图"。</div>
 
-<span class="mod mod-ideo" data-page-node-id="TvM5tyfp4j6S6AxIElIyam">精神坐标 · 人民日报金句</span>
-    <div class="callout quote" data-page-node-id="BcAZSKfMKDyqWBWjrPh4YN">"真正的优秀不是别人逼出来的，而是自己和自己死磕。"——人民日报金句库</div>
-    <div class="callout quote" data-page-node-id="ElwS3gLVNhLyb2yAkDGVzQ">"流水不争先，争的是滔滔不绝。"</div>
-    <p data-page-node-id="SGjPUmEe1Ar0YQUZbVBPlT"><b data-page-node-id="9CbU0N0evj455HX17RGlBe">本章映射：</b>总体设计是"工匠精神"的舞台——高内聚低耦合、SOLID 原则，都是对"把系统做对、做久"的较真。架构不是一次成型的，要在可持续的"滔滔不绝"中迭代演进。</p>
-    <span class="mod mod-ideo" data-page-node-id="fuN56Ndx7DKHkXuebmCuPI">名校范式 · 清华课程思政案例</span>
-    <div class="callout warn" data-page-node-id="bYEAaEP3Uvj04vN6sbud5G">🎓 清华《计算机程序设计基础》（黄永峰 + 邓俊辉算法课）：工匠精神落地——以"分而治之"的工程匠心拆解复杂问题；由"严谨性"引申培养严谨认真态度与高标准自我要求。</div>
-    <p data-page-node-id="k2Umz5BgVw0pHmM02LESMF"><b data-page-node-id="HA0OUdFttEwcGrhyfHVJBr">本章映射：</b>总体设计是"工匠精神"的舞台——架构如算法，常需"分而治之"；严谨性则是设计质量的底线。</p>
+<h2 class="part p2" data-page-node-id="BPHGGhK9GggLTAvQ5BcDz7">课程内容</h2>
+      <h3 class="sec-h" id="s41" data-page-node-id="BLO82XVdHHISE0CMG1Pgbc">4.1　总体设计原则</h3>
+    <p data-page-node-id="IPGgKKav5Zk4VKF5ul0XjL">四个基石原则：① <b data-page-node-id="RHqAPAuOi2xkjb2bEsMErz">模块化</b>（复杂系统拆为单一职责模块）；② <b data-page-node-id="7BAOB52SGH7zbnAalc5BRt">高内聚低耦合</b>（模块内紧密相关、模块间少依赖）；③ <b data-page-node-id="eFDQvvo83adniEj9MVzBZK">可复用</b>（组件像积木可被多处调用）；④ <b data-page-node-id="84ALy4M1tDajEyfLE1IzAB">易维护</b>（变更局部化，便于调试迭代）。</p>
 
-    
-<span class="mod mod-ideo" data-page-node-id="xoIV7qTAkeaAwbgdJe0yoU">课程思政案例 · IMA 知识库</span>
-<div class="kbcase" data-page-node-id="G2odySCeVCqr0c5eAhLyC6">
-  <h4 data-page-node-id="UsU38jI99Wo72lF6GdELpu">设计即伦理：总体设计中的公平、隐私与责任</h4>
-  <ul data-page-node-id="0nkimYF7wQtIz1Nf8AyJmo">
-    <li data-page-node-id="bBJtTIj09K0XqE14JSARO6">古天龙（暨南大学）《人工智能推荐系统中的大数据杀熟》课程思政样例：定位 Bloom"元认知知识"、认知过程"评估"层次，关注点落在计算学科思维框架中的"社会与职业的问题"。</li>
-    <li data-page-node-id="qSc6O6jmWYj6rzZ2Oeobuz">推荐系统的大数据杀熟 = 同一商品对老用户定更高价，是<b data-page-node-id="EuUD97u5xsmf5yVs3Tn3fn">算法偏见与价格歧视</b>的典型，直接损害消费者权益。</li>
+
+
+
+<div class="casebox" data-page-node-id="HSsB5aCMse9CXW0oK1HuYe">
+  <h4 data-page-node-id="RjmCBxGxqeQydA8bd6MJyA">🧩 案例 · 高内聚低耦合的智能体架构</h4>
+  <ul data-page-node-id="Fk8Y4HFAp8BsM5tJxjHkNB">
+    <li data-page-node-id="92Pa26HERDyc0bE27Ss3sC"><b data-page-node-id="nRk25jGhWb1ASbxzo3ONdB">场景：</b>把‘查政策 / 答疑问 / 约咨询’拆成三个子智能体，由一个调度智能体按意图路由——改一个不影响另外两个，正是高内聚低耦合。</li>
+    <li data-page-node-id="n8T6OfEKBD6GzoaxcGEKJf"><b data-page-node-id="bA5AUH5TDBnP8MvHZ2CQjE">防御性：</b>总体设计阶段就标注‘如果用户问隐私怎么办’：给拒答边界与转人工节点，设计即伦理。</li>
+    <li data-page-node-id="uj2HqGEKnWNu6kZXwMrT5J"><b data-page-node-id="PlPANzlEBKYsAFlvVTOn4v">映射：</b>本章‘模块 + 接口’思想，可映射到各平台的主流程/子流程、工具或技能；也可用 MCP、函数调用或自定义代码实现接口。</li>
   </ul>
-  <span class="src" data-page-node-id="lNWgVJCCJZ9L9nUxewNIiX">来源：IMA 知识库《课程思政示范案例》· 古天龙《人工智能推荐系统中的大数据杀熟》(2022)</span>
-  <span class="think" data-page-node-id="WYvRnu0iVVfWA8KJnbAIPf"><b data-page-node-id="kfEnwsBDp1CoKkOeXiUA6C">本章映射：</b>总体设计不是只画架构图。在 4.4 防御性设计之外，把"公平性、可解释性、隐私保护"列为架构的非功能需求——设计阶段就埋下伦理护栏。</span>
 </div>
-      <h3 class="sec-h" id="casein" data-page-node-id="NKFte9tz05tArk4xzdwSK0">案例导入 · 中兴 AIOS 企业级智能体平台</h3>
-      <div class="casebox" data-page-node-id="zz9BcY1OKCUqaVC8HziuH4">
-        <p data-page-node-id="uFWB32eE2Bm4TISBNCkGTw"><span class="tagx" data-page-node-id="wZSFGCL81vAwtRBUGBuyz5">案例 B1-06</span> <b data-page-node-id="53SVrqzwbeRLPbDIuDAxAg">基于中兴通讯AIOS 的企业级智能体平台建设方案</b><br data-page-node-id="UJ6AkiKHENoCmnAjdMhC9u"><span class="cunit" data-page-node-id="qx7vpwKaJIGVdp1CMCFLuc">申报单位：中兴通讯股份有限公司</span></p>
-        <p data-page-node-id="KIsqVrwp3M6AaCsWwCmwCn">2026 年通用人工智能进入产业规模化落地关键期，但企业普遍面临AI 能力孤岛、开发门槛高、系统集成难、安全合规缺失等痛点。中兴通讯联合全资子公司北京兴云数科，依托自研AIOS 智能操作系统打造Co- Claw 企业级AI 智能体平台，创新实现端云协同双形态部署、标准化Skill 资产生态、全流程自动化研发流水线、四重企业级安全防护四大核心能力突破，彻底打破传统AI 应用碎片化、定制化、难推广的建设瓶颈。平台已覆盖营销、供应链、财务、人力等全业务域，服务用户3.5 万+，沉淀技能1400+、下载量48 万次、调用量200 万次，孵化120 余个成熟的智能体应用场景。</p>
-        <p data-page-node-id="c84CWsvVhTCxpkZsytPlwH"><b data-page-node-id="Uch25FEyqPdLNrzdhlXWYE">导学解读 · 与本章的对接</b>：请把这份材料当作一份<b data-page-node-id="ILLFNbkEQwfKkBMnUvj3dw">平台型系统的总体设计说明书</b>来读。面对“AI 能力孤岛、开发门槛高、系统集成难、安全合规缺失”四类问题，中兴给出的不是四个补丁，而是一个统一底座：端云协同双形态回应“集中管控 vs 隐私安全”的架构权衡，标准化 Skill 资产生态回应复用与集成，全流程自动化研发流水线回应交付效率，四重企业级安全防护回应合规。这与本章“总体设计要做的是架构决策，而非功能罗列”完全同构。请带着一个线索读下去：为什么一个底座能沉淀 1400+ 技能、孵化 120 余个应用场景？架构决策如何决定了一个生态的规模上限？</p>
-        
-      </div>
-
     <h3 class="ppt-src-h">第9章《系统设计概述》</h3>
     <div class="ppt-gallery">
       <figure><img loading="lazy" src="../images/ppt/p09_005.jpg" alt="第9章 P.5"></figure>
@@ -339,33 +373,7 @@
       <figure><img loading="lazy" src="../images/ppt/p09_050.jpg" alt="第9章 P.50"></figure>
       <figure><img loading="lazy" src="../images/ppt/p09_051.jpg" alt="第9章 P.51"></figure>
     </div>
-<h2 class="part p2" data-page-node-id="BPHGGhK9GggLTAvQ5BcDz7">第二部分　课程内容</h2>
-      <h3 class="sec-h" id="s41" data-page-node-id="BLO82XVdHHISE0CMG1Pgbc">4.1　总体设计原则</h3>
-    <p data-page-node-id="IPGgKKav5Zk4VKF5ul0XjL">四个基石原则：① <b data-page-node-id="RHqAPAuOi2xkjb2bEsMErz">模块化</b>（复杂系统拆为单一职责模块）；② <b data-page-node-id="7BAOB52SGH7zbnAalc5BRt">高内聚低耦合</b>（模块内紧密相关、模块间少依赖）；③ <b data-page-node-id="eFDQvvo83adniEj9MVzBZK">可复用</b>（组件像积木可被多处调用）；④ <b data-page-node-id="84ALy4M1tDajEyfLE1IzAB">易维护</b>（变更局部化，便于调试迭代）。</p>
-
-    
-    <div class="pptgrid" data-cnt="6" data-page-node-id="ip7RIb9ZENRvoAx5gXaX5A">
-      <figure class="wxfig" data-page-node-id="PRB6U5WV2eUBggvLIAGFco">
-  <img src="../media/coze/p033.jpg" alt="课件第 33 页" loading="lazy" data-page-node-id="mGjQf6cIoLM7jeE7ogG8Lz">
-</figure>
-      <figure class="wxfig" data-page-node-id="LoeAMqsp0tDBAfH262OQvD">
-  <img src="../media/coze/p071.jpg" alt="课件第 71 页" loading="lazy" data-page-node-id="ug8UTKqBisv93d9FcA7Dl9">
-</figure>
-      <figure class="wxfig" data-page-node-id="5cyvlwbTYCkcsqqoLqfZ00">
-  <img src="../media/coze/p074.jpg" alt="课件第 74 页" loading="lazy" data-page-node-id="Z2x0iYgUpcIhBIenAhbiU0">
-</figure>
-      <figure class="wxfig" data-page-node-id="6CZ0q3CtJ9AMu7YUYJmdcN">
-  <img src="../media/coze/p090.jpg" alt="课件第 90 页" loading="lazy" data-page-node-id="69r2tos6DZa1eibmB3RTtb">
-</figure>
-      <figure class="wxfig" data-page-node-id="Ued7bivvQz3RKv5byMCSbE">
-  <img src="../media/coze/p091.jpg" alt="课件第 91 页" loading="lazy" data-page-node-id="rUWmRFV6P84QFCgMkWt43L">
-</figure>
-      <figure class="wxfig" data-page-node-id="lH2G9hmSEaBjGyoHZDQGlQ">
-  <img src="../media/coze/p096.jpg" alt="课件第 96 页" loading="lazy" data-page-node-id="ULfrDxEFXiJuz4uSvw2ckn">
-</figure>
-    </div>
-
-      <h3 class="sec-h" id="s42" data-page-node-id="kgVlqcUaYojBu1fZp1wOdk">4.2　智能体架构组成</h3>
+<h3 class="sec-h" id="s42" data-page-node-id="kgVlqcUaYojBu1fZp1wOdk">4.2　智能体架构组成</h3>
     <p data-page-node-id="GoAOKd4XAZnd4f4gt3hioG">不同平台的界面和命名各异，但智能体通常由三类职责组成：</p>
     <ul data-page-node-id="XeVylNTMv9CqPJLxtsmsld">
       <li data-page-node-id="ANsP8qHXgxGE5s3m2XUj5i"><b data-page-node-id="bzYtdk5SUGuJulhNqn34Xp">人设与回复逻辑</b>：定义角色、技能与回复规则（=需求规格），是智能体"大脑"。</li>
@@ -379,142 +387,22 @@
       • <b>图情档 CVP 技术栈（牛力等，2024）</b>：提出档案工作须向“物理—数字—知识”三空间协同跃迁，其 <b>C（大模型推理）+ V（Vector 向量库存储）+ P（Prompt 行动指南）</b>恰好是本节三类职责的学科级注解。
     </div>
 
-    
-    <div class="pptgrid" data-cnt="9" data-page-node-id="vDxfJSkUk1TTJF8Cqn5SzK">
-      <figure class="wxfig" data-page-node-id="exj44dXuBeoVmqLUHzpSxX">
-  <img src="../media/coze/p029.jpg" alt="课件第 29 页" loading="lazy" data-page-node-id="jmXBNO74uMoa8Sx8tm5iiU">
-</figure>
-      <figure class="wxfig" data-page-node-id="OqnvnAfE6feZ1xYR8vMltx">
-  <img src="../media/coze/p069.jpg" alt="课件第 69 页" loading="lazy" data-page-node-id="LDtXKDR0RueIkPzRjTmdug">
-</figure>
-      <figure class="wxfig" data-page-node-id="8JOvSE6DlRfhOnBIaBoAof">
-  <img src="../media/coze/p070.jpg" alt="课件第 70 页" loading="lazy" data-page-node-id="0PdLoD3C3i21k8Eki7GmPT">
-</figure>
-      <figure class="wxfig" data-page-node-id="jp2TReHeKvD5msWpx8art5">
-  <img src="../media/coze/p072.jpg" alt="课件第 72 页" loading="lazy" data-page-node-id="bKWK9fyMPoNpTlSOlb09wk">
-</figure>
-      <figure class="wxfig" data-page-node-id="utxGMUNq3coetQAPH7vZub">
-  <img src="../media/coze/p073.jpg" alt="课件第 73 页" loading="lazy" data-page-node-id="lHRUsPZCE58UW6AUbKFa2H">
-</figure>
-      <figure class="wxfig" data-page-node-id="IgbB31kkuDgeO1xhO6gJfQ">
-  <img src="../media/coze/p080.jpg" alt="课件第 80 页" loading="lazy" data-page-node-id="JPaquI0QtA1kKhxZTksriu">
-</figure>
-      <figure class="wxfig" data-page-node-id="XZjwVKnqB7qM4SdJQXjC80">
-  <img src="../media/coze/p082.jpg" alt="课件第 82 页" loading="lazy" data-page-node-id="AXGKkZeCagugxu2yLWzDdQ">
-</figure>
-      <figure class="wxfig" data-page-node-id="qR5vOTuAnHyDiXmCWO5knL">
-  <img src="../media/coze/p086.jpg" alt="课件第 86 页" loading="lazy" data-page-node-id="BU2SKqYzU6Y3uZAUix8r6H">
-</figure>
-      <figure class="wxfig" data-page-node-id="6pXI3gcgyHJf3l5okKPER0">
-  <img src="../media/coze/p105.jpg" alt="课件第 105 页" loading="lazy" data-page-node-id="m1prZyC1aTGFnxPpzpIGt4">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s43" data-page-node-id="DHwzTP72BaisW717o4YdBR">4.3　四种扩展能力怎么选</h3>
-    <table data-page-node-id="gceomtWopG9ly3VEuBmWRO">
-      <thead data-page-node-id="Z1nLapK99jK3UVuNCcJmGh"><tr data-page-node-id="AuOw66zGfdqQYXhh6OONHY"><th data-page-node-id="4CW75IJCrO9Nld0uOsUTfk">能力</th><th data-page-node-id="FZCbUw6hUXZQLiRxmzE03v">本质</th><th data-page-node-id="HPnj2Hyspf5QPEuOHWu0EJ">何时选</th></tr></thead>
-      <tbody data-page-node-id="hFrcGvTJKsKwsUpcrMJr4I">
-        <tr data-page-node-id="jOOCa1V7F87WSw6c5uLRKW"><td data-page-node-id="fqcCenj266EXQh6zrnOsi5"><b data-page-node-id="suQJl1lJBKpAxg8vhngGvY">插件</b></td><td data-page-node-id="iWT3SGlxx9pOO70sutjEQm">工具箱（封装外部 API）</td><td data-page-node-id="2Ze4h1vNQf7WAsH1A4WZAK">需实时/专业外部信息</td></tr>
-        <tr data-page-node-id="4RdNVOWdCdhfORboG0jjaz"><td data-page-node-id="H7ketL2btIbqUt8ePBllWH"><b data-page-node-id="HaB3ZyGHVjEsGYXzmWR7T0">工作流</b></td><td data-page-node-id="E68kWKYU662vyFqIizCaWB">流水线（多步骤可控）</td><td data-page-node-id="KDzZ96dTqwNP0eZG295oih">步骤固定、结果稳定可控</td></tr>
-        <tr data-page-node-id="0wGN8DMQ3ecdBkHfxIQCNv"><td data-page-node-id="IWREA5b4zE5FPHkFBWo5Pq"><b data-page-node-id="ZgBELTbSg9gZPxqyKSv087">对话流</b></td><td data-page-node-id="hWxZicofTOkvXZFICwASLs">连续对话（记忆上下文）</td><td data-page-node-id="1LGaaRCYBr9mY4Y1CAXkYR">需多轮、记住历史上下文</td></tr>
-        <tr data-page-node-id="OLagHNI1S7itphVG2HxeQO"><td data-page-node-id="FzZBLtMjgFCfpalTGJcNVD"><b data-page-node-id="ayFQ6vNN48qRsPjWbBErO8">卡片</b></td><td data-page-node-id="UeAnzdp276hOiMelbcAPuN">信息看板（富媒体）</td><td data-page-node-id="ps83dn02Nvjv1Y0ERs49l0">美化输出界面（须依附工作流/插件）</td></tr>
-      </tbody>
-    </table>
 
-    
-    <div class="pptgrid" data-cnt="15" data-page-node-id="Jkq9pfZDqC8FrpKgwwWqcK">
-      <figure class="wxfig" data-page-node-id="i7VpPaEXkwtqEzfdNT2bFe">
-  <img src="../media/coze/p008.jpg" alt="课件第 8 页" loading="lazy" data-page-node-id="ypfwGvitgHMK6AFnUoXDo8">
-</figure>
-      <figure class="wxfig" data-page-node-id="lfQdxCpEzlJaobz1bdve4b">
-  <img src="../media/coze/p030.jpg" alt="课件第 30 页" loading="lazy" data-page-node-id="vU6TZRhUuoJqxgZrdVbpG5">
-</figure>
-      <figure class="wxfig" data-page-node-id="Sbx1z9ITO7xoMMKkEBpBmi">
-  <img src="../media/coze/p031.jpg" alt="课件第 31 页" loading="lazy" data-page-node-id="zMAt7roe6cPc0VOeTwLfy9">
-</figure>
-      <figure class="wxfig" data-page-node-id="6Sdjk40zTBKaLCQRqdQOaK">
-  <img src="../media/coze/p032.jpg" alt="课件第 32 页" loading="lazy" data-page-node-id="9EyTChsT4h2UHWZz6Hys3o">
-</figure>
-      <figure class="wxfig" data-page-node-id="BGPrDkkyFiW4KcSHeo5gwP">
-  <img src="../media/coze/p053.jpg" alt="课件第 53 页" loading="lazy" data-page-node-id="gDW3gW19qxTTu8KCd6sfGl">
-</figure>
-      <figure class="wxfig" data-page-node-id="sxHCYPzbViEBXDHa6QlgQM">
-  <img src="../media/coze/p054.jpg" alt="课件第 54 页" loading="lazy" data-page-node-id="0JnKbdQvAIbzhxGPRIOjLx">
-</figure>
-      <figure class="wxfig" data-page-node-id="tUOI6CTwaVAAICvT6Bf6B1">
-  <img src="../media/coze/p055.jpg" alt="课件第 55 页" loading="lazy" data-page-node-id="uG0XdajvZJWikfUptd8UjD">
-</figure>
-      <figure class="wxfig" data-page-node-id="sKwpavWxgkBG6XtsLSSFd4">
-  <img src="../media/coze/p056.jpg" alt="课件第 56 页" loading="lazy" data-page-node-id="Qu3qaF8w5DBEjB0DKAHZg8">
-</figure>
-      <figure class="wxfig" data-page-node-id="A0gMz1dfbBnwPFGEJpzLx2">
-  <img src="../media/coze/p057.jpg" alt="课件第 57 页" loading="lazy" data-page-node-id="5yHU218WG4Ohcw2AFxkIcs">
-</figure>
-      <figure class="wxfig" data-page-node-id="SY0W2h4f69Rp7UxsNg0zbW">
-  <img src="../media/coze/p075.jpg" alt="课件第 75 页" loading="lazy" data-page-node-id="Y1n4YMKenjcEQDWWu3fqVP">
-</figure>
-      <figure class="wxfig" data-page-node-id="rNPMhDPWYgI351vmGSH6GN">
-  <img src="../media/coze/p078.jpg" alt="课件第 78 页" loading="lazy" data-page-node-id="ix44g3GmXe8XNLIbTQ70H1">
-</figure>
-      <figure class="wxfig" data-page-node-id="2QeWsSAb6puNqERyhmSI2n">
-  <img src="../media/coze/p079.jpg" alt="课件第 79 页" loading="lazy" data-page-node-id="1iVHwKgsb34CZG4NcCV00c">
-</figure>
-      <figure class="wxfig" data-page-node-id="hdd6HLHIzCNLkjCY4ITu2r">
-  <img src="../media/coze/p081.jpg" alt="课件第 81 页" loading="lazy" data-page-node-id="wdCxnNIlo8OTR6nsPjc56c">
-</figure>
-      <figure class="wxfig" data-page-node-id="vyLOOB5dMWQMnnkyytmNEY">
-  <img src="../media/coze/p083.jpg" alt="课件第 83 页" loading="lazy" data-page-node-id="aBbBtBrnPH7NFrxy75iAb5">
-</figure>
-      <figure class="wxfig" data-page-node-id="4700Fi3jmCEG9F7U675JDo">
-  <img src="../media/coze/p087.jpg" alt="课件第 87 页" loading="lazy" data-page-node-id="EPtdHwRKnPA4sQZ0P0Ao2V">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s44" data-page-node-id="HPGWt4yOygtZ4yJRQxwsdF">4.4　知识库赋能：防御性设计</h3>
-    <p data-page-node-id="kH5z0hjSzcbgzKAOeXblE9">参考 KB《软件防御性设计专家提示词》：在系统设计阶段识别故障点并嵌入恢复机制。对智能体，为工作流增加<b data-page-node-id="69f0QGZSnfLMKYo2O7VamE">异常/兜底分支</b>（选择器"否则"分支 + 变量聚合节点统一输出）；为提示词增加边界处理（超范围请求明确说明并尝试用通用知识回答）。把组件当作独立模块，便于测试与复用。</p>
-    <p><b>从“被动兜底”到“主动反思”（Reflexion 闭环）：</b>Shinn 等（2023）提出 <b>Reflexion</b> 言语强化学习框架——不修改模型权重，而是让智能体对任务失败做“口头反思”，并将反思文本存入<b>情景记忆缓冲区</b>供下一轮决策参考，在 HumanEval 代码基准上达到 <b>91% pass@1</b>（超越当时 GPT-4 基线的 80%）。</p>
+<span class="mod mod-kb" data-page-node-id="MVQUJgIjwXHST3H2dKim9W">拓展 · 智能体三大核心组件</span>
+    <p data-page-node-id="upykI1vOVoIscRKHYRkrim">① 推理 Reasoning（规划 + 反思）；② 工具 Tools（经函数调用访问搜索/API/数据库/代码解释器）；③ 记忆 Memory（短期会话上下文 + 长期跨会话个性化）。</p>
 
-          <h3 class="sec-h" id="s45" data-page-node-id="XSTawiMcoOSFAb5lhpgkUu">4.5 插件详解 & 4.6 编排详解</h3>
-    <p data-page-node-id="XRnNVJ0reeJUvoJjZnVhfR"><b data-page-node-id="zIbjRcDsKjAeCebux50jZT">插件</b>分三类来源：官方（优先用）/ 资源库 / 自定义（须先发布）。添加路径：编排→技能→"+"→搜索→展开工具→添加（如头条搜索、墨迹天气）。入参告诉插件做什么、出参以 JSON 返回，节点间用 {{变量}} 串联。<b>标准化趋势（MCP）</b>：模型上下文协议（MCP）采用 Client–Server 架构充当工具互联的“USB-C”标准，让外部工具得以“一次接入、多平台复用”，正是 4.1“低耦合/可复用”原则在生态层的落地。</p>
-    <p data-page-node-id="CjXPTWN7VgfV7CfhaUj7dx"><b data-page-node-id="fGY1mMbEWntUU0nRF0lqa0">工作流画布</b>：开始→处理/逻辑节点→结束，节点类型含大模型/插件/代码/知识库/消息，逻辑节点含选择器、循环、批处理。<b data-page-node-id="GSY9NQGz9SehrwSEViEtra">对话流</b>：大模型/意图识别节点读取历史对话、自动保存上下文，适合客服、顾问等需记忆的场景。案例：双语社交文案生成器=插件+大模型串联；AI 健身教练=对话流维持记忆。</p>
-
-    
-    <div class="pptgrid" data-cnt="10" data-page-node-id="bRBG9OEd0bTBu3s9uEUKGp">
-      <figure class="wxfig" data-page-node-id="YCSCzJvFAKINRSCUw3ZwbL">
-  <img src="../media/coze/p009.jpg" alt="课件第 9 页" loading="lazy" data-page-node-id="l8EoUpK6Hf19A6JKzEdj7M">
-</figure>
-      <figure class="wxfig" data-page-node-id="7TL2Z2WxMPdqiIsZggyZYS">
-  <img src="../media/coze/p010.jpg" alt="课件第 10 页" loading="lazy" data-page-node-id="uYBCRnbqKqBVvyOBClumN7">
-</figure>
-      <figure class="wxfig" data-page-node-id="EKDD6FpRP8BicqGdBsftV7">
-  <img src="../media/coze/p058.jpg" alt="课件第 58 页" loading="lazy" data-page-node-id="n7IaEEQDIlqPAYYmREw6gh">
-</figure>
-      <figure class="wxfig" data-page-node-id="08239f1apJxyUeDBxBIS2j">
-  <img src="../media/coze/p068.jpg" alt="课件第 68 页" loading="lazy" data-page-node-id="ZQlutMca4xOd5OhD2jg3Bw">
-</figure>
-      <figure class="wxfig" data-page-node-id="qayUrFv5eebPhcwfDibH22">
-  <img src="../media/coze/p076.jpg" alt="课件第 76 页" loading="lazy" data-page-node-id="1Sig2UaZcoDcX5jn7EvBDB">
-</figure>
-      <figure class="wxfig" data-page-node-id="0NGvhNmnbRSLENyRkG7oTs">
-  <img src="../media/coze/p077.jpg" alt="课件第 77 页" loading="lazy" data-page-node-id="xHcOgc4JgE06lX3PCPigBn">
-</figure>
-      <figure class="wxfig" data-page-node-id="no49Fzky7CiQCTFu7q8FGE">
-  <img src="../media/coze/p084.jpg" alt="课件第 84 页" loading="lazy" data-page-node-id="F8486Cnx3LSBVzAI4NqnW9">
-</figure>
-      <figure class="wxfig" data-page-node-id="P1dktDZl7fIRFAlxEnVQHT">
-  <img src="../media/coze/p085.jpg" alt="课件第 85 页" loading="lazy" data-page-node-id="BJ1DuMrVQ2ERHW5sHVx45n">
-</figure>
-      <figure class="wxfig" data-page-node-id="mrqi8ULJ0oCZvqEq2wUblE">
-  <img src="../media/coze/p099.jpg" alt="课件第 99 页" loading="lazy" data-page-node-id="3RdHViiiC5vJFDDwUCP614">
-</figure>
-      <figure class="wxfig" data-page-node-id="Vc2c5E23BTN1jRJza0j2OL">
-  <img src="../media/coze/p103.jpg" alt="课件第 103 页" loading="lazy" data-page-node-id="GUXtScFY6vEIGR8UuquGyW">
-</figure>
-    </div>
-
-      
-
-    
+<div class="termbox" data-page-node-id="Gw5kRp2gazbbV5BPBcW1XR">
+  <h4 data-page-node-id="ma3BFRjU31uMiF1RtUawOr">📌 系统总体设计与智能体架构 · 核心术语</h4>
+  <ul data-page-node-id="HGN1UqIkfB2td0fjGYzuYq">
+    <li data-page-node-id="NxvuinOvjx09KlIrkG40Io"><span class="term" data-def="模块内部职责紧密相关（高内聚），模块之间依赖尽量少（低耦合），是提升可维护性与可扩展性的核心设计原则。" data-page-node-id="nMhDBYAMBF1JSXT0PRKTJR">高内聚低耦合</span></li>
+    <li data-page-node-id="PR0xrsIxy8lJpL9XCX8suk"><span class="term" data-def="系统的顶层结构蓝图，描述组件划分、职责与交互关系；本章以智能体系统总体架构为例。" data-page-node-id="ULzG17uylnjUTGXiFfsz8g">架构</span></li>
+    <li data-page-node-id="KvajLPWUnB6h8FHNbu1xR7"><span class="term" data-def="统一接收外部请求并路由到内部服务/插件的入口层，负责认证、限流与协议转换。" data-page-node-id="xHLeWt3EDvc2rul7qTbutQ">API 网关</span></li>
+    <li data-page-node-id="H8CBBxQKuzrnhDINuugyhB"><span class="term" data-def="针对反复出现设计问题的可复用方案，如分层、适配器、策略模式等。" data-page-node-id="wCy9EuNA8Vuu1lFQWWJg8r">设计模式</span></li>
+    <li data-page-node-id="fz9MnbAGsqyD4rqYWtHZeD"><span class="term" data-def="可独立设计、测试与替换的系统组成单元，是总体设计的基本构件。" data-page-node-id="fbNoQXw3LrTxko6DBeSd2C">模块</span></li>
+  </ul>
+</div>
     <h3 class="ppt-src-h">第8章《领域对象建模》</h3>
     <div class="ppt-gallery">
       <figure><img loading="lazy" src="../images/ppt/p08_005.jpg" alt="第8章 P.5"></figure>
@@ -609,91 +497,140 @@
       <figure><img loading="lazy" src="../images/ppt/p08_094.jpg" alt="第8章 P.94"></figure>
       <figure><img loading="lazy" src="../images/ppt/p08_095.jpg" alt="第8章 P.95"></figure>
     </div>
-<h3 class="ppt-src-h">第10章《系统应用架构设计》</h3>
-    <div class="ppt-gallery">
-      <figure><img loading="lazy" src="../images/ppt/p10_005.jpg" alt="第10章 P.5"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_006.jpg" alt="第10章 P.6"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_007.jpg" alt="第10章 P.7"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_008.jpg" alt="第10章 P.8"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_009.jpg" alt="第10章 P.9"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_010.jpg" alt="第10章 P.10"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_011.jpg" alt="第10章 P.11"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_012.jpg" alt="第10章 P.12"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_013.jpg" alt="第10章 P.13"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_014.jpg" alt="第10章 P.14"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_015.jpg" alt="第10章 P.15"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_016.jpg" alt="第10章 P.16"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_017.jpg" alt="第10章 P.17"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_018.jpg" alt="第10章 P.18"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_019.jpg" alt="第10章 P.19"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_020.jpg" alt="第10章 P.20"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_021.jpg" alt="第10章 P.21"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_022.jpg" alt="第10章 P.22"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_023.jpg" alt="第10章 P.23"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_024.jpg" alt="第10章 P.24"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_025.jpg" alt="第10章 P.25"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_026.jpg" alt="第10章 P.26"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_027.jpg" alt="第10章 P.27"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_028.jpg" alt="第10章 P.28"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_029.jpg" alt="第10章 P.29"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_030.jpg" alt="第10章 P.30"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_031.jpg" alt="第10章 P.31"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_032.jpg" alt="第10章 P.32"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_033.jpg" alt="第10章 P.33"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_034.jpg" alt="第10章 P.34"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_035.jpg" alt="第10章 P.35"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_036.jpg" alt="第10章 P.36"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_037.jpg" alt="第10章 P.37"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_038.jpg" alt="第10章 P.38"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_039.jpg" alt="第10章 P.39"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_040.jpg" alt="第10章 P.40"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_041.jpg" alt="第10章 P.41"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_042.jpg" alt="第10章 P.42"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_043.jpg" alt="第10章 P.43"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_044.jpg" alt="第10章 P.44"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_045.jpg" alt="第10章 P.45"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_046.jpg" alt="第10章 P.46"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_047.jpg" alt="第10章 P.47"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_048.jpg" alt="第10章 P.48"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_049.jpg" alt="第10章 P.49"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p10_050.jpg" alt="第10章 P.50"></figure>
+<h3 class="sec-h" id="s43" data-page-node-id="DHwzTP72BaisW717o4YdBR">4.3　四种扩展能力怎么选</h3>
+    <table data-page-node-id="gceomtWopG9ly3VEuBmWRO">
+      <thead data-page-node-id="Z1nLapK99jK3UVuNCcJmGh"><tr data-page-node-id="AuOw66zGfdqQYXhh6OONHY"><th data-page-node-id="4CW75IJCrO9Nld0uOsUTfk">能力</th><th data-page-node-id="FZCbUw6hUXZQLiRxmzE03v">本质</th><th data-page-node-id="HPnj2Hyspf5QPEuOHWu0EJ">何时选</th></tr></thead>
+      <tbody data-page-node-id="hFrcGvTJKsKwsUpcrMJr4I">
+        <tr data-page-node-id="jOOCa1V7F87WSw6c5uLRKW"><td data-page-node-id="fqcCenj266EXQh6zrnOsi5"><b data-page-node-id="suQJl1lJBKpAxg8vhngGvY">插件</b></td><td data-page-node-id="iWT3SGlxx9pOO70sutjEQm">工具箱（封装外部 API）</td><td data-page-node-id="2Ze4h1vNQf7WAsH1A4WZAK">需实时/专业外部信息</td></tr>
+        <tr data-page-node-id="4RdNVOWdCdhfORboG0jjaz"><td data-page-node-id="H7ketL2btIbqUt8ePBllWH"><b data-page-node-id="HaB3ZyGHVjEsGYXzmWR7T0">工作流</b></td><td data-page-node-id="E68kWKYU662vyFqIizCaWB">流水线（多步骤可控）</td><td data-page-node-id="KDzZ96dTqwNP0eZG295oih">步骤固定、结果稳定可控</td></tr>
+        <tr data-page-node-id="0wGN8DMQ3ecdBkHfxIQCNv"><td data-page-node-id="IWREA5b4zE5FPHkFBWo5Pq"><b data-page-node-id="ZgBELTbSg9gZPxqyKSv087">对话流</b></td><td data-page-node-id="hWxZicofTOkvXZFICwASLs">连续对话（记忆上下文）</td><td data-page-node-id="1LGaaRCYBr9mY4Y1CAXkYR">需多轮、记住历史上下文</td></tr>
+        <tr data-page-node-id="OLagHNI1S7itphVG2HxeQO"><td data-page-node-id="FzZBLtMjgFCfpalTGJcNVD"><b data-page-node-id="ayFQ6vNN48qRsPjWbBErO8">卡片</b></td><td data-page-node-id="UeAnzdp276hOiMelbcAPuN">信息看板（富媒体）</td><td data-page-node-id="ps83dn02Nvjv1Y0ERs49l0">美化输出界面（须依附工作流/插件）</td></tr>
+      </tbody>
+    </table>
+
+
+    <div class="pptgrid" data-cnt="15" data-page-node-id="Jkq9pfZDqC8FrpKgwwWqcK">
+      <figure class="wxfig" data-page-node-id="i7VpPaEXkwtqEzfdNT2bFe">
+  <img src="../media/coze/p008.jpg" alt="课件第 8 页" loading="lazy" data-page-node-id="ypfwGvitgHMK6AFnUoXDo8">
+</figure>
+      <figure class="wxfig" data-page-node-id="lfQdxCpEzlJaobz1bdve4b">
+  <img src="../media/coze/p030.jpg" alt="课件第 30 页" loading="lazy" data-page-node-id="vU6TZRhUuoJqxgZrdVbpG5">
+</figure>
+      <figure class="wxfig" data-page-node-id="Sbx1z9ITO7xoMMKkEBpBmi">
+  <img src="../media/coze/p031.jpg" alt="课件第 31 页" loading="lazy" data-page-node-id="zMAt7roe6cPc0VOeTwLfy9">
+</figure>
+      <figure class="wxfig" data-page-node-id="6Sdjk40zTBKaLCQRqdQOaK">
+  <img src="../media/coze/p032.jpg" alt="课件第 32 页" loading="lazy" data-page-node-id="9EyTChsT4h2UHWZz6Hys3o">
+</figure>
+      <figure class="wxfig" data-page-node-id="BGPrDkkyFiW4KcSHeo5gwP">
+  <img src="../media/coze/p053.jpg" alt="课件第 53 页" loading="lazy" data-page-node-id="gDW3gW19qxTTu8KCd6sfGl">
+</figure>
+      <figure class="wxfig" data-page-node-id="sxHCYPzbViEBXDHa6QlgQM">
+  <img src="../media/coze/p054.jpg" alt="课件第 54 页" loading="lazy" data-page-node-id="0JnKbdQvAIbzhxGPRIOjLx">
+</figure>
+      <figure class="wxfig" data-page-node-id="tUOI6CTwaVAAICvT6Bf6B1">
+  <img src="../media/coze/p055.jpg" alt="课件第 55 页" loading="lazy" data-page-node-id="uG0XdajvZJWikfUptd8UjD">
+</figure>
+      <figure class="wxfig" data-page-node-id="sKwpavWxgkBG6XtsLSSFd4">
+  <img src="../media/coze/p056.jpg" alt="课件第 56 页" loading="lazy" data-page-node-id="Qu3qaF8w5DBEjB0DKAHZg8">
+</figure>
+      <figure class="wxfig" data-page-node-id="A0gMz1dfbBnwPFGEJpzLx2">
+  <img src="../media/coze/p057.jpg" alt="课件第 57 页" loading="lazy" data-page-node-id="5yHU218WG4Ohcw2AFxkIcs">
+</figure>
+      <figure class="wxfig" data-page-node-id="SY0W2h4f69Rp7UxsNg0zbW">
+  <img src="../media/coze/p075.jpg" alt="课件第 75 页" loading="lazy" data-page-node-id="Y1n4YMKenjcEQDWWu3fqVP">
+</figure>
+      <figure class="wxfig" data-page-node-id="rNPMhDPWYgI351vmGSH6GN">
+  <img src="../media/coze/p078.jpg" alt="课件第 78 页" loading="lazy" data-page-node-id="ix44g3GmXe8XNLIbTQ70H1">
+</figure>
+      <figure class="wxfig" data-page-node-id="2QeWsSAb6puNqERyhmSI2n">
+  <img src="../media/coze/p079.jpg" alt="课件第 79 页" loading="lazy" data-page-node-id="1iVHwKgsb34CZG4NcCV00c">
+</figure>
+      <figure class="wxfig" data-page-node-id="hdd6HLHIzCNLkjCY4ITu2r">
+  <img src="../media/coze/p081.jpg" alt="课件第 81 页" loading="lazy" data-page-node-id="wdCxnNIlo8OTR6nsPjc56c">
+</figure>
+      <figure class="wxfig" data-page-node-id="vyLOOB5dMWQMnnkyytmNEY">
+  <img src="../media/coze/p083.jpg" alt="课件第 83 页" loading="lazy" data-page-node-id="aBbBtBrnPH7NFrxy75iAb5">
+</figure>
+      <figure class="wxfig" data-page-node-id="4700Fi3jmCEG9F7U675JDo">
+  <img src="../media/coze/p087.jpg" alt="课件第 87 页" loading="lazy" data-page-node-id="EPtdHwRKnPA4sQZ0P0Ao2V">
+</figure>
     </div>
-<h3 class="ppt-src-h">第11章《接口层设计》</h3>
+
+
+<span class="mod mod-kb" data-page-node-id="rqBAKrTuDSPChppTZFfP6u">拓展 · Agentic 架构 vs Agentic 工作流</span>
+    <p data-page-node-id="d9wUmDvPD2MPuFKU38EIEq">架构回答"系统由什么构成"（相对稳定骨架：≥1 个可决策 Agent + 工具 + 记忆）；工作流回答"系统如何运转"（计划→分解→工具执行→反思调整，随任务动态变化）。</p>
+    <div class="callout src" data-page-node-id="1lBCDZOqJaoaf9CPmyZDci">📚 来源：ima 知识库《智能体宇宙》。</div>
+<h3 class="sec-h" id="s44" data-page-node-id="HPGWt4yOygtZ4yJRQxwsdF">4.4　知识库赋能：防御性设计</h3>
+    <p data-page-node-id="kH5z0hjSzcbgzKAOeXblE9">参考 KB《软件防御性设计专家提示词》：在系统设计阶段识别故障点并嵌入恢复机制。对智能体，为工作流增加<b data-page-node-id="69f0QGZSnfLMKYo2O7VamE">异常/兜底分支</b>（选择器"否则"分支 + 变量聚合节点统一输出）；为提示词增加边界处理（超范围请求明确说明并尝试用通用知识回答）。把组件当作独立模块，便于测试与复用。</p>
+    <p><b>从“被动兜底”到“主动反思”（Reflexion 闭环）：</b>Shinn 等（2023）提出 <b>Reflexion</b> 言语强化学习框架——不修改模型权重，而是让智能体对任务失败做“口头反思”，并将反思文本存入<b>情景记忆缓冲区</b>供下一轮决策参考，在 HumanEval 代码基准上达到 <b>91% pass@1</b>（超越当时 GPT-4 基线的 80%）。</p>
+
+<h3 class="ppt-src-h">第14章《数据层设计》</h3>
     <div class="ppt-gallery">
-      <figure><img loading="lazy" src="../images/ppt/p11_005.jpg" alt="第11章 P.5"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_006.jpg" alt="第11章 P.6"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_007.jpg" alt="第11章 P.7"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_008.jpg" alt="第11章 P.8"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_009.jpg" alt="第11章 P.9"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_010.jpg" alt="第11章 P.10"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_011.jpg" alt="第11章 P.11"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_012.jpg" alt="第11章 P.12"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_013.jpg" alt="第11章 P.13"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_014.jpg" alt="第11章 P.14"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_015.jpg" alt="第11章 P.15"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_016.jpg" alt="第11章 P.16"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_017.jpg" alt="第11章 P.17"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_018.jpg" alt="第11章 P.18"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_019.jpg" alt="第11章 P.19"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_020.jpg" alt="第11章 P.20"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_021.jpg" alt="第11章 P.21"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_022.jpg" alt="第11章 P.22"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_023.jpg" alt="第11章 P.23"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_024.jpg" alt="第11章 P.24"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_025.jpg" alt="第11章 P.25"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_026.jpg" alt="第11章 P.26"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_027.jpg" alt="第11章 P.27"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_028.jpg" alt="第11章 P.28"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_029.jpg" alt="第11章 P.29"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_030.jpg" alt="第11章 P.30"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_031.jpg" alt="第11章 P.31"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_032.jpg" alt="第11章 P.32"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_033.jpg" alt="第11章 P.33"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_034.jpg" alt="第11章 P.34"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_035.jpg" alt="第11章 P.35"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_036.jpg" alt="第11章 P.36"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p11_037.jpg" alt="第11章 P.37"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_005.jpg" alt="第14章 P.5"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_006.jpg" alt="第14章 P.6"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_007.jpg" alt="第14章 P.7"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_008.jpg" alt="第14章 P.8"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_009.jpg" alt="第14章 P.9"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_010.jpg" alt="第14章 P.10"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_011.jpg" alt="第14章 P.11"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_012.jpg" alt="第14章 P.12"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_013.jpg" alt="第14章 P.13"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_014.jpg" alt="第14章 P.14"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_015.jpg" alt="第14章 P.15"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_016.jpg" alt="第14章 P.16"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_017.jpg" alt="第14章 P.17"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_018.jpg" alt="第14章 P.18"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_019.jpg" alt="第14章 P.19"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_020.jpg" alt="第14章 P.20"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_021.jpg" alt="第14章 P.21"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_022.jpg" alt="第14章 P.22"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_023.jpg" alt="第14章 P.23"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_024.jpg" alt="第14章 P.24"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_025.jpg" alt="第14章 P.25"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_026.jpg" alt="第14章 P.26"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_027.jpg" alt="第14章 P.27"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_028.jpg" alt="第14章 P.28"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p14_029.jpg" alt="第14章 P.29"></figure>
     </div>
+          <h3 class="sec-h" id="s45" data-page-node-id="XSTawiMcoOSFAb5lhpgkUu">4.5–4.6　插件与编排详解</h3>
+    <p data-page-node-id="XRnNVJ0reeJUvoJjZnVhfR"><b data-page-node-id="zIbjRcDsKjAeCebux50jZT">插件</b>分三类来源：官方（优先用）/ 资源库 / 自定义（须先发布）。添加路径：编排→技能→"+"→搜索→展开工具→添加（如头条搜索、墨迹天气）。入参告诉插件做什么、出参以 JSON 返回，节点间用 {{变量}} 串联。<b>标准化趋势（MCP）</b>：模型上下文协议（MCP）采用 Client–Server 架构充当工具互联的“USB-C”标准，让外部工具得以“一次接入、多平台复用”，正是 4.1“低耦合/可复用”原则在生态层的落地。</p>
+    <p data-page-node-id="CjXPTWN7VgfV7CfhaUj7dx"><b data-page-node-id="fGY1mMbEWntUU0nRF0lqa0">工作流画布</b>：开始→处理/逻辑节点→结束，节点类型含大模型/插件/代码/知识库/消息，逻辑节点含选择器、循环、批处理。<b data-page-node-id="GSY9NQGz9SehrwSEViEtra">对话流</b>：大模型/意图识别节点读取历史对话、自动保存上下文，适合客服、顾问等需记忆的场景。案例：双语社交文案生成器=插件+大模型串联；AI 健身教练=对话流维持记忆。</p>
+
+
+
+
+
+
+
+<span class="mod mod-kb" data-page-node-id="LCjR1zJCQVuCUfJi73nAYU">前沿 · MCP 重构 Agent 工具生态</span>
+    <p data-page-node-id="oMGR7t2oOSXqFPQhZUdUsG">MCP（模型上下文协议）为"工具—模型"提供统一标准接口，拓宽应用边界、降低集成成本、提升互操作性。设计建议：工具与权限成对定义，遵循最小权限原则。吴恩达提醒落地仍需关注稳定性与安全。</p>
+<h3 class="ppt-src-h">第13章《面向服务设计》</h3>
+    <div class="ppt-gallery">
+      <figure><img loading="lazy" src="../images/ppt/p13_005.jpg" alt="第13章 P.5"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_006.jpg" alt="第13章 P.6"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_007.jpg" alt="第13章 P.7"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_008.jpg" alt="第13章 P.8"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_009.jpg" alt="第13章 P.9"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_010.jpg" alt="第13章 P.10"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_011.jpg" alt="第13章 P.11"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_012.jpg" alt="第13章 P.12"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_013.jpg" alt="第13章 P.13"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_014.jpg" alt="第13章 P.14"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_015.jpg" alt="第13章 P.15"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_016.jpg" alt="第13章 P.16"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_017.jpg" alt="第13章 P.17"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_018.jpg" alt="第13章 P.18"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_019.jpg" alt="第13章 P.19"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_020.jpg" alt="第13章 P.20"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_021.jpg" alt="第13章 P.21"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_022.jpg" alt="第13章 P.22"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_023.jpg" alt="第13章 P.23"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p13_024.jpg" alt="第13章 P.24"></figure>
+    </div>
+<h3 class="sec-h" id="s47">4.7　架构建模回归：组件图、时序图与 MCP 接口契约</h3>
+    <p>平台画布是“实现”，建模图是“规格”。正确的顺序是先画图、评审接口，再进入 Coze / Dify 拖拽。否则很容易做出能演示但说不清边界的系统。本节把经典面向对象设计中的组件图、时序图，与本章讲过的 MCP 工程标准接起来。</p>
+
 <h3 class="ppt-src-h">第12章《面向对象设计》</h3>
     <div class="ppt-gallery">
       <figure><img loading="lazy" src="../images/ppt/p12_005.jpg" alt="第12章 P.5"></figure>
@@ -767,88 +704,229 @@
       <figure><img loading="lazy" src="../images/ppt/p12_073.jpg" alt="第12章 P.73"></figure>
       <figure><img loading="lazy" src="../images/ppt/p12_074.jpg" alt="第12章 P.74"></figure>
     </div>
-<h3 class="ppt-src-h">第13章《面向服务设计》</h3>
+    <p><b>4.7.1　组件图：模块、接口与依赖方向</b></p>
+    <p>组件图回答“系统由哪些可替换的部件组成、它们通过什么接口连接”。映射到智能体项目：组件可以是对话流、子智能体、知识库、插件或自定义代码节点；接口就是入参 / 出参契约；依赖方向即调用关系。高内聚低耦合的检查标准是：<b>换掉一个组件，其他组件只需改接口适配，不必重写逻辑</b>。</p>
+    <figure class="wxfig" style="text-align:center">
+      <svg viewBox="0 0 640 210" width="100%" style="max-width:640px;height:auto" role="img" aria-label="智能体组件图">
+        <title>智能体组件图</title>
+        <g fill="none" stroke="currentColor">
+          <rect x="20" y="75" width="100" height="44" rx="6"/>
+          <rect x="150" y="75" width="100" height="44" rx="6"/>
+          <rect x="280" y="75" width="110" height="44" rx="6"/>
+          <rect x="440" y="32" width="110" height="44" rx="6"/>
+          <rect x="440" y="118" width="110" height="44" rx="6"/>
+          <rect x="280" y="150" width="110" height="44" rx="6"/>
+          <line x1="120" y1="97" x2="150" y2="97"/>
+          <line x1="250" y1="97" x2="280" y2="97"/>
+          <line x1="390" y1="90" x2="440" y2="60"/>
+          <line x1="390" y1="105" x2="440" y2="140"/>
+          <line x1="335" y1="119" x2="335" y2="150"/>
+        </g>
+        <g fill="currentColor" style="font-size:12px">
+          <text x="70" y="101" text-anchor="middle">用户入口</text>
+          <text x="200" y="101" text-anchor="middle">意图识别</text>
+          <text x="335" y="101" text-anchor="middle">工作流编排</text>
+          <text x="495" y="58" text-anchor="middle">知识库检索</text>
+          <text x="495" y="144" text-anchor="middle">插件 / 工具</text>
+          <text x="335" y="176" text-anchor="middle">大模型生成</text>
+          <text x="320" y="205" text-anchor="middle" style="font-size:11px">箭头为调用方向，返回值沿原路返回</text>
+        </g>
+      </svg>
+      <figcaption>图 4-7　组件图示例：年度热词档案馆（替换任一组件只需适配接口）</figcaption>
+    </figure>
+
+<h3 class="ppt-src-h">第10章《系统应用架构设计》</h3>
     <div class="ppt-gallery">
-      <figure><img loading="lazy" src="../images/ppt/p13_005.jpg" alt="第13章 P.5"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_006.jpg" alt="第13章 P.6"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_007.jpg" alt="第13章 P.7"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_008.jpg" alt="第13章 P.8"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_009.jpg" alt="第13章 P.9"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_010.jpg" alt="第13章 P.10"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_011.jpg" alt="第13章 P.11"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_012.jpg" alt="第13章 P.12"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_013.jpg" alt="第13章 P.13"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_014.jpg" alt="第13章 P.14"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_015.jpg" alt="第13章 P.15"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_016.jpg" alt="第13章 P.16"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_017.jpg" alt="第13章 P.17"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_018.jpg" alt="第13章 P.18"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_019.jpg" alt="第13章 P.19"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_020.jpg" alt="第13章 P.20"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_021.jpg" alt="第13章 P.21"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_022.jpg" alt="第13章 P.22"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_023.jpg" alt="第13章 P.23"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p13_024.jpg" alt="第13章 P.24"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_005.jpg" alt="第10章 P.5"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_006.jpg" alt="第10章 P.6"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_007.jpg" alt="第10章 P.7"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_008.jpg" alt="第10章 P.8"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_009.jpg" alt="第10章 P.9"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_010.jpg" alt="第10章 P.10"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_011.jpg" alt="第10章 P.11"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_012.jpg" alt="第10章 P.12"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_013.jpg" alt="第10章 P.13"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_014.jpg" alt="第10章 P.14"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_015.jpg" alt="第10章 P.15"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_016.jpg" alt="第10章 P.16"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_017.jpg" alt="第10章 P.17"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_018.jpg" alt="第10章 P.18"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_019.jpg" alt="第10章 P.19"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_020.jpg" alt="第10章 P.20"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_021.jpg" alt="第10章 P.21"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_022.jpg" alt="第10章 P.22"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_023.jpg" alt="第10章 P.23"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_024.jpg" alt="第10章 P.24"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_025.jpg" alt="第10章 P.25"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_026.jpg" alt="第10章 P.26"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_027.jpg" alt="第10章 P.27"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_028.jpg" alt="第10章 P.28"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_029.jpg" alt="第10章 P.29"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_030.jpg" alt="第10章 P.30"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_031.jpg" alt="第10章 P.31"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_032.jpg" alt="第10章 P.32"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_033.jpg" alt="第10章 P.33"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_034.jpg" alt="第10章 P.34"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_035.jpg" alt="第10章 P.35"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_036.jpg" alt="第10章 P.36"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_037.jpg" alt="第10章 P.37"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_038.jpg" alt="第10章 P.38"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_039.jpg" alt="第10章 P.39"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_040.jpg" alt="第10章 P.40"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_041.jpg" alt="第10章 P.41"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_042.jpg" alt="第10章 P.42"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_043.jpg" alt="第10章 P.43"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_044.jpg" alt="第10章 P.44"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_045.jpg" alt="第10章 P.45"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_046.jpg" alt="第10章 P.46"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_047.jpg" alt="第10章 P.47"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_048.jpg" alt="第10章 P.48"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_049.jpg" alt="第10章 P.49"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p10_050.jpg" alt="第10章 P.50"></figure>
     </div>
-<h3 class="ppt-src-h">第14章《数据层设计》</h3>
+    <p><b>4.7.2　时序图：消息顺序与异常分支</b></p>
+    <p>时序图纵轴是时间、横轴是对象，箭头表示消息。它比组件图更适合检查“调用顺序对不对、有没有漏掉返回、异常走哪条路”。读图时重点关注三点：消息是否有返回、是否需要激活条表示处理中、是否用 <code>alt / else</code> 标注成功与兜底分支——后者正是 4.4 防御性设计在时序层面的落点。</p>
+    <figure class="wxfig" style="text-align:center">
+      <svg viewBox="0 0 640 250" width="100%" style="max-width:640px;height:auto" role="img" aria-label="智能体检索问答时序图">
+        <title>智能体检索问答时序图</title>
+        <g fill="none" stroke="currentColor">
+          <rect x="30" y="18" width="90" height="30" rx="5"/><rect x="170" y="18" width="90" height="30" rx="5"/><rect x="310" y="18" width="90" height="30" rx="5"/><rect x="450" y="18" width="90" height="30" rx="5"/>
+          <line x1="75" y1="48" x2="75" y2="225" stroke-dasharray="4 4"/>
+          <line x1="215" y1="48" x2="215" y2="225" stroke-dasharray="4 4"/>
+          <line x1="355" y1="48" x2="355" y2="225" stroke-dasharray="4 4"/>
+          <line x1="495" y1="48" x2="495" y2="225" stroke-dasharray="4 4"/>
+          <line x1="75" y1="75" x2="215" y2="75"/><path d="M207 71L215 75L207 79" />
+          <line x1="215" y1="105" x2="355" y2="105"/><path d="M347 101L355 105L347 109" />
+          <line x1="355" y1="130" x2="215" y2="130" stroke-dasharray="4 3"/><path d="M223 126L215 130L223 134" />
+          <line x1="215" y1="160" x2="495" y2="160"/><path d="M487 156L495 160L487 164" />
+          <line x1="495" y1="185" x2="215" y2="185" stroke-dasharray="4 3"/><path d="M223 181L215 185L223 189" />
+          <line x1="215" y1="212" x2="75" y2="212"/><path d="M83 208L75 212L83 216" />
+        </g>
+        <g fill="currentColor" style="font-size:12px">
+          <text x="75" y="38" text-anchor="middle">用户</text><text x="215" y="38" text-anchor="middle">对话流</text><text x="355" y="38" text-anchor="middle">知识库</text><text x="495" y="38" text-anchor="middle">插件</text>
+          <text x="145" y="69" text-anchor="middle" style="font-size:11px">提交问题</text>
+          <text x="285" y="99" text-anchor="middle" style="font-size:11px">检索 year=2021</text>
+          <text x="285" y="124" text-anchor="middle" style="font-size:11px">片段 + source_ref</text>
+          <text x="355" y="154" text-anchor="middle" style="font-size:11px">调用工具</text>
+          <text x="355" y="179" text-anchor="middle" style="font-size:11px">JSON 结果</text>
+          <text x="145" y="206" text-anchor="middle" style="font-size:11px">固定卡片回复</text>
+          <text x="320" y="243" text-anchor="middle" style="font-size:11px">若检索为空 → else：明确说明未收录，不编造</text>
+        </g>
+      </svg>
+      <figcaption>图 4-8　时序图示例：检索问答调用链（虚线为返回消息）</figcaption>
+    </figure>
+
+    <p><b>4.7.3　MCP 接口契约：把“插件怎么调用”写成规格</b></p>
+    <p>MCP（Model Context Protocol）用 Client–Server 架构为工具互联提供统一接口。一个可交付的工具不能只写“描述”，必须同时声明输入结构、输出结构、权限范围、错误码与超时。下面是 <code>archive_search</code> 工具的契约骨架，可直接作为智能体项目的接口设计模板。</p>
+    <pre><code>{
+  "name": "archive_search",
+  "description": "按年份与关键词检索热词档案，返回带出处的片段",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "year": {"type": "integer", "description": "检索年份"},
+      "keyword": {"type": "string", "description": "热词或主题"}
+    },
+    "required": ["year"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "items": {"type": "array", "items": {"type": "object"}},
+      "missing": {"type": "boolean"}
+    }
+  },
+  "authScope": "kb:read",
+  "errorCode": ["INVALID_YEAR", "NO_HIT", "FORBIDDEN"],
+  "timeoutMs": 3000
+}</code></pre>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>契约字段</th><th>设计要点</th><th>课程验收口径</th></tr></thead>
+        <tbody>
+          <tr><td><code>description</code></td><td>写给模型看的自然语言说明，决定模型何时调用</td><td>能否区分“该调用”与“不该调用”的场景</td></tr>
+          <tr><td><code>inputSchema</code></td><td>参数类型、必填项、枚举值；宁少勿多</td><td>缺必填参数时是否有明确报错</td></tr>
+          <tr><td><code>outputSchema</code></td><td>返回结构稳定，便于节点间用 JSON 路径取值</td><td>下游节点能否不靠猜字段名直接取值</td></tr>
+          <tr><td><code>authScope</code></td><td>最小权限原则，工具与权限成对定义</td><td>越权调用是否被拒绝并留痕</td></tr>
+          <tr><td><code>errorCode</code> / <code>timeoutMs</code></td><td>异常可识别、可重试、可降级</td><td>是否至少有一条异常测试用例</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout tip">💡 <b>与第 9 章衔接：</b>每个接口契约至少配 1 条正向用例与 1 条异常用例。组件图中的每个组件、时序图中的每条消息，都应在第 9 章测试追踪表中找到对应记录。架构评审本质上就是一次“设计审计”。</div>
+
+
+<span class="mod mod-kb">深度 · 架构视图与质量属性场景</span>
+<h4>专题：一张图说不清架构，要四个视图</h4>
+<p>“画个架构图”常被理解为画一堆方框和箭头。规范的架构建模要回答不同人的不同问题，因此要分视图：<b>逻辑视图</b>（系统由哪些功能模块构成，面向用户与分析师）、<b>运行视图</b>（进程、线程、调用时序与并发，面向集成者）、<b>开发视图</b>（代码结构、依赖、组件划分，面向开发者）、<b>物理视图</b>（部署位置、网络、数据与权限边界，面向运维）。再加上若干<b>用例场景</b>把四个视图串起来。对智能体系统，还须补一类特殊视图：<b>权限与数据流视图</b>——谁能把什么数据交给哪个工具，这是传统 IS 教材较少强调、但在档案与政务场景最关键的视图。</p>
+<p>质量属性不能只写“安全、高性能”，要写成可检验的<b>场景</b>，包含六个要素：刺激源、刺激、环境、制品、响应、响应度量。例如“未经授权的用户（刺激源）请求涉密目录全文（刺激），在正常服务时（环境），向档案问答智能体（制品）发起提问；系统应在 1 秒内拒答、不返回题名，并写入审计日志（响应），拒答准确率 100%、日志完整率 100%（度量）”。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>视图</th><th>回答的问题</th><th>A 包档案问答的对应内容</th><th>本章 4.7 的图示</th></tr></thead>
+    <tbody>
+      <tr><td>逻辑视图</td><td>有哪些模块、各自管什么</td><td>权限网关、检索器、生成器、工单器四个组件</td><td>组件图</td></tr>
+      <tr><td>运行视图</td><td>调用顺序与异常分支怎么走</td><td>先鉴权 → 再检索 → 后生成；越权时直接转拒答分支</td><td>时序图</td></tr>
+      <tr><td>开发视图</td><td>代码与依赖如何组织</td><td>结构化库与向量库分离，接口独立成模块</td><td>接口契约 C-</td></tr>
+      <tr><td>物理视图</td><td>部署在哪、数据如何隔离</td><td>内网部署，测试库与线上库分区</td><td>9.1.1 渠道决策</td></tr>
+      <tr><td>权限与数据流视图</td><td>谁能把什么数据交给哪个工具</td><td>档案员可查全量，普通用户仅见脱敏目录</td><td>契约中的权限字段</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>学生设计 A 包时最常见的错误，是把“权限检查”画成一个普通节点，且放在检索之后。用运行视图一画就暴露问题：检索节点已经把涉密题名读进上下文，后续即使拒答，信息也可能从兜底提示里泄漏。正确做法是把鉴权放在检索之前（权限前置），并在组件图上把“权限网关”标为独立组件、在契约 C- 中写明入参必须携带角色标识。一张时序图就能发现一个安全缺陷——这就是架构建模的价值：在写代码之前先把错误挡住。</p>
+<div class="callout tip">💡 <b>与实验衔接：</b>第 4 章平台无关版任务书要求“组件图 + 时序图 + 接口契约 + 失效点”。上表的五个视图可直接作为检查清单：交图前逐行核对，缺哪个视图补哪个。</div>
+
+<span class="mod mod-kb">深度 · 契约优先设计与接口演进</span>
+<h4>专题：先把接口写死，再动手实现</h4>
+<p>契约优先（Contract-First）是指先定义接口的入参、出参、错误码与权限要求，再分别实现服务端与客户端。对智能体系统尤其重要，因为工具调用是模型与外部世界的唯一通道：接口描述写得含糊，模型就会传错参数；错误码没定义，失败分支就无从兜底。一个合格的接口契约至少包含四段：<b>功能摘要</b>（这个工具在什么条件下该被调用）、<b>入参 schema</b>（字段名、类型、是否必填、枚举值）、<b>出参 schema</b>（成功结构、空结果表示）、<b>失败与权限</b>（错误码、拒答文案、是否写审计日志）。接口一旦发布，就要有版本策略：新增字段保持向后兼容，删除或改类型须升版本号。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>契约字段</th><th>v1 定义</th><th>v2 演进</th><th>兼容处理</th></tr></thead>
+    <tbody>
+      <tr><td>功能摘要</td><td>按年份检索开放档案目录</td><td>支持按年份 + 门类检索</td><td>旧调用不传门类时默认“全部”</td></tr>
+      <tr><td>入参 year</td><td>字符串，四位年份，必填</td><td>不变</td><td>保持不变</td></tr>
+      <tr><td>入参 role</td><td>枚举：guest / reader / archivist</td><td>新增 auditor 值</td><td>旧客户端不传时按 guest 处理</td></tr>
+      <tr><td>出参 items</td><td>数组，含 title、year、open_level</td><td>新增 source_id 字段</td><td>新增字段可选，旧客户端忽略</td></tr>
+      <tr><td>错误码</td><td>E_NO_PERMISSION / E_NOT_FOUND</td><td>新增 E_RATE_LIMIT</td><td>旧客户端遇到未知码走通用兜底</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>A 包的 <code>archive_search</code> 工具在 v1 时只有年份参数，模型调用频繁传错格式（把“2021 年”当字符串传入）。按契约优先重写：在 schema 中把 year 声明为“四位数字字符串，格式 YYYY”，并在功能摘要里写明“用户说年份时先规整为四位再调用”。v2 增加门类参数时，因为契约规定了“缺省为全部”，旧提示词无需修改即可继续工作。<b>契约不是技术文档，而是模型与系统之间的“法律”</b>——写清楚，模型才不会越界；留好版本，系统才能长期演进。</p>
+<h3 class="ppt-src-h">第11章《接口层设计》</h3>
     <div class="ppt-gallery">
-      <figure><img loading="lazy" src="../images/ppt/p14_005.jpg" alt="第14章 P.5"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_006.jpg" alt="第14章 P.6"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_007.jpg" alt="第14章 P.7"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_008.jpg" alt="第14章 P.8"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_009.jpg" alt="第14章 P.9"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_010.jpg" alt="第14章 P.10"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_011.jpg" alt="第14章 P.11"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_012.jpg" alt="第14章 P.12"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_013.jpg" alt="第14章 P.13"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_014.jpg" alt="第14章 P.14"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_015.jpg" alt="第14章 P.15"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_016.jpg" alt="第14章 P.16"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_017.jpg" alt="第14章 P.17"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_018.jpg" alt="第14章 P.18"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_019.jpg" alt="第14章 P.19"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_020.jpg" alt="第14章 P.20"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_021.jpg" alt="第14章 P.21"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_022.jpg" alt="第14章 P.22"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_023.jpg" alt="第14章 P.23"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_024.jpg" alt="第14章 P.24"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_025.jpg" alt="第14章 P.25"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_026.jpg" alt="第14章 P.26"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_027.jpg" alt="第14章 P.27"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_028.jpg" alt="第14章 P.28"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p14_029.jpg" alt="第14章 P.29"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_005.jpg" alt="第11章 P.5"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_006.jpg" alt="第11章 P.6"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_007.jpg" alt="第11章 P.7"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_008.jpg" alt="第11章 P.8"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_009.jpg" alt="第11章 P.9"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_010.jpg" alt="第11章 P.10"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_011.jpg" alt="第11章 P.11"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_012.jpg" alt="第11章 P.12"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_013.jpg" alt="第11章 P.13"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_014.jpg" alt="第11章 P.14"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_015.jpg" alt="第11章 P.15"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_016.jpg" alt="第11章 P.16"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_017.jpg" alt="第11章 P.17"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_018.jpg" alt="第11章 P.18"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_019.jpg" alt="第11章 P.19"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_020.jpg" alt="第11章 P.20"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_021.jpg" alt="第11章 P.21"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_022.jpg" alt="第11章 P.22"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_023.jpg" alt="第11章 P.23"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_024.jpg" alt="第11章 P.24"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_025.jpg" alt="第11章 P.25"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_026.jpg" alt="第11章 P.26"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_027.jpg" alt="第11章 P.27"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_028.jpg" alt="第11章 P.28"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_029.jpg" alt="第11章 P.29"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_030.jpg" alt="第11章 P.30"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_031.jpg" alt="第11章 P.31"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_032.jpg" alt="第11章 P.32"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_033.jpg" alt="第11章 P.33"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_034.jpg" alt="第11章 P.34"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_035.jpg" alt="第11章 P.35"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_036.jpg" alt="第11章 P.36"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p11_037.jpg" alt="第11章 P.37"></figure>
     </div>
-<h2 class="part p3" data-page-node-id="anMB0GLmK3DVEetrh6plt0">第三部分　拓展练习</h2>
-      <h3 class="sec-h" id="kb" data-page-node-id="5q52nw90BvQspp1i59u6lQ">知识拓展与前沿</h3>
-    <span class="mod mod-kb" data-page-node-id="MVQUJgIjwXHST3H2dKim9W">拓展 · 智能体三大核心组件</span>
-    <p data-page-node-id="upykI1vOVoIscRKHYRkrim">① 推理 Reasoning（规划 + 反思）；② 工具 Tools（经函数调用访问搜索/API/数据库/代码解释器）；③ 记忆 Memory（短期会话上下文 + 长期跨会话个性化）。</p>
-    <span class="mod mod-kb" data-page-node-id="LCjR1zJCQVuCUfJi73nAYU">前沿 · MCP 重构 Agent 工具生态</span>
-    <p data-page-node-id="oMGR7t2oOSXqFPQhZUdUsG">MCP（模型上下文协议）为"工具—模型"提供统一标准接口，拓宽应用边界、降低集成成本、提升互操作性。设计建议：工具与权限成对定义，遵循最小权限原则。吴恩达提醒落地仍需关注稳定性与安全。</p>
-    <span class="mod mod-kb" data-page-node-id="rqBAKrTuDSPChppTZFfP6u">拓展 · Agentic 架构 vs Agentic 工作流</span>
-    <p data-page-node-id="d9wUmDvPD2MPuFKU38EIEq">架构回答"系统由什么构成"（相对稳定骨架：≥1 个可决策 Agent + 工具 + 记忆）；工作流回答"系统如何运转"（计划→分解→工具执行→反思调整，随任务动态变化）。</p>
-    <div class="callout src" data-page-node-id="1lBCDZOqJaoaf9CPmyZDci">📚 来源：ima 知识库《智能体宇宙》。</div>
-
-    
-<div class="termbox" data-page-node-id="Gw5kRp2gazbbV5BPBcW1XR">
-  <h4 data-page-node-id="ma3BFRjU31uMiF1RtUawOr">📌 系统总体设计与智能体架构 · 核心术语</h4>
-  <ul data-page-node-id="HGN1UqIkfB2td0fjGYzuYq">
-    <li data-page-node-id="NxvuinOvjx09KlIrkG40Io"><span class="term" data-def="模块内部职责紧密相关（高内聚），模块之间依赖尽量少（低耦合），是提升可维护性与可扩展性的核心设计原则。" data-page-node-id="nMhDBYAMBF1JSXT0PRKTJR">高内聚低耦合</span></li>
-    <li data-page-node-id="PR0xrsIxy8lJpL9XCX8suk"><span class="term" data-def="系统的顶层结构蓝图，描述组件划分、职责与交互关系；本章以智能体系统总体架构为例。" data-page-node-id="ULzG17uylnjUTGXiFfsz8g">架构</span></li>
-    <li data-page-node-id="KvajLPWUnB6h8FHNbu1xR7"><span class="term" data-def="统一接收外部请求并路由到内部服务/插件的入口层，负责认证、限流与协议转换。" data-page-node-id="xHLeWt3EDvc2rul7qTbutQ">API 网关</span></li>
-    <li data-page-node-id="H8CBBxQKuzrnhDINuugyhB"><span class="term" data-def="针对反复出现设计问题的可复用方案，如分层、适配器、策略模式等。" data-page-node-id="wCy9EuNA8Vuu1lFQWWJg8r">设计模式</span></li>
-    <li data-page-node-id="fz9MnbAGsqyD4rqYWtHZeD"><span class="term" data-def="可独立设计、测试与替换的系统组成单元，是总体设计的基本构件。" data-page-node-id="fbNoQXw3LrTxko6DBeSd2C">模块</span></li>
-  </ul>
-</div>
-
-<div class="casebox" data-page-node-id="HSsB5aCMse9CXW0oK1HuYe">
-  <h4 data-page-node-id="RjmCBxGxqeQydA8bd6MJyA">🧩 案例 · 高内聚低耦合的智能体架构</h4>
-  <ul data-page-node-id="Fk8Y4HFAp8BsM5tJxjHkNB">
-    <li data-page-node-id="92Pa26HERDyc0bE27Ss3sC"><b data-page-node-id="nRk25jGhWb1ASbxzo3ONdB">场景：</b>把‘查政策 / 答疑问 / 约咨询’拆成三个子智能体，由一个调度智能体按意图路由——改一个不影响另外两个，正是高内聚低耦合。</li>
-    <li data-page-node-id="n8T6OfEKBD6GzoaxcGEKJf"><b data-page-node-id="bA5AUH5TDBnP8MvHZ2CQjE">防御性：</b>总体设计阶段就标注‘如果用户问隐私怎么办’：给拒答边界与转人工节点，设计即伦理。</li>
-    <li data-page-node-id="uj2HqGEKnWNu6kZXwMrT5J"><b data-page-node-id="PlPANzlEBKYsAFlvVTOn4v">映射：</b>本章‘模块 + 接口’思想，可映射到各平台的主流程/子流程、工具或技能；也可用 MCP、函数调用或自定义代码实现接口。</li>
-  </ul>
-</div>
-
+<h2 class="part p3" data-page-node-id="anMB0GLmK3DVEetrh6plt0">练习思考</h2>
 <span class="mod mod-kb" id="lit" data-page-node-id="5VuxViFpnFSCsz5GsLFaBj">前沿文献 · 近三年精选（2023–2026）</span>
     <p data-page-node-id="8WRiJSnwUQJHxDWUxIdA7q">以下文献反映本章主题在智能体时代的最新进展，供学有余力的同学延伸阅读（链接指向原文/预印本）。</p>
           <div class="callout src" data-page-node-id="P3Mrr82ZRDFHZMNS5HfsAu">🎓 <b data-page-node-id="EhRCdiltJbVBiIOOQXboOq">学界观点</b>：牛力等（2024）指出大模型正重塑档案工作的数智转型路径；曹树金等（2023）论证生成式 AI 改变了情报学“研究—实践”的链路。两者都提示：总体设计与架构必须为“数据 / 知识”预留标准接口。</div>
@@ -869,42 +947,49 @@
         <div class="lit-meta" data-page-node-id="nZrwK6iHZMez0ePQmqW7lE">Wang et al., 2023, arXiv:2305.16291</div>
         <div class="lit-note" data-page-node-id="YqN2Jw1Z92jTgqso6D7cqV">终身学习与可组合可执行技能库（独特物品数 3.3×、技术树快 15.3×）</div></li>
 
-          <li data-page-node-id="k2MXIbjV0NzDknrQnj4iJ4"><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%9C%A8%E6%A1%A3%E6%A1%88%E5%B7%A5%E4%BD%9C%E6%95%B0%E6%99%BA%E8%BD%AC%E5%9E%8B%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8%EF%BC%9A%E6%96%B0%E6%9C%BA%E9%81%87%E3%80%81%E6%96%B0%E6%A8%A1%E5%BC%8F%E5%92%8C%E6%96%B0%E8%BD%AC%E5%8F%98" target="_blank" rel="noopener" data-page-node-id="JJTCMVJZhcjc11XHY1tcfc">大模型在档案工作数智转型中的应用：新机遇、新模式和新转变</a>
+          <li data-page-node-id="k2MXIbjV0NzDknrQnj4iJ4"><a href="https://ybda.yibin.gov.cn/xsjl/202503/t20250325_2105559.html" target="_blank" rel="noopener" data-page-node-id="JJTCMVJZhcjc11XHY1tcfc">大模型在档案工作数智转型中的应用：新机遇、新模式和新转变</a>
         <div class="lit-meta" data-page-node-id="X7w4O6WhrgboRI7z1NXqe4">牛力, 金持, 黎安润泽. 大模型在档案工作数智转型中的应用：新机遇、新模式和新转变[J]. 档案学通讯, 2024(6): 30-38.（需在 CNKI 检索题名获取）</div>
         <div class="lit-note" data-page-node-id="3dINLCmwLuL35aLJPxidGB">提出 CVP 技术栈与档案“物理—数字—知识”三空间协同框架</div></li>
 
-      <li data-page-node-id="fTJCK0yCbv8EjDA3qsUGZB"><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E4%BB%8E%20ChatGPT%20%E7%9C%8B%E7%94%9F%E6%88%90%E5%BC%8F%20AI%20%E5%AF%B9%E6%83%85%E6%8A%A5%E5%AD%A6%E7%A0%94%E7%A9%B6%E4%B8%8E%E5%AE%9E%E8%B7%B5%E7%9A%84%E5%BD%B1%E5%93%8D" target="_blank" rel="noopener" data-page-node-id="9B3YqKjwnTvp5Ifjjyf4Yy">从 ChatGPT 看生成式 AI 对情报学研究与实践的影响</a>
+      <li data-page-node-id="fTJCK0yCbv8EjDA3qsUGZB"><a href="https://www.castscs.org.cn/zk/zkgd/art/2023/art_1477c748b8254339b384a990662e7a04.html" target="_blank" rel="noopener" data-page-node-id="9B3YqKjwnTvp5Ifjjyf4Yy">从 ChatGPT 看生成式 AI 对情报学研究与实践的影响</a>
         <div class="lit-meta" data-page-node-id="QSzsyX7QFVtZz267Rp4h91">曹树金, 曹茹烨. 从 ChatGPT 看生成式 AI 对情报学研究与实践的影响[J]. 现代情报, 2023, 43(4): 3-10.（需在 CNKI 检索题名获取）</div>
         <div class="lit-note" data-page-node-id="q8YQW9RK9FBx5UooCpTMzt">从研究问题/数据源/范式三视角论述生成式 AI 对情报学的影响</div></li>
 
-      <li data-page-node-id="1GHRVbkLwYrCpYuGffDElO"><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E9%A9%B1%E5%8A%A8%E7%9A%84%E7%9F%A5%E8%AF%86%E7%BB%84%E7%BB%87%E6%96%B9%E6%B3%95%E9%9D%A9%E6%96%B0" target="_blank" rel="noopener" data-page-node-id="LR5FglezAUVjKlL1LQzWlJ">大语言模型驱动的知识组织方法革新</a>
+      <li data-page-node-id="1GHRVbkLwYrCpYuGffDElO"><a href="https://journals.istic.ac.cn/dlf/ch/reader/view_abstract.aspx?file_no=202505003" target="_blank" rel="noopener" data-page-node-id="LR5FglezAUVjKlL1LQzWlJ">大语言模型驱动的知识组织方法革新</a>
         <div class="lit-meta" data-page-node-id="gTYug5uLmhyA0M8hv1CA3j">王昊, 等. 大语言模型驱动的知识组织方法革新[J]. 情报理论与实践, 2024, 47(2): 1-9.（需在 CNKI 检索题名获取）</div>
         <div class="lit-note" data-page-node-id="k6cQpZDwNMsx6YmZteuzF8">从元数据、本体、图谱三方面论述 LLM 对知识组织的改造与图模协同</div></li>
 
     </ul>
         <div class="callout tip" data-page-node-id="6RnvOfA7PpF3XDPFAKKsN3">💡 <b data-page-node-id="tmO9s4CfgD1zjkY4CuhMlk">软考/职业考点</b>：本章对应 CISA「购置与开发(D3) 设计阶段审计」、软考高项「配置与变更管理」。架构评审本质上就是一次“设计审计”。</div>
 
-      <!-- 本章学习方法 -->
-    <div class="callout method" data-page-node-id="YAFVEI00sSWSGPqgITqR3C">
-      <span class="m-tag" data-page-node-id="jLrvDxIoaoKwHGBZcMnMJR">本章学习方法 · 5S 整理法（信息架构版）</span>
-      <p data-page-node-id="R9sMrliR72wpF9j5823yUx"><b data-page-node-id="Ri4EbzSuBWp20M2GG1BGeB">核心理念：</b>把精益/丰田的 5S 用到架构「断舍离」：去掉冗余模块、固定位置、明确边界，系统才好维护、好扩展。</p>
-      <p data-page-node-id="fXp042DAXfJqYIfO4UBq4G"><b data-page-node-id="1hxH9mlOKoERRwX69zVDio">四步/要点：</b>① 整理剔除无用功能与伪需求　② 整顿模块归位、单一职责，各司其职　③ 清扫清技术债、去冗余依赖　④ 清洁定设计规范，形成标准　⑤ 素养团队养成按规范设计的习惯</p>
-      <p data-page-node-id="1jZ3RTArgKrFX5me22qLgg"><b data-page-node-id="hqL9pFT53bMcqNIF8TtysS">与录屏结合：</b>录屏讲解你设计的智能体架构时，用 5S 逐项说明「这个模块为什么该留 / 该并 / 该删」。</p>
-    </div>
 
-              <!-- G3. 知识巩固与提高 -->
-    <h3 class="sec-h" id="review">知识巩固与提高</h3>
+
+<!-- AGENT-LIT-INJECT -->
+    <span class="mod mod-kb">📚 智能体工程必读文献 · 工程层 · 协议与标准（MCP）</span>
+    <ul class="lit-list">
+      <li>
+        <a href="https://modelcontextprotocol.io/specification/2025-03-26/" target="_blank" rel="noopener">Model Context Protocol (MCP) Specification（Linux Foundation / Agentic AI Foundation, 2025）</a>
+        <div class="lit-meta">模型上下文协议规范 2025-03-26（2025-11-25 修订）；GitHub github.com/modelcontextprotocol/specification</div>
+        <div class="lit-note">Agent 连接工具/数据源的开放标准，第4章“架构与工具”的协议基石</div>
+      </li>
+    </ul>
+<!-- /AGENT-LIT-INJECT -->
+
 
 <h3 class="sec-h" id="exp" data-page-node-id="F9mBTuNT2FBDSOg9RrQ9nW">上机实验 · 设计智能体总体架构</h3>
     <div class="labtask" data-page-node-id="gbWj0f6yLIIqjMNgbJGSo6">
-      <h3 data-page-node-id="qtKr64kqZhfLZ4Z2hNGt0l">📋 实验任务书</h3>
-      <p data-page-node-id="QMWFsIr8LxRevlx5lfjk3X"><b data-page-node-id="xeKsX6fk2PL0ci7yRVC5t3">目标：</b>基于需求产出可追溯的智能体总体架构图与失效点分析。</p>
-      <p data-page-node-id="hlbq2u5DS3NebbJ8vkwdnK"><b data-page-node-id="mwWwSMt7pZie8FTBoqgq84">环境：</b>任一可用智能体平台或框架 + 绘图工具（纸笔/在线画图均可）。</p>
-      <p data-page-node-id="O8GzEZbSNYruC9ujLMNyfd"><b data-page-node-id="CBNtjXmY3GQNQ66zkEMkgr">步骤：</b>① 画架构图（人设/技能/记忆）；② 标注需求对应；③ 用 KB 防御性设计提示词做失效点分析（3 点 + 恢复机制）；④ 在选用工具中搭建可演示的骨架或接口原型。</p>
-      <p data-page-node-id="3XTrWb20msUqzWp5JPm2mx"><b data-page-node-id="YPWDXgOjG2OGyqPivK4coN">交付物：</b>总体架构图 + 失效点分析清单 + 原型界面或关键配置截图。</p>
-      <p data-page-node-id="KAM114m0kyPDqKyBNxigyf"><b data-page-node-id="y94JiZiW1SS7vv1cwAP6wJ">评分点：</b>架构完整(30%) · 需求可追溯(25%) · 防御性分析(30%) · 骨架搭建(15%)。</p>
-    </div>
+  <h3>📋 实验任务书（平台无关版）</h3>
+  <p><b>项目编号：</b>C- / F-&lt;学号后三位&gt; · <b>上游输入：</b>第 3 章 RTM 与提示词 v1 · <b>本章输出：</b>组件图、时序图、接口契约 C-、失效点 F-（交第 5、7 章）</p>
+  <p><b>目标：</b>把需求与提示词转化为可追溯的架构模型，并对失效点做防御性设计。</p>
+  <p><b>环境：</b>平台型、框架型、本地脚本或纸笔概念验证任选，只需提供等价能力证据；不要求特定平台账号、截图或发布渠道。</p>
+  <p><b>步骤：</b>① 画组件图（感知 / 决策 / 工具 / 知识 / 界面）；② 画时序图（主流程 + 一条异常分支）；③ 写接口契约 C-（入参 / 出参 / 权限 / 失败处理）；④ 列三条失效点 F- 及恢复机制；⑤ 用个人数据实测一条异常分支；⑥ 记录一次 AI 生成架构图漏掉权限节点的修正。</p>
+  <p><b>交付物：</b>组件图 + 时序图 + 接口契约 C- + 失效点 F- 清单 + 异常分支实测记录。</p>
+  <p><b>评分点（九章统一口径）：</b>能力实现 40（架构建模 15 · 需求可追溯 10 · 失效点与恢复 15） · 过程证据 25（首次失败、参数/版本痕迹、原始运行记录、纠错记录） · 跨章衔接 20（复用上游编号与数据、输出可交接） · 合规与披露 15（权限边界、出处、AI 使用披露）。不及格红线见 <a href="lab-redesign.html">实验体系重构</a> 第四节。</p>
+</div>
+
     <h3 class="sec-h" id="labexp">🛠 分步操作 · 为项目设计智能体总体架构</h3>
+<div class="callout tip">💡 <b>平台说明：</b>以下分步操作只是<b>某一种工具上的示例路径</b>，用于建立操作直觉，不是必选环境或评分依据。用其他智能体平台、框架、本地脚本，甚至纸笔流程图完成同等能力证据，均可达成同一实验目标。评分以本节上方“平台无关版任务书”为准。</div>
+
     <span class="mod mod-lab" data-page-node-id="rXX2DhBTa0TAWdNw82AHR3">动手 · 分步操作</span>
     <ol data-page-node-id="inxB1Bkx7B0yzDmCAK3nTj">
       <li data-page-node-id="p8BoqJ7Zi1FUcHGQbNSDLk">基于第 3 章需求，绘制智能体架构图：人设/回复逻辑 + 技能（插件/工作流/知识库）+ 记忆。</li>
@@ -916,24 +1001,7 @@
       <summary data-page-node-id="urPtK6t5NBHspPnFaVCwTh">📝 架构图自检清单</summary>
       <p data-page-node-id="gvQtxGmSmt1fsfxojwXNQ5">□ 人设是否覆盖核心需求？<br data-page-node-id="nCWrnwDYoApHin1VirEjDg">□ 每个技能是否单一职责（高内聚）？<br data-page-node-id="u3zwRTIn7zeJxZeXdm2t8P">□ 组件间依赖是否最少（低耦合）？<br data-page-node-id="jtPuFUwcPn7EtgACAJH0gV">□ 是否都有异常/兜底分支（防御性）？<br data-page-node-id="kNtzmR0CAJKbMKVPEuHSOV">□ 记忆/知识是否分工清晰（动态 vs 静态）？</p>
     </details>
-<h3 class="exp-h" data-page-node-id="DPMSlcmBwhrSWjx45NMbTs">🔬 扩展实验（选做 2–3 项，巩固本章学法）</h3>
-    <div class="expext" data-page-node-id="CjpgQ2z5xHtNRWGRIzmUox">
-      <h4 data-page-node-id="IFcfTUbFVIKVBbwFEai291">扩展实验 1 · MCP 工具编排<span class="tag" data-page-node-id="s9oqJm9f0YeZ0pDcsETIG2">集成</span></h4>
-      <p data-page-node-id="HLSYLKMayzs8FlMSHTnq2P"><b data-page-node-id="F4ozV56Wtm5bGVzDugD7AB">任务：</b>用 MCP 把外部工具接入智能体，对比「硬编码 vs 标准协议」的效果。</p>
-      <p data-page-node-id="i4Ma0R2LYzwRjrCFzCtPAW"><b data-page-node-id="8H810h1WuiroxOU6BlPGn2">交付：</b>录屏讲清 MCP 的价值与适用边界。</p>
-    </div>
-    <div class="expext" data-page-node-id="srUc0ugjuLqvp1HBylxzlt">
-      <h4 data-page-node-id="cBfo8DKIzfzNAezwFuhCHO">扩展实验 2 · 对话流 vs 工作流<span class="tag" data-page-node-id="yki15THZLqXXxURTk6YoDl">选型</span></h4>
-      <p data-page-node-id="patalb7gMGcdhPoLtfZYnl"><b data-page-node-id="owLyGg43N3VG3Ac7Ra40H9">任务：</b>同一功能分别用对话流与工作流实现。</p>
-      <p data-page-node-id="koPU1QjzvgRJq8dfzLI7vu"><b data-page-node-id="MYMBqtj5YUo66OTH5qMU1y">交付：</b>录屏对比「何时该用哪条路径」，给出选型判据。</p>
-    </div>
-    <div class="expext" data-page-node-id="DloKnTOr2rRCTtno73aWwg">
-      <h4 data-page-node-id="jmYu9uX1dZcKCh2nd0WlFw">扩展实验 3 · 模块依赖图<span class="tag" data-page-node-id="CF6JI36GbRnf2e4oeJpACU">架构</span></h4>
-      <p data-page-node-id="lCazJEDSB8gX8mdDW2ZXar"><b data-page-node-id="QbEviIKmjvIyU5BVCcfNCu">任务：</b>画出模块依赖关系图，标出耦合点。</p>
-      <p data-page-node-id="uJCt3VyLCOar2imjOkzER8"><b data-page-node-id="VbVrHN5n1KdNjheoSIXE0R">交付：</b>费曼式讲清「低耦合为何易维护」，提出 1 处解耦方案。</p>
-    </div>
-
-    <h3 class="exp-h">🏛️ 名校对标进阶实验（选做 1–2 项，含操作要点与范例）</h3>
+<h3 class="exp-h">🏛️ 名校对标进阶实验（选做 1–2 项，含操作要点与范例）</h3>
     <div class="expext">
       <h4>进阶实验 A · 概念建模与同步组合（Concept Design）<span class="tag">MIT 6.1040 (E2/E3)</span></h4>
       <p><b>目标：</b>掌握“独立概念（Concept）+ 显式同步（Synchronization）”的模块化系统设计方法，避免把所有逻辑塞进一条长提示词。</p>
@@ -961,8 +1029,29 @@
       </details>
     </div>
 
-<h2 class="part p4" data-page-node-id="1MTwuIaFtaH8PQZRp2qRyS">第四部分　本章小结</h2>
-      <h3 class="sec-h" id="sum" data-page-node-id="tSK837Z3TJ2u4aJodyHaLl">本章小结</h3>
+      <h3 class="sec-h" id="caseext" data-page-node-id="yeaiXQIN0gimbamTWpyWOV">案例分析 · CubeMAP 智能体互联网架构</h3>
+      <div class="casebox" data-page-node-id="eQu9AlehAqZBTwBc15g2J5">
+        <p data-page-node-id="DKHEPKgrYn5kd4f3KDtgzH"><span class="tagx" data-page-node-id="IkiRxg6OSA5FfXx2Nj3L8Q">案例 B7-02</span> <b data-page-node-id="hzEvCfSHNN5Az9xZ5kFkTa">CubeMAP 智能体互联网体系架构创新与实践</b><br data-page-node-id="xwON5RvzpJwB1TdUYUtbLJ"><span class="cunit" data-page-node-id="3WDWHGHepH0cXDFywakzKS">申报单位：中国联合网络通信有限公司研究院</span></p>
+        <p data-page-node-id="v3TcHISyFjqpqZvudpAQ8z">本案例“CubeMAP 智能体互联网体系架构创新与实践”由中国联通研究院依托CubeMAP 智能体互联网平台提出并实践，聚焦解决人与智能体交互的门槛壁垒以及多智能体跨域协同的技术难点。针对当前智能体交互严重依赖即时通信应用、对老年及视障群体不友好等问题，案例首创“电话号码即智能体接入点”方案，打通传统电信网与智能体互联网，用户通过普通电话拨打专属号码即可与智能体语音互联，实现了通信入口的极大简化与泛在化。同时，为应对多智能体跨域协作中协议异构、互发现难等挑战，案例构建了基于服务层的跨域协同体系，通过智能体注册发现、多协议适配及动态组网等能力，实现了不同技术栈智能体间的协同调度。</p>
+        <p data-page-node-id="EELrx9pfZegFN1vzZGsJkX"><b data-page-node-id="AMozc0IkLmwcjotGurdP85">看点</b>：CubeMAP 解决的是两个层面的“连接”：人如何低门槛地连到智能体（电话号码即接入点），智能体之间如何跨域协同（注册发现 + 多协议适配 + 动态组网）。这两条正是体系结构设计中最难的部分。</p>
+      <p><b>🔗 与本章理论的关联：</b>① 「智能体互联网」的多体协作是 <b>4.2 智能体架构组成</b>在系统间的放大——单体四组件（感知/认知/行动/记忆）在跨体协作中升级为协议与契约；② 「互联还是自建」可用 <b>4.3 四种扩展能力怎么选</b>的框架逐项判断哪些交给工作流、哪些交给多智能体；③ 「跨体调用靠标准协议」是 <b>4.7.3 MCP 接口契约</b>的现实印证——契约先行，互联才可能；④ 其故障隔离与降级设计对应 <b>4.4 知识库赋能：防御性设计</b>：异常分支与兜底必须在架构层预留，而非上线后补救。</p>
+        <h4 data-page-node-id="tnckiN335RJ6Loop67ScF0">延伸思考题</h4>
+        <ol data-page-node-id="HknR6SGjHe3pP1u4Qe8BU0">
+          <li data-page-node-id="I26oZ7kU1EePFsZEsZKrHX">“电话号码即智能体接入点”本质上是在既有电信网上叠加一层适配。请用本章的体系结构分层方法，画出该方案的层次结构（至少 4 层），并标出每层的关键构件。</li>
+          <li data-page-node-id="YpGVvAfjc0KUV0ph53xFJx">跨域协同依赖“智能体注册发现、多协议适配、动态组网”三种机制。请对比它们与传统 SOA／ESB 中服务注册、协议转换、服务编排的异同。</li>
+          <li data-page-node-id="LUcIGZASG5zNSxGppty4Pp">把电话号码作为智能体的统一身份标识会带来哪些安全与治理风险？请提出两项架构层面的应对措施。</li>
+        </ol>
+
+      </div>
+
+
+
+<div class="btnrow" data-page-node-id="YtfnJP7cCmFS94t8ujmjRG">
+      <button class="btn" id="exportPdf" data-page-node-id="Swu5kVmd5oywgZK2l9ffzW">⬇ 导出本章 PDF</button>
+      <a class="btn ghost" href="index.html" data-page-node-id="5XFCqvgFJfyAaCt3qfv9eK">← 返回门户</a>
+    </div>
+
+<h3 class="sec-h" id="sum" data-page-node-id="tSK837Z3TJ2u4aJodyHaLl">本章小结</h3>
     <div class="summary" data-page-node-id="VWTgJncsZkScsk0jjGYJ3B">
             <h4 data-page-node-id="VLqwvEeou9LSEXY5DgwKtn">核心要点回顾</h4>
       <ul data-page-node-id="5oYICvDHOnjDDPTQ1J36dB">
@@ -974,36 +1063,6 @@
         <li data-page-node-id="6WQ8uugi8ZZgTViVGeGIcy">下一章：知识库与提示词工程——智能体的"大脑内容"。</li>
       </ul>
       <p class="progress-txt" data-page-node-id="URTy83IAUFozvKXQ2jXPQS">延伸阅读：ima 知识库《智能体宇宙》"三大核心组件""MCP"；结构化与面向对象设计相关教材；清华工匠精神课程思政材料。</p>
-    </div>
-      <h3 class="sec-h" id="caseext" data-page-node-id="yeaiXQIN0gimbamTWpyWOV">拓展案例 · CubeMAP 智能体互联网架构</h3>
-      <div class="casebox" data-page-node-id="eQu9AlehAqZBTwBc15g2J5">
-        <p data-page-node-id="DKHEPKgrYn5kd4f3KDtgzH"><span class="tagx" data-page-node-id="IkiRxg6OSA5FfXx2Nj3L8Q">案例 B7-02</span> <b data-page-node-id="hzEvCfSHNN5Az9xZ5kFkTa">CubeMAP 智能体互联网体系架构创新与实践</b><br data-page-node-id="xwON5RvzpJwB1TdUYUtbLJ"><span class="cunit" data-page-node-id="3WDWHGHepH0cXDFywakzKS">申报单位：中国联合网络通信有限公司研究院</span></p>
-        <p data-page-node-id="v3TcHISyFjqpqZvudpAQ8z">本案例“CubeMAP 智能体互联网体系架构创新与实践”由中国联通研究院依托CubeMAP 智能体互联网平台提出并实践，聚焦解决人与智能体交互的门槛壁垒以及多智能体跨域协同的技术难点。针对当前智能体交互严重依赖即时通信应用、对老年及视障群体不友好等问题，案例首创“电话号码即智能体接入点”方案，打通传统电信网与智能体互联网，用户通过普通电话拨打专属号码即可与智能体语音互联，实现了通信入口的极大简化与泛在化。同时，为应对多智能体跨域协作中协议异构、互发现难等挑战，案例构建了基于服务层的跨域协同体系，通过智能体注册发现、多协议适配及动态组网等能力，实现了不同技术栈智能体间的协同调度。</p>
-        <p data-page-node-id="EELrx9pfZegFN1vzZGsJkX"><b data-page-node-id="AMozc0IkLmwcjotGurdP85">看点</b>：CubeMAP 解决的是两个层面的“连接”：人如何低门槛地连到智能体（电话号码即接入点），智能体之间如何跨域协同（注册发现 + 多协议适配 + 动态组网）。这两条正是体系结构设计中最难的部分。</p>
-        <h4 data-page-node-id="tnckiN335RJ6Loop67ScF0">延伸思考题</h4>
-        <ol data-page-node-id="HknR6SGjHe3pP1u4Qe8BU0">
-          <li data-page-node-id="I26oZ7kU1EePFsZEsZKrHX">“电话号码即智能体接入点”本质上是在既有电信网上叠加一层适配。请用本章的体系结构分层方法，画出该方案的层次结构（至少 4 层），并标出每层的关键构件。</li>
-          <li data-page-node-id="YpGVvAfjc0KUV0ph53xFJx">跨域协同依赖“智能体注册发现、多协议适配、动态组网”三种机制。请对比它们与传统 SOA／ESB 中服务注册、协议转换、服务编排的异同。</li>
-          <li data-page-node-id="LUcIGZASG5zNSxGppty4Pp">把电话号码作为智能体的统一身份标识会带来哪些安全与治理风险？请提出两项架构层面的应对措施。</li>
-        </ol>
-        
-      </div>
-
-      
-<!-- AGENT-LIT-INJECT -->
-    <span class="mod mod-kb">📚 智能体工程必读文献 · 工程层 · 协议与标准（MCP）</span>
-    <ul class="lit-list">
-      <li>
-        <a href="https://modelcontextprotocol.io/specification/2025-03-26/" target="_blank" rel="noopener">Model Context Protocol (MCP) Specification（Linux Foundation / Agentic AI Foundation, 2025）</a>
-        <div class="lit-meta">模型上下文协议规范 2025-03-26（2025-11-25 修订）；GitHub github.com/modelcontextprotocol/specification</div>
-        <div class="lit-note">Agent 连接工具/数据源的开放标准，第4章“架构与工具”的协议基石</div>
-      </li>
-    </ul>
-<!-- /AGENT-LIT-INJECT -->
-
-<div class="btnrow" data-page-node-id="YtfnJP7cCmFS94t8ujmjRG">
-      <button class="btn" id="exportPdf" data-page-node-id="Swu5kVmd5oywgZK2l9ffzW">⬇ 导出本章 PDF</button>
-      <a class="btn ghost" href="index.html" data-page-node-id="5XFCqvgFJfyAaCt3qfv9eK">← 返回门户</a>
     </div>
 
     <div class="readbox" data-page-node-id="vGB5GbCCxx8eJ6lpNTYc3D">

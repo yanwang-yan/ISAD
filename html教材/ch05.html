@@ -23,34 +23,33 @@
 
 <div class="doc" data-page-node-id="A3wvNa59zrDEzeMaHPf8ZF">
   <aside class="side" data-page-node-id="17tDuHCfNNGVWy6PAmA2fg">
-    
+
     <a href="#lead" class="cur" data-page-node-id="F7FENCc56L4I9mAHVLHC1W">导语与学习目标</a>
-    <span class="navpart p1">第一部分　课程导学</span>
-    <a href="#theory" data-page-node-id="RMbx5olYWkW6xNzNFcgfGT">理论基石</a>
-    <a href="#ideo" data-page-node-id="ECdm4HXjsK86PJYjEnIF6k">课程思政</a>
+    <span class="navpart p1">课程导学</span>
     <a href="#casein">案例导入</a>
-    <span class="navpart p2">第二部分　课程内容</span>
+    <a href="#ideo" data-page-node-id="ECdm4HXjsK86PJYjEnIF6k">课程思政</a>
+    <a href="#theory" data-page-node-id="RMbx5olYWkW6xNzNFcgfGT">理论基石</a>
+    <span class="navpart p2">课程内容</span>
     <a href="#s51" data-page-node-id="Mky7e3JgFFo1LrqbEXkOYu">5.1 提示词分类与组成</a>
     <a href="#s52" data-page-node-id="WWmt59QWzhkLIkHZNRF9xe">5.2 编写与优化闭环</a>
     <a href="#s53" data-page-node-id="8BlH2oe7rQ78BqV5oWvUFB">5.3 RAG 原理</a>
     <a href="#s54" data-page-node-id="M5E9PbLD3KZVr2P8FisYm3">5.4 知识库类型</a>
     <a href="#s55" data-page-node-id="2gTZgFe7bG9iqoTEfveR7t">5.5 KB 资源</a>
-    <span class="navpart p3">第三部分　拓展练习</span>
-    <a href="#kb" data-page-node-id="KD13zqYhtnyFGVbNlzzgjH">知识拓展与前沿</a>
-    <a href="#lit" data-page-node-id="dtYLKgQzltXgi5uKR7vOz2">↳ 前沿文献</a>
+    <a href="#s56">5.6 ERD/本体→知识库</a>
+    <span class="navpart p3">练习思考</span>
+    <a href="#lit" data-page-node-id="dtYLKgQzltXgi5uKR7vOz2">前沿文献</a>
     <a href="#exp" data-page-node-id="AUWCfX1CpEFA2LxPFAgG0B">上机实验</a>
-    <span class="navpart p4">第四部分　本章小结</span>
-    <a href="#sum" data-page-node-id="1WjYAywjPnACvnHSnbxxDH">本章小结</a>
-    <a href="#caseext">拓展案例 · 延伸思考</a>
+    <a href="#caseext">案例分析</a>
+    <a href="#sum">本章小结</a>
   </aside>
 
   <main class="content" data-page-node-id="IgE89DKuegOKAlJrUOriyw">
     <h1 data-page-node-id="zsS45DobYjtwivHFuFKUNd">第 5 章　知识库设计与提示词工程</h1>
     <p class="progress-txt" data-page-node-id="dZ82weMILdwvMhW1IwipDs">让智能体从"通才"变为领域"专家"：知识 + 提示词。本章掌握提示词编写、RAG 原理与知识库接入，比较桌面产品、模型 API 和开源框架中的实现方式，这是信息资源管理专业的看家本领。</p>
 
-    
 
-    <h2 class="part p1" id="lead">第一部分　课程导学</h2>
+
+    <h2 class="part p1" id="lead">课程导学</h2>
 
 <span class="mod mod-lead" data-page-node-id="GmY2EiiGcsfbxV1DShPUh1">导语 · 本章定位</span>
     <p data-page-node-id="JeU65Co9zGl3qjT8Zsnl1O">大模型是"通才"，知识库与提示词让它成为你的"领域专家"。对信息资源管理专业，<b data-page-node-id="SkZP3yJLlMkCKX5KAUMEvi">知识组织、规范标注、检索增强正是我们的专业主场</b>。本章把 DIKW、范式、知识表示等经典理论，直接接到 RAG 与提示词工程上。</p>
@@ -62,9 +61,56 @@
       <div class="goal" data-page-node-id="ias57NW4IUAVTTin8hetgA"><b data-page-node-id="cLJ6Jfygj0SSgIf0fzMC3C">价值</b><br data-page-node-id="3I5AdD8lgSSs8ndzxP1DHs">树立数据驱动与严谨表述意识；理解"知识+提示词=成功关键"；善用 KB 提示词模板。</div>
     </div>
 
-            
-    
-      <h3 class="sec-h" id="theory">理论基石 · 信息系统分析与设计</h3>
+
+
+      <h3 class="sec-h" id="casein">案例导入 · 智枢·动态本体引擎</h3>
+      <div class="casebox">
+        <p><span class="tagx">案例 B1-09</span> <b>智枢-动态本体引擎：构建企业级AI 可信决策基座</b><br><span class="cunit">申报单位：北京中数睿智科技有限公司</span></p>
+        <p>本案例聚焦中数睿智自主研发的“智枢-动态本体引擎”。该产品是连接企业原始数据与AI 智能应用的智能桥梁，通过对象层、逻辑层、动作层三层架构，将企业零散的业务数据、专家经验和业务流程转化为 AI 可理解、可执行的结构化知识。该引擎已通过中国信息通信研究院中国泰尔实验室的权威检测，成为国内首个通过该机构卓越级测试的动态本体引擎产品。它从根本上解决了大模型在企业核心业务中“不可理解、不可信、不可控”的痛点，为金融风控、能源调度、工业运维等高要求场景提供了可信、可解释的智能决策基座。</p>
+        <p><b>导学解读 · 与本章的对接</b>：请把这个案例当作“知识库不是文档堆，而是知识的组织结构”的最强证据。智枢的三层架构几乎可以逐格对上本章内容：<b>对象层</b>统一业务概念、消除语义歧义——这正是信息资源管理专业熟悉的<b>受控词表与本体构建</b>；<b>逻辑层</b>把专家经验与行业规范转化为 AI 可执行的规则库——对应提示词工程中的角色设定与约束注入；<b>动作层</b>对接业务系统形成“决策—执行”闭环——对应知识库与工具调用的联动。其本体全生命周期被拆解为“建（自动化构建）、现（可视化专家评审）、演（反事实推演）、用（面向智能体快速应用）”四步，几乎就是一条标准的知识库建设流程。</p>
+
+      </div>
+
+<h3 class="sec-h" id="ideo">课程思政 · 价值引领</h3>
+
+<!-- wxfig-inject -->
+<figure class="wxfig" data-page-node-id="gTraeg5U0Pt282od3t6UaK">
+  <img src="../media/weixin/ch05_prompt_react.png" alt="ch05_prompt_react.png" loading="lazy" data-page-node-id="7pKJfs63y9UBnrcRpKQ1Hv">
+  <figcaption data-page-node-id="lvHqjtzjl6GK6n0xYcCKFX">
+    <strong data-page-node-id="LlKRprWr3oJIAfYEDGpp7F">图：Prompt 工程与 ReAct 循环</strong><br data-page-node-id="72EcfYDQCcEVHUY0Scrww3">ReAct = 思考(Thought) → 行动(Action) → 观察(Observation) 的循环迭代过程；Prompt 设计需包含角色设定、任务描述、输出格式约束等要素。附 LangChain 代码示例。
+    <span class="src" data-page-node-id="c3xmht4sSvUKbzNZew5oTO">来源：公众号·大模型助理</span>
+  </figcaption>
+</figure>
+<span class="mod mod-kb" data-page-node-id="ff2TXGEsgF8pGS7iCPuWau">前沿动态 · 行业速递（2026-08）</span>
+<div class="callout frontier" data-page-node-id="XyUIrrlD1ivLMWbqxMCYG2">
+  <span class="f-tag" data-page-node-id="hwdmIXtWI9LooqoMJlY1ZJ">动态更新 2026-08</span>
+  <p data-page-node-id="OjoXH9XAfTiHxZAcIHayW5"><b data-page-node-id="A6GGasDpJ4DCcc6QA3Avsl">1</b> RAG 进化：从“检索增强”升级为 Agent 的“记忆神经系统”，采用分层索引（基础层 / 规则层 / 案例层）。</p>
+  <p data-page-node-id="AWupGgedCDUGiDyMUlGAsA"><b data-page-node-id="zip017HiYQDyWqMFMitWvX">2</b> 动态知识保鲜：知识库变更到系统同步从 72 小时压缩到 9 分钟。</p>
+  <p data-page-node-id="OONSusStlFrp3ivHttcC3k"><b data-page-node-id="LtSlWKTshkOnoQXABvqMVP">3</b> Agentic RAG（2026-08-11）：引入自主代理做任务拆解与工具调度，复杂任务完成度提升 40%+。</p>
+  <p class="src" data-page-node-id="kBG1mVXyAELq5HkfZg1Vyz">来源：kwkr 2026 Agentic AI 七趋势、mtrt Agentic RAG 2026-08-11</p>
+</div>
+
+<span class="mod mod-ideo" data-page-node-id="D8d8k1PmowqKpqPufnIf92">精神坐标 · 人民日报金句</span>
+    <div class="callout quote" data-page-node-id="ZQom5hrOCe246qPBIUZ1EE">"涓涓细流汇成大海，点点星光点亮银河。"——人民日报金句库</div>
+    <div class="callout quote" data-page-node-id="T7HiWxsgRI98FNDo3fop17">"没有一朵花，一开始就是一朵花。"</div>
+    <p data-page-node-id="nsVS3nN7J8iL9SpNZzq7ZO"><b data-page-node-id="fx8e7eyerTUGCJKySG9RWT">本章映射：</b>知识库与提示词工程没有捷径——高质量 RAG 来自对文档的规范清洗与结构化。每一份被认真标注的知识，都是点亮智能体"银河"的一点星光；知识工程，是渐进生长出来的。</p>
+    <span class="mod mod-ideo" data-page-node-id="kZONcqDD7ZYaNS5H1J5BOb">名校范式 · 清华课程思政案例</span>
+    <div class="callout warn" data-page-node-id="eHBcLHB3oNfPpbxfg5qOAF">🎓 清华《计算机程序设计基础》课程思政·科学精神维度：在知识延伸中求真、求实；强调对"正确性"的较真；引导以严谨态度对待每一处细节与边界。</div>
+    <p data-page-node-id="6aSoJ3X46Q96aHD6gcmBmW"><b data-page-node-id="D7GGjtNzc4jt3mzkE6Gep9">本章映射：</b>高质量 RAG 来自规范清洗与结构化（范式、本体、图谱），是一种求真的科学态度。每一条被认真标注的知识，都是点亮智能体"银河"的星光。</p>
+
+
+<span class="mod mod-ideo" data-page-node-id="pCfIeQTOu708kHx4134wcc">课程思政案例 · IMA 知识库</span>
+<div class="kbcase" data-page-node-id="x3MsXeLLHMtfNZJVcc4WMw">
+  <h4 data-page-node-id="MDVc24psfr92bttLCl52OE">知识库时代的数据合规：网络安全"为人民、靠人民"</h4>
+  <ul data-page-node-id="AJdAnY0EmcU4IJPfeFFcnP">
+    <li data-page-node-id="ouLTljP1wQMpx8wkCkBUdx">《信息安全技术》课程思政案例"现实世界与网络世界的身份识别"：教育学生警惕安全风险，培养诚信、友善的价值准则。</li>
+    <li data-page-node-id="p5I434Bm4Gkul0eQCFHihQ">依场景科学选择、辩证分析身份认证手段的安全性，保护个人、家庭和企业信息安全，践行网络安全"为人民、靠人民"。</li>
+  </ul>
+  <span class="src" data-page-node-id="sxNIt2EiqD6iREhFbw9709">来源：IMA 知识库《课程思政示范案例》· 《信息安全技术》课程思政案例(2022)</span>
+  <span class="think" data-page-node-id="5KHfCkTcuyuNVCuGgl9QM4"><b data-page-node-id="EiCotarsWcLSLywIMAyfZ2">本章映射：</b>RAG 知识库是智能体的"记忆与依据"。上传语料前要想：数据来源合法吗？含不含个人信息？召回会不会泄露？——知识库设计就是数据合规设计。</span>
+</div>
+
+<h3 class="sec-h" id="theory">理论基石 · 信息系统分析与设计</h3>
     <span class="mod mod-theory" data-page-node-id="fnPC38ciXwVQrM6me7r8eV">理论 · 数据—信息—知识（DIKW）</span>
     <p data-page-node-id="F1Gto2oqNoAYfHaUpvmjkg">Data 数据（原始事实）→ Info 信息（经处理、赋语境）→ Knowledge 知识（可指导行动）→ Wisdom 智慧（价值判断与前瞻决策）。</p>
     <span class="mod mod-theory" data-page-node-id="r6i8MFpbL4RFTq8bhFFxM6">理论 · 数据建模与规范化</span>
@@ -161,174 +207,45 @@
 
           <div class="callout method" id="classicmap"><span class="m-tag">经典方法论对照 · 数据层 与 知识库</span><p>原版 ch14 的<b>关系模型、三范式、ORM/JPA、NoSQL 四类</b>，正是智能体"知识库/RAG 数据底座"的经典前身。把知识库当作"智能体的数据层"来设计：结构化字段用范式约束，向量检索用 NoSQL/ANN 索引。详见 <a href="../pages/appendix.html#modeling">附录 H.7</a>。</p></div>
 
-<h3 class="sec-h" id="ideo">课程思政 · 价值引领</h3>
-    
-<!-- wxfig-inject -->
-<figure class="wxfig" data-page-node-id="gTraeg5U0Pt282od3t6UaK">
-  <img src="../media/weixin/ch05_prompt_react.png" alt="ch05_prompt_react.png" loading="lazy" data-page-node-id="7pKJfs63y9UBnrcRpKQ1Hv">
-  <figcaption data-page-node-id="lvHqjtzjl6GK6n0xYcCKFX">
-    <strong data-page-node-id="LlKRprWr3oJIAfYEDGpp7F">图：Prompt 工程与 ReAct 循环</strong><br data-page-node-id="72EcfYDQCcEVHUY0Scrww3">ReAct = 思考(Thought) → 行动(Action) → 观察(Observation) 的循环迭代过程；Prompt 设计需包含角色设定、任务描述、输出格式约束等要素。附 LangChain 代码示例。
-    <span class="src" data-page-node-id="c3xmht4sSvUKbzNZew5oTO">来源：公众号·大模型助理</span>
-  </figcaption>
-</figure>
-<span class="mod mod-kb" data-page-node-id="ff2TXGEsgF8pGS7iCPuWau">前沿动态 · 行业速递（2026-08）</span>
-<div class="callout frontier" data-page-node-id="XyUIrrlD1ivLMWbqxMCYG2">
-  <span class="f-tag" data-page-node-id="hwdmIXtWI9LooqoMJlY1ZJ">动态更新 2026-08</span>
-  <p data-page-node-id="OjoXH9XAfTiHxZAcIHayW5"><b data-page-node-id="A6GGasDpJ4DCcc6QA3Avsl">1</b> RAG 进化：从“检索增强”升级为 Agent 的“记忆神经系统”，采用分层索引（基础层 / 规则层 / 案例层）。</p>
-  <p data-page-node-id="AWupGgedCDUGiDyMUlGAsA"><b data-page-node-id="zip017HiYQDyWqMFMitWvX">2</b> 动态知识保鲜：知识库变更到系统同步从 72 小时压缩到 9 分钟。</p>
-  <p data-page-node-id="OONSusStlFrp3ivHttcC3k"><b data-page-node-id="LtSlWKTshkOnoQXABvqMVP">3</b> Agentic RAG（2026-08-11）：引入自主代理做任务拆解与工具调度，复杂任务完成度提升 40%+。</p>
-  <p class="src" data-page-node-id="kBG1mVXyAELq5HkfZg1Vyz">来源：kwkr 2026 Agentic AI 七趋势、mtrt Agentic RAG 2026-08-11</p>
+<span class="mod mod-theory">章际映射 · 理论衔接与知识网络</span>
+<h4>上游承接：第 1 章的"数据"、第 3 章的"数据字典"在本章完成汇聚</h4>
+<p>本章是全书两条上游线的交汇点。第一条线：第 1 章提出"数据"是信息系统四要素之一，本章的 DIKW 阶梯把"数据"讲到了底——数据如何加工成信息、沉淀成知识、支撑起智慧判断；第 1 章只给了台阶的名称，本章给了每一级台阶的施工方法。第二条线：第 3 章数据字典里逐字段写下的类型、长度、约束，本章升级为 ERD 实体联系图与规范化理论（1NF→2NF→3NF：消除重复组、消除部分依赖、消除传递依赖）。两条线汇合处就是本章的核心技能——<b>把第 3 章的数据字典变成第 5 章的建库字段映射表</b>。</p>
+<h4>本章定位：规范化与向量化的双轨制</h4>
+<p>本章需要讲透一个容易困惑的问题：<b>既然有 3NF 规范化理论，为什么向量库常常"反范式"？</b>规范化服务于事务场景的更新一致性——同一事实只存一处，改一处不漏一处；向量库服务于语义召回——一条记录被切成 chunk 时，必须冗余携带题名、年份、密级等上下文字段，否则召回到一段文字却无法判断它属于哪个对象、能不能给谁看。两者不是对错之分，而是<b>优化目标不同</b>：更新频繁、多表关联的核心数据进结构化库并规范化；以读为主、按语义检索的内容进向量库并适度反范式。B 包就是双轨制的典型：书目主表按 3NF 建在结构化库（借阅状态可更新、可对账），书目介绍与章节目录切块进向量库（供语义提问），两边以索书号关联，出处字段指向结构化库主键。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>本章产物</th><th>下游章节</th><th>转化成的产物</th><th>转化规则要点</th></tr></thead>
+    <tbody>
+      <tr><td>ERD 与字段映射表</td><td>第 4 章</td><td>接口契约的入参/出参 schema</td><td>契约字段必须能在映射表中找到定义</td></tr>
+      <tr><td>知识库（语义记忆）</td><td>第 6 章</td><td>记忆三分法的"语义记忆"层</td><td>知识库只存"大家都知道的"，个人经验另存情景记忆</td></tr>
+      <tr><td>召回参数与出处字段</td><td>第 7 章</td><td>检索节点的调用配置</td><td>工作流中的检索节点直接引用 top-k、过滤条件</td></tr>
+      <tr><td>出处字段</td><td>第 9 章</td><td>审计与溯源证据</td><td>每条回答的出处必须可追溯到出处字段</td></tr>
+    </tbody>
+  </table>
 </div>
+<p><b>案例论述：</b>A 包开放审核助手的两条上游线同时出错时的连锁反应，最能说明章际关联：第 3 章数据字典漏了"密级"字段的枚举约束，第 5 章建库时该字段被自由文本填充（"内部""内""不公开"混用），第 7 章检索节点按"密级=内部"过滤时命中率骤降，第 9 章伦理测试出现一条越权泄露。<b>一个字段在第 3 章缺一行约束，会在第 9 章变成一条安全事故。</b>数据建模的严谨性从来不是"数据库课的洁癖"，而是贯穿全生命周期的质量地基。反过来，这也是智能体系统比传统系统更依赖数据治理的原因：传统系统的错误被表单校验拦住，智能体系统的错误被模型"顺滑地"说出来——只有底层数据规范能兜底。</p>
+<div class="callout tip">💡 <b>实验衔接：</b>本章任务书要求"每条记录保留出处字段"，这个字段在第 9 章会被统计成"出处完整率"SLI（SLO ≥ 95%）。建库时偷的懒，上线时都要按条补回来。</div>
 
-<span class="mod mod-ideo" data-page-node-id="D8d8k1PmowqKpqPufnIf92">精神坐标 · 人民日报金句</span>
-    <div class="callout quote" data-page-node-id="ZQom5hrOCe246qPBIUZ1EE">"涓涓细流汇成大海，点点星光点亮银河。"——人民日报金句库</div>
-    <div class="callout quote" data-page-node-id="T7HiWxsgRI98FNDo3fop17">"没有一朵花，一开始就是一朵花。"</div>
-    <p data-page-node-id="nsVS3nN7J8iL9SpNZzq7ZO"><b data-page-node-id="fx8e7eyerTUGCJKySG9RWT">本章映射：</b>知识库与提示词工程没有捷径——高质量 RAG 来自对文档的规范清洗与结构化。每一份被认真标注的知识，都是点亮智能体"银河"的一点星光；知识工程，是渐进生长出来的。</p>
-    <span class="mod mod-ideo" data-page-node-id="kZONcqDD7ZYaNS5H1J5BOb">名校范式 · 清华课程思政案例</span>
-    <div class="callout warn" data-page-node-id="eHBcLHB3oNfPpbxfg5qOAF">🎓 清华《计算机程序设计基础》课程思政·科学精神维度：在知识延伸中求真、求实；强调对"正确性"的较真；引导以严谨态度对待每一处细节与边界。</div>
-    <p data-page-node-id="6aSoJ3X46Q96aHD6gcmBmW"><b data-page-node-id="D7GGjtNzc4jt3mzkE6Gep9">本章映射：</b>高质量 RAG 来自规范清洗与结构化（范式、本体、图谱），是一种求真的科学态度。每一条被认真标注的知识，都是点亮智能体"银河"的星光。</p>
-
-    
-<span class="mod mod-ideo" data-page-node-id="pCfIeQTOu708kHx4134wcc">课程思政案例 · IMA 知识库</span>
-<div class="kbcase" data-page-node-id="x3MsXeLLHMtfNZJVcc4WMw">
-  <h4 data-page-node-id="MDVc24psfr92bttLCl52OE">知识库时代的数据合规：网络安全"为人民、靠人民"</h4>
-  <ul data-page-node-id="AJdAnY0EmcU4IJPfeFFcnP">
-    <li data-page-node-id="ouLTljP1wQMpx8wkCkBUdx">《信息安全技术》课程思政案例"现实世界与网络世界的身份识别"：教育学生警惕安全风险，培养诚信、友善的价值准则。</li>
-    <li data-page-node-id="p5I434Bm4Gkul0eQCFHihQ">依场景科学选择、辩证分析身份认证手段的安全性，保护个人、家庭和企业信息安全，践行网络安全"为人民、靠人民"。</li>
-  </ul>
-  <span class="src" data-page-node-id="sxNIt2EiqD6iREhFbw9709">来源：IMA 知识库《课程思政示范案例》· 《信息安全技术》课程思政案例(2022)</span>
-  <span class="think" data-page-node-id="5KHfCkTcuyuNVCuGgl9QM4"><b data-page-node-id="EiCotarsWcLSLywIMAyfZ2">本章映射：</b>RAG 知识库是智能体的"记忆与依据"。上传语料前要想：数据来源合法吗？含不含个人信息？召回会不会泄露？——知识库设计就是数据合规设计。</span>
-</div>
-      <h3 class="sec-h" id="casein">案例导入 · 智枢·动态本体引擎</h3>
-      <div class="casebox">
-        <p><span class="tagx">案例 B1-09</span> <b>智枢-动态本体引擎：构建企业级AI 可信决策基座</b><br><span class="cunit">申报单位：北京中数睿智科技有限公司</span></p>
-        <p>本案例聚焦中数睿智自主研发的“智枢-动态本体引擎”。该产品是连接企业原始数据与AI 智能应用的智能桥梁，通过对象层、逻辑层、动作层三层架构，将企业零散的业务数据、专家经验和业务流程转化为 AI 可理解、可执行的结构化知识。该引擎已通过中国信息通信研究院中国泰尔实验室的权威检测，成为国内首个通过该机构卓越级测试的动态本体引擎产品。它从根本上解决了大模型在企业核心业务中“不可理解、不可信、不可控”的痛点，为金融风控、能源调度、工业运维等高要求场景提供了可信、可解释的智能决策基座。</p>
-        <p><b>导学解读 · 与本章的对接</b>：请把这个案例当作“知识库不是文档堆，而是知识的组织结构”的最强证据。智枢的三层架构几乎可以逐格对上本章内容：<b>对象层</b>统一业务概念、消除语义歧义——这正是信息资源管理专业熟悉的<b>受控词表与本体构建</b>；<b>逻辑层</b>把专家经验与行业规范转化为 AI 可执行的规则库——对应提示词工程中的角色设定与约束注入；<b>动作层</b>对接业务系统形成“决策—执行”闭环——对应知识库与工具调用的联动。其本体全生命周期被拆解为“建（自动化构建）、现（可视化专家评审）、演（反事实推演）、用（面向智能体快速应用）”四步，几乎就是一条标准的知识库建设流程。</p>
-        
-      </div>
-
-    <h2 class="part p2">第二部分　课程内容</h2>
+<h2 class="part p2">课程内容</h2>
       <h3 class="sec-h" id="s51">5.1　提示词分类与组成</h3>
     <p data-page-node-id="fTX6HUnG53jUuCHk2drlIO"><b data-page-node-id="YR2dB9K41pcBMcuUeOSfmH">系统提示词</b>：开发者在"人设与回复逻辑"编写，定义全局角色与规则，稳定影响所有对话（即需求规格）。<b data-page-node-id="SZyDXGGYFzXCuTPZHH3REA">用户提示词</b>：终端用户输入的具体指令，动态触发本轮任务。</p>
     <p data-page-node-id="m01hGULj2cBsQStMJbgRpj">组成四段：<b data-page-node-id="LWvwYqhnFTcMU1xnQwizxM">角色设定</b>（# 角色声明身份）→ <b data-page-node-id="GyIQkxHV28e56PIxQS5xdi">技能/流程</b>（## 技能列流程）→ <b data-page-node-id="BfV9l8iz8xoUSFN521K9Sp">限制</b>（## 限制定边界）→ <b data-page-node-id="lzY0mLN5j9i3DONvYr6X5S">回复格式</b>（## 回复格式给模板）。</p>
 
-    
-    <div class="pptgrid" data-cnt="28" data-page-node-id="EOloxwR8PTMg2GdL2dxtAT">
-      <figure class="wxfig" data-page-node-id="BLWNeAxufuxYbg7uaDiH0F">
-  <img src="../media/coze/p128.jpg" alt="课件第 128 页" loading="lazy" data-page-node-id="JMt5uLykvOpS09WC72TgWG">
-</figure>
-      <figure class="wxfig" data-page-node-id="FFKBrKCg6qUHAGgfL8pjGm">
-  <img src="../media/coze/p129.jpg" alt="课件第 129 页" loading="lazy" data-page-node-id="fZDHFDvKqJnGAfzdEk45QB">
-</figure>
-      <figure class="wxfig" data-page-node-id="eU0dHnHxGTIjG683xewQpc">
-  <img src="../media/coze/p130.jpg" alt="课件第 130 页" loading="lazy" data-page-node-id="yX4t1QEuql2wgCQBWb3EbT">
-</figure>
-      <figure class="wxfig" data-page-node-id="EAdmx0uHo23F6zSD1z35MB">
-  <img src="../media/coze/p133.jpg" alt="课件第 133 页" loading="lazy" data-page-node-id="hQSqsvd5lSB5FOuAIghdk5">
-</figure>
-      <figure class="wxfig" data-page-node-id="OvytNdnzzed1NJNHop6GQj">
-  <img src="../media/coze/p136.jpg" alt="课件第 136 页" loading="lazy" data-page-node-id="KBu0tGmNA6RtPE0GFtvWNs">
-</figure>
-      <figure class="wxfig" data-page-node-id="mjWciGrAYEc8GiHP3xeRkq">
-  <img src="../media/coze/p137.jpg" alt="课件第 137 页" loading="lazy" data-page-node-id="pkd2sz5ewA0sV70hpLMjai">
-</figure>
-      <figure class="wxfig" data-page-node-id="MSAtCaMFP71Zzotn3t0Txv">
-  <img src="../media/coze/p138.jpg" alt="课件第 138 页" loading="lazy" data-page-node-id="gk5hWKtVJs6E6fE3RSyoAB">
-</figure>
-      <figure class="wxfig" data-page-node-id="fuFZKNO6IdCCityM4bnblL">
-  <img src="../media/coze/p139.jpg" alt="课件第 139 页" loading="lazy" data-page-node-id="MjLxm6KOVqfaQ2vqRoYuk3">
-</figure>
-      <figure class="wxfig" data-page-node-id="kZzjZTDjyQdJsZjsuzxTmI">
-  <img src="../media/coze/p140.jpg" alt="课件第 140 页" loading="lazy" data-page-node-id="1SVOQNYhSkDoWt0E2u6doE">
-</figure>
-      <figure class="wxfig" data-page-node-id="F2Lhd1mQHDkrQIwKqg1OvA">
-  <img src="../media/coze/p141.jpg" alt="课件第 141 页" loading="lazy" data-page-node-id="Wu0YanD7Yr92JnZUVoFAYM">
-</figure>
-      <figure class="wxfig" data-page-node-id="fSkA7LZH3PMl56rFTt6ObG">
-  <img src="../media/coze/p142.jpg" alt="课件第 142 页" loading="lazy" data-page-node-id="qwLCkXoAOxgEIuRwsJQuN1">
-</figure>
-      <figure class="wxfig" data-page-node-id="ySEApFjonIbvB2CbbV5WeD">
-  <img src="../media/coze/p143.jpg" alt="课件第 143 页" loading="lazy" data-page-node-id="qX3pP62Cuxe6uxjLwhAoXt">
-</figure>
-      <figure class="wxfig" data-page-node-id="NoUHbkcwcHsRx5TRHdlHpR">
-  <img src="../media/coze/p173.jpg" alt="课件第 173 页" loading="lazy" data-page-node-id="sM7tXhXkBFvET3vM3DMjha">
-</figure>
-      <figure class="wxfig" data-page-node-id="k5YVFjy5iKdYBJrvE7XH5Z">
-  <img src="../media/coze/p174.jpg" alt="课件第 174 页" loading="lazy" data-page-node-id="CA89sUa2gi9MRW3g6a1LVl">
-</figure>
-      <figure class="wxfig" data-page-node-id="D5gBCy0wXiP2lXXB6HqSIO">
-  <img src="../media/coze/p183.jpg" alt="课件第 183 页" loading="lazy" data-page-node-id="gVHtOrzsfySMkSIdoMj5lD">
-</figure>
-      <figure class="wxfig" data-page-node-id="n4GHe8C03fT1IkBDbkMAP4">
-  <img src="../media/coze/p186.jpg" alt="课件第 186 页" loading="lazy" data-page-node-id="Z0FZlvBB2M35Mu4ai4aio6">
-</figure>
-      <figure class="wxfig" data-page-node-id="gS87y8GFj2WXYMj3XOThIi">
-  <img src="../media/coze/p187.jpg" alt="课件第 187 页" loading="lazy" data-page-node-id="SFOeOInaU2RGbWYJfEBvPO">
-</figure>
-      <figure class="wxfig" data-page-node-id="6TNubj2uFdEzTGMS49GgHh">
-  <img src="../media/coze/p188.jpg" alt="课件第 188 页" loading="lazy" data-page-node-id="A3FpmlbMx6Vfbx3yDdzpHF">
-</figure>
-      <figure class="wxfig" data-page-node-id="CWso3vIemObwsHCT9zNgXO">
-  <img src="../media/coze/p189.jpg" alt="课件第 189 页" loading="lazy" data-page-node-id="zDQLIuwKiy6xnYAT9Td4le">
-</figure>
-      <figure class="wxfig" data-page-node-id="ieIk3NDPCjHCTA9MVcbX4X">
-  <img src="../media/coze/p190.jpg" alt="课件第 190 页" loading="lazy" data-page-node-id="kxO0XHcceskVADPiCclNMr">
-</figure>
-      <figure class="wxfig" data-page-node-id="8JgfHgk47b0vwgytSAaU5b">
-  <img src="../media/coze/p191.jpg" alt="课件第 191 页" loading="lazy" data-page-node-id="wllwNx6TsO03BmCNgYh48F">
-</figure>
-      <figure class="wxfig" data-page-node-id="WfPSvhhU6FpH0MNOKlVd0o">
-  <img src="../media/coze/p192.jpg" alt="课件第 192 页" loading="lazy" data-page-node-id="sCABj4hlBZlk5KbqtEasc3">
-</figure>
-      <figure class="wxfig" data-page-node-id="2L0Dzt8wCqylW9pxhsCx75">
-  <img src="../media/coze/p193.jpg" alt="课件第 193 页" loading="lazy" data-page-node-id="1yiKi4FS7V295uc8c5EJep">
-</figure>
-      <figure class="wxfig" data-page-node-id="vWLxXGHRSI7tR1m65V3lZi">
-  <img src="../media/coze/p195.jpg" alt="课件第 195 页" loading="lazy" data-page-node-id="qa5l3nhY3D6esFHxnrVi4y">
-</figure>
-      <figure class="wxfig" data-page-node-id="0w2BFZn3N0plK67cYhHdXx">
-  <img src="../media/coze/p196.jpg" alt="课件第 196 页" loading="lazy" data-page-node-id="CanVoxke3nAichixJO2l2K">
-</figure>
-      <figure class="wxfig" data-page-node-id="WveQeuB8dBHvq3nx6RrdiW">
-  <img src="../media/coze/p197.jpg" alt="课件第 197 页" loading="lazy" data-page-node-id="5KnhqD6siTiDBPbhuFMLqT">
-</figure>
-      <figure class="wxfig" data-page-node-id="k5xioc5wPNeH214LnDyHtl">
-  <img src="../media/coze/p198.jpg" alt="课件第 198 页" loading="lazy" data-page-node-id="futqB3jMs4MUSyC74BpLdk">
-</figure>
-      <figure class="wxfig" data-page-node-id="7qcroYGEer9T8m0PB23ltI">
-  <img src="../media/coze/p211.jpg" alt="课件第 211 页" loading="lazy" data-page-node-id="zkXyEouY8g7NZLZysPM7zu">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s52">5.2　提示词编写与优化闭环</h3>
+
+
+<span class="mod mod-kb" data-page-node-id="mdnsWeYHpErCePDwKW9FuQ">案例 · 提示工程即"智能体说明书"</span>
+    <p data-page-node-id="iDDhJOepEC0QZLghHUKwQR">System Prompt 四要素：角色设定 + 可用工具 + 行动格式 + 完成条件。启示：提示词是智能体的"规格说明"，需版本化管理与迭代优化（正是 LangChain/LlamaIndex 的设计精髓）。</p>
+<h3 class="sec-h" id="s52">5.2　提示词编写与优化闭环</h3>
     <p data-page-node-id="FrysTjxLiy7ZoeTfFnPW2U">四步迭代：① <b data-page-node-id="h7TYsqPk6utvF1JmM6jQHc">编写</b>（Markdown 写清角色/技能/限制）→ ② <b data-page-node-id="XldeC0E9z1lXIqhXPhkfcQ">测试</b>（预览面板运行）→ ③ <b data-page-node-id="AsnsblRZcAlOtcOoHJh6qJ">分析</b>（定位与预期不符）→ ④ <b data-page-node-id="YK3m5gOXFQqDATAffD3dVE">优化</b>（AI 润色或调试迭代）。提示词没有"一次写成"，只有"持续打磨"。</p>
 
-    
-    <div class="pptgrid" data-cnt="7" data-page-node-id="pfSDsXFlfvNeVb1uOQonzt">
-      <figure class="wxfig" data-page-node-id="BAUsCaRG4zBWkrHKxFL6Es">
-  <img src="../media/coze/p104.jpg" alt="课件第 104 页" loading="lazy" data-page-node-id="l9Qas8m92eNArrjBziG71K">
-</figure>
-      <figure class="wxfig" data-page-node-id="qGVQJYWNckOAPl9319A5K4">
-  <img src="../media/coze/p106.jpg" alt="课件第 106 页" loading="lazy" data-page-node-id="oSnLZIcKdBJxprOQpfZGLE">
-</figure>
-      <figure class="wxfig" data-page-node-id="7N9WFcbhSkYUD7j7iCnnHc">
-  <img src="../media/coze/p132.jpg" alt="课件第 132 页" loading="lazy" data-page-node-id="lFYaCKYoT2gwHiUvniNaJN">
-</figure>
-      <figure class="wxfig" data-page-node-id="mkFFhDOU3MO06dMkGkupjc">
-  <img src="../media/coze/p134.jpg" alt="课件第 134 页" loading="lazy" data-page-node-id="lO8vvgl7KTri6txPQbolUU">
-</figure>
-      <figure class="wxfig" data-page-node-id="749VrwZdy9EUh0qIKZX5C0">
-  <img src="../media/coze/p135.jpg" alt="课件第 135 页" loading="lazy" data-page-node-id="GH3HPHIWPgpZIvGBVsFmAr">
-</figure>
-      <figure class="wxfig" data-page-node-id="MzZJkSwdDD6phzpIaCfW6V">
-  <img src="../media/coze/p184.jpg" alt="课件第 184 页" loading="lazy" data-page-node-id="RM9bU73wqju5iDUoVM6dUK">
-</figure>
-      <figure class="wxfig" data-page-node-id="6BjsfrUpzFhBLFwcWfI36y">
-  <img src="../media/coze/p194.jpg" alt="课件第 194 页" loading="lazy" data-page-node-id="nDAnlw1oHN815hOauxgwph">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s53">5.3　知识库与 RAG 工作原理</h3>
+
+
+<span class="mod mod-kb" data-page-node-id="NsWJo2S6ZRzm2jwjsv8qfU">前沿 · 上下文工程（Context Engineering）</span>
+    <p data-page-node-id="vqqnQwYNNXpGuZ0gAMP3yl">从"提示工程"升级到"上下文工程"：系统化组织进入模型的全部上下文（指令/知识 RAG/工具描述/记忆/历史与中间结果），在有限窗口内最大化有效信息、抑制噪声与幻觉。</p>
+    <div class="callout src" data-page-node-id="LDaMHNzOAmMljsCZirpFbG">📚 来源：ima 知识库《智能体宇宙》《AI前沿研究报告》。</div>
+<h3 class="sec-h" id="s53">5.3　知识库与 RAG 工作原理</h3>
     <p data-page-node-id="IpDv23BmgRnjWyOByTfdiQ"><span class="term" data-def="RAG（检索增强生成）：先检索外部知识再生成回答，弥补大模型参数化知识的静态与幻觉问题。" data-page-node-id="qAAZty1pf0vhch8ypWfnRm">RAG</span> = 检索 + 增强 + 生成，先"查证"再"言"。流程：文本分段（500~1000 字符）→ Embedding 向量化 → 存入向量库；检索分语义/全文/混合；再把召回片段与问题拼接交大模型。<b data-page-node-id="WLP2ISbzcVh5U9bTZZEQXD">价值：减少幻觉、知识实时、可解释、领域适配</b>。</p>
     <div class="callout tip">
       💡 <b>RAG 演进谱系（三范式 / 五代与 SAGE 工程框架）：</b><br>
@@ -337,47 +254,29 @@
       • <b>提示词自动优化（DSPy）</b>：Khattab 等（2024）将提示流水线抽象为可编译计算图，由编译器自动优化示范与提示，使 GPT-3.5 / LLaMA2-13B 相对传统 few-shot 平均提升 <b>&gt;25% 与 &gt;65%</b>。
     </div>
 
-    
-    <div class="pptgrid" data-cnt="12" data-page-node-id="Qdk99FgVb4WJb1iRuLCklp">
-      <figure class="wxfig" data-page-node-id="RCnoZHJUM77JS9TmNDDcXt">
-  <img src="../media/coze/p089.jpg" alt="课件第 89 页" loading="lazy" data-page-node-id="dm8JfwEdJlqVFBCNrDrMFU">
-</figure>
-      <figure class="wxfig" data-page-node-id="KkwtuG7uai1yuQdWzQl0ga">
-  <img src="../media/coze/p092.jpg" alt="课件第 92 页" loading="lazy" data-page-node-id="VW8BgFNUehKJREEtoh5Nc1">
-</figure>
-      <figure class="wxfig" data-page-node-id="CNEMZvHvyZ8Jcd3GZCXcaB">
-  <img src="../media/coze/p093.jpg" alt="课件第 93 页" loading="lazy" data-page-node-id="ELGCMxP2hO6Vt1CRpyHKiM">
-</figure>
-      <figure class="wxfig" data-page-node-id="QY9anEsHZi1nlKoGLurmcE">
-  <img src="../media/coze/p095.jpg" alt="课件第 95 页" loading="lazy" data-page-node-id="QhiZr8A5LurQAeTgn5KY2l">
-</figure>
-      <figure class="wxfig" data-page-node-id="pSNapn6B0LuGOxGnKDS1x4">
-  <img src="../media/coze/p131.jpg" alt="课件第 131 页" loading="lazy" data-page-node-id="7sZiaGKMzDgkNpPLx3jefC">
-</figure>
-      <figure class="wxfig" data-page-node-id="EuLXQrFUov4gFCmc5KZDe7">
-  <img src="../media/coze/p176.jpg" alt="课件第 176 页" loading="lazy" data-page-node-id="NWHSzFCS5KgfLrYPYHhVBf">
-</figure>
-      <figure class="wxfig" data-page-node-id="iuIDnJ1aObXUcfM75QhAsR">
-  <img src="../media/coze/p180.jpg" alt="课件第 180 页" loading="lazy" data-page-node-id="qwGYLfZqKUkHoVKgYrj4IF">
-</figure>
-      <figure class="wxfig" data-page-node-id="ygJLVMmn36n1stu7Oogx3F">
-  <img src="../media/coze/p181.jpg" alt="课件第 181 页" loading="lazy" data-page-node-id="F29WyYggSzIOdk5QJmBKwQ">
-</figure>
-      <figure class="wxfig" data-page-node-id="5kX3sOWYWxWcsAVgvRjciQ">
-  <img src="../media/coze/p182.jpg" alt="课件第 182 页" loading="lazy" data-page-node-id="PfTRtgvzxHGAGFPbIV579Z">
-</figure>
-      <figure class="wxfig" data-page-node-id="ImuHlMequgzvDMrTiGhRoy">
-  <img src="../media/coze/p185.jpg" alt="课件第 185 页" loading="lazy" data-page-node-id="GwIEdu8btQFCqjyQ2UQ1ZU">
-</figure>
-      <figure class="wxfig" data-page-node-id="Pt0sdPFMajNy9w6u2DDiD1">
-  <img src="../media/coze/p210.jpg" alt="课件第 210 页" loading="lazy" data-page-node-id="rcfaYQAYUAOUJUavNIDiSG">
-</figure>
-      <figure class="wxfig" data-page-node-id="00rPkLKMXw5FZi0JAZ7qav">
-  <img src="../media/coze/p212.jpg" alt="课件第 212 页" loading="lazy" data-page-node-id="eC5Phwxo0CBFQrkfAcwBFn">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s54">5.4　知识库类型与召回排序</h3>
+
+
+<span class="mod mod-kb" data-page-node-id="nkiFSXBfU9wBiBYh8FMHOP">拓展 · 从 RAG 到 Agentic RAG</span>
+    <p data-page-node-id="cNk5aBFu8b4nZLei88eKOI">普通 RAG 检索拼接；Agentic RAG 让 Agent 把复杂查询拆成子查询分别检索、评估召回质量、不足则重写查询、按结果重做检索计划，直至满足——检索过程本身被智能体化。</p>
+
+<span class="mod mod-kb">深度 · RAG 流水线六步解剖</span>
+<h4>专题：从切分到生成，每一步都在做取舍</h4>
+<p>RAG（检索增强生成）不是“上传文件然后提问”这么简单。一条完整的流水线有六个决策点：① <b>切分 Chunking</b>——固定长度切分实现简单但可能截断语义；语义切分按段落 / 标题边界保留完整意思；递归切分先按大结构再按小结构拆，适合篇幅差异大的资料。② <b>嵌入 Embedding</b>——把文本变成向量，模型选择决定语义捕捉能力；同一批数据必须固定一个模型，换模型要整体重建索引。③ <b>相似度度量</b>——常用余弦相似度，注意它比较方向而非长度，短文本与长文本的得分不可直接横比。④ <b>召回 top-k</b>——k 太小漏信息，k 太大引入噪声；应先小后大做实验。⑤ <b>重排 Rerank</b>——用更精细的模型对召回结果二次排序，是提升准确率性价比最高的一步。⑥ <b>生成与出处</b>——把选中片段连同来源字段一起送进上下文，要求回答逐条标注出处，缺失时明确说“未收录”。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>步骤</th><th>关键决策</th><th>常见错误</th><th>B 包馆藏咨询的例子</th></tr></thead>
+    <tbody>
+      <tr><td>切分</td><td>按条目还是按章节</td><td>把一条馆藏记录从中间切断</td><td>每条书目记录作为一个 chunk，保留索书号</td></tr>
+      <tr><td>嵌入</td><td>模型固定、批量一致</td><td>中途换模型导致索引失效</td><td>全库统一使用一个嵌入模型并记录版本</td></tr>
+      <tr><td>召回</td><td>top-k 从 3 起试</td><td>直接设 20，噪声淹没答案</td><td>先 k=3，不足再逐步增大</td></tr>
+      <tr><td>重排</td><td>二次排序细粒度</td><td>完全跳过，召回即答案</td><td>对 k=10 的结果重排后取前 3</td></tr>
+      <tr><td>生成</td><td>带出处字段</td><td>只给答案不给来源</td><td>回答附“馆藏地 + 数据来源：OPAC 快照日期”</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>B 包用户问“有没有关于知识组织的中文图书？”学生直接把整本馆藏表作为一个文件上传，结果模型返回了三期期刊和一本地图册。用六步复盘：切分单位为“整表”，一条记录被拆散；未做重排，召回的相似词“知识”“组织”分别命中不同字段。改造方案：按书目记录切分、每条保留“题名/主题词/馆藏地/文献类型”四个字段、召回后按“文献类型=图书”做过滤重排、生成时强制附来源字段。改造后同一问题返回准确。<b>RAG 的质量不取决于模型多新，而取决于这六步有没有被逐项记录与验证</b>——这正是第 5 章实验要求“参数实验 P-”的原因。</p>
+<h3 class="sec-h" id="s54">5.4　知识库类型与召回排序</h3>
     <table data-page-node-id="ri1ihX0mGchGak0yjXxAvT">
       <thead data-page-node-id="CdV1EBe7iXGQ76efBgMJf5"><tr data-page-node-id="89gcv3oaDqbT3Mc97QBMy9"><th data-page-node-id="KzIG1Qh589cIslGQ8dDIB8">类型</th><th data-page-node-id="PMgmtKPVsIrGIkLerpQ6tD">适用</th><th data-page-node-id="zoMrgq5HTEgINDWPGWNntp">要点</th></tr></thead>
       <tbody data-page-node-id="zBSSOGdXSCoQIQno0BRXh9">
@@ -389,7 +288,7 @@
     <p data-page-node-id="RGJU65PXnMnxxMbvnxSg5O">召回负责"查全"（语义/全文/混合初筛），排序负责"查准"（重排）；可设最大召回数量（默认 5）与最小匹配度（默认 0.50）。</p>
     <p><b>图情档真实案例（图谱 + RAG 协同）：</b>① 洪亮、林志煜（2026）在网络热词研究中建立“知识组织→检索→集成→更新”四阶段动态图谱框架（如“红温”与“你看又急”定义向量余弦相似度 <code>0.873 &gt; 0.85</code> 建立相似关联），以动态图谱作“记忆与推理”核心、RAG 作“知识与验证”引擎；② 杨建梁等（2025）基于《南方局党史资料大事记》构建红色档案“知识库+向量库”交互式知识发现系统，印证了“RAG 回答质量取决于底层知识组织规范程度”。</p>
 
-    
+
     <div class="pptgrid" data-cnt="4" data-page-node-id="iXBVr8W5FsSxtlCMIQd1uY">
       <figure class="wxfig" data-page-node-id="8sOg5UsiE6WppiVCS684hO">
   <img src="../media/coze/p088.jpg" alt="课件第 88 页" loading="lazy" data-page-node-id="dqItQhAlN2avcEQivJVBqO">
@@ -405,23 +304,7 @@
 </figure>
     </div>
 
-      <h3 class="sec-h" id="s55">5.5　知识库赋能：提示词资源</h3>
-    <p data-page-node-id="obFXRJYUWmyk5YfRnY1XTh">KB《大模型 Prompt 提示词编写指南》系统梳理核心知识点；《万字长文讲清 Prompt·Skill·MCP·Agent》厘清概念边界；角色提示词库可直接套用。实践箴言：<b data-page-node-id="DUut3PAhVkeFRYMsdZPXqQ">知识库质量 + 提示词清晰度 = 智能体成功的关键</b>。</p>
 
-          
-
-    
-    <h2 class="part p3">第三部分　拓展练习</h2>
-      <h3 class="sec-h" id="kb">知识拓展与前沿</h3>
-    <span class="mod mod-kb" data-page-node-id="nkiFSXBfU9wBiBYh8FMHOP">拓展 · 从 RAG 到 Agentic RAG</span>
-    <p data-page-node-id="cNk5aBFu8b4nZLei88eKOI">普通 RAG 检索拼接；Agentic RAG 让 Agent 把复杂查询拆成子查询分别检索、评估召回质量、不足则重写查询、按结果重做检索计划，直至满足——检索过程本身被智能体化。</p>
-    <span class="mod mod-kb" data-page-node-id="mdnsWeYHpErCePDwKW9FuQ">案例 · 提示工程即"智能体说明书"</span>
-    <p data-page-node-id="iDDhJOepEC0QZLghHUKwQR">System Prompt 四要素：角色设定 + 可用工具 + 行动格式 + 完成条件。启示：提示词是智能体的"规格说明"，需版本化管理与迭代优化（正是 LangChain/LlamaIndex 的设计精髓）。</p>
-    <span class="mod mod-kb" data-page-node-id="NsWJo2S6ZRzm2jwjsv8qfU">前沿 · 上下文工程（Context Engineering）</span>
-    <p data-page-node-id="vqqnQwYNNXpGuZ0gAMP3yl">从"提示工程"升级到"上下文工程"：系统化组织进入模型的全部上下文（指令/知识 RAG/工具描述/记忆/历史与中间结果），在有限窗口内最大化有效信息、抑制噪声与幻觉。</p>
-    <div class="callout src" data-page-node-id="LDaMHNzOAmMljsCZirpFbG">📚 来源：ima 知识库《智能体宇宙》《AI前沿研究报告》。</div>
-
-    
 <div class="casebox" data-page-node-id="glTCinIxL5bIfEVNluPdDz">
   <h4 data-page-node-id="xiIhUqGNreC8cOiZ7i7m0k">🗂️ 案例 · 流行语 + 鸡汤 RAG 知识库</h4>
   <ul data-page-node-id="SAewHGVm4jlOcg6HE2adlY">
@@ -432,6 +315,77 @@
 </div>
 <div class="callout tip" data-page-node-id="cExB25YdpQjEnKBYRNVxVL">💡 <b data-page-node-id="aMMdLTbGK0JrT1juJUYMzU">算法冷知识</b>：情感分析（snownlp）——流行语情感极性≈0.5（自嘲混合），鸡汤明显偏高（单向正能量）。两者对比就是一堂"情感特征工程"课；教材第 5 节 <code data-page-node-id="ogshCNqA3XkQX4O5vvED6g">jieba+snownlp+Counter</code> 代码卡片可直接演示。</div>
 
+<span class="mod mod-kb">深度 · 检索质量的四种度量</span>
+<h4>专题：怎么证明检索变好了</h4>
+<p>调参数不能靠“感觉好多了”。常用四种度量：<b>Recall@k</b>——前 k 条结果覆盖了应召回条目的比例，衡量“有没有漏”；<b>Precision@k</b>——前 k 条中相关条目的比例，衡量“有没有混入”；<b>MRR（平均倒数排名）</b>——第一个正确答案出现位置的倒数平均，衡量“排得靠不靠前”；<b>Faithfulness（忠实度）</b>——回答内容能否被检索到的片段支撑，衡量“有没有编”。前三个看检索，最后一个看生成。课程不要求复杂统计，但要求每题至少记录三个字段：应召回数、实际召回数、首个正确位次。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>问题</th><th>应召回</th><th>实际召回（k=5）</th><th>首个正确位次</th><th>诊断</th></tr></thead>
+    <tbody>
+      <tr><td>查《数智方志》馆藏</td><td>3 条</td><td>3 条，含 1 条期刊误召</td><td>1</td><td>Recall 满，Precision 有损，加文献类型过滤</td></tr>
+      <tr><td>查知识组织相关中文图书</td><td>5 条</td><td>2 条，混入 3 条无关</td><td>3</td><td>Recall 不足，需加主题词字段并重排</td></tr>
+      <tr><td>查 2019 年热词</td><td>0 条（未收录）</td><td>0 条，但模型编造了 2 条</td><td>—</td><td>Faithfulness 失败，补“缺失不编造”硬约束</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>第三行是 A 包与流行语案例都会遇到的典型失败：检索为空时，生成模型仍然“热心”地补全答案。按度量看，这不是召回问题，而是忠实度问题；修法不是调 k，而是在提示词中加硬约束“检索结果为空时，只回答未收录并给出建议渠道”，并把该行为写成测试用例 TC-C-001。<b>先判断是哪一层出了问题，再决定改哪一层</b>——这是检索系统调试的基本纪律，也避免了“反复换参数碰运气”的低效做法。</p>
+<h3 class="sec-h" id="s55">5.5　知识库赋能：提示词资源</h3>
+    <p data-page-node-id="obFXRJYUWmyk5YfRnY1XTh">KB《大模型 Prompt 提示词编写指南》系统梳理核心知识点；《万字长文讲清 Prompt·Skill·MCP·Agent》厘清概念边界；角色提示词库可直接套用。实践箴言：<b data-page-node-id="DUut3PAhVkeFRYMsdZPXqQ">知识库质量 + 提示词清晰度 = 智能体成功的关键</b>。</p>
+
+
+
+
+      <h3 class="sec-h" id="s56">5.6　数据建模回归：ERD / 本体 → 知识库字段映射</h3>
+    <p>知识库不是“把 PDF 传上去”就完成了。召回质量主要取决于底层数据模型是否规范。专业做法是先用 ERD 理清业务实体与关系，用本体定义概念、属性和规则，再把它们映射为知识库的元数据字段、分段单位与索引策略。这一步做不好，再好的提示词也召回不到正确片段。</p>
+
+    <p><b>5.6.1　ERD：先确定实体、主键与关系</b></p>
+    <p>ERD（实体关系图）回答“有哪些业务对象、它们如何关联”。以贯穿案例“年度热词档案馆”为例：一部古籍/热词条目是主实体，影像文件与实体标注是从属实体；主键保证唯一，外键保证可回溯。提取规则是：<b>实体名词 → 表；属性 → 字段；动词关系 → 外键或关系表</b>。</p>
+    <figure class="wxfig" style="text-align:center">
+      <svg viewBox="0 0 620 210" width="100%" style="max-width:620px;height:auto" role="img" aria-label="热词档案 ERD 示例">
+        <title>热词档案 ERD 示例</title>
+        <g fill="none" stroke="currentColor">
+          <rect x="30" y="50" width="190" height="115" rx="6"/>
+          <rect x="330" y="30" width="190" height="70" rx="6"/>
+          <rect x="330" y="125" width="190" height="70" rx="6"/>
+          <line x1="220" y1="85" x2="330" y2="65"/>
+          <line x1="220" y1="130" x2="330" y2="160"/>
+        </g>
+        <g fill="currentColor" style="font-size:12px">
+          <text x="125" y="72" text-anchor="middle">热词条目（主实体）</text>
+          <text x="125" y="94" text-anchor="middle" style="font-size:11px">PK: entry_id</text>
+          <text x="125" y="113" text-anchor="middle" style="font-size:11px">year / term / source_ref</text>
+          <text x="125" y="132" text-anchor="middle" style="font-size:11px">access_level / dynasty</text>
+          <text x="425" y="50" text-anchor="middle">影像文件</text>
+          <text x="425" y="70" text-anchor="middle" style="font-size:11px">PK: image_id · FK: entry_id</text>
+          <text x="425" y="87" text-anchor="middle" style="font-size:11px">path / ocr_text / checksum</text>
+          <text x="425" y="145" text-anchor="middle">实体标注</text>
+          <text x="425" y="165" text-anchor="middle" style="font-size:11px">PK: ann_id · FK: entry_id</text>
+          <text x="425" y="182" text-anchor="middle" style="font-size:11px">person / place / sentiment</text>
+          <text x="275" y="66" text-anchor="middle" style="font-size:11px">1:N</text>
+          <text x="275" y="156" text-anchor="middle" style="font-size:11px">1:N</text>
+        </g>
+      </svg>
+      <figcaption>图 5-6　ERD 示例：热词条目、影像文件与实体标注</figcaption>
+    </figure>
+
+    <p><b>5.6.2　本体 → 知识库字段映射</b></p>
+    <p>ERD 管“实体和关系”，本体进一步管“类、属性与推理规则”。映射到知识库时，本体的<b>类</b>转为分类标签，<b>属性</b>转为元数据字段，<b>关系</b>转为可检索的关联字段；向量库负责语义召回，结构化字段负责过滤与权限隔离，两者要双写一致。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>本体 / ERD 概念</th><th>示例</th><th>知识库字段</th><th>分段与索引策略</th><th>检索用途</th></tr></thead>
+        <tbody>
+          <tr><td>类（实体）</td><td>热词条目</td><td><code>entry_id</code>、<code>term</code></td><td>一条热词一个片段；<code>term</code> 建全文索引</td><td>精确召回与去重</td></tr>
+          <tr><td>属性（时间）</td><td>年份</td><td><code>year</code></td><td>元数据过滤字段，不进入向量文本</td><td>“2021 年的热词”条件过滤</td></tr>
+          <tr><td>关系（出处）</td><td>出自某文献</td><td><code>source_ref</code></td><td>每段保留出处，作为引用生成依据</td><td>回答可溯源、幻觉核查</td></tr>
+          <tr><td>关联实体</td><td>人物 / 地名</td><td><code>person[]</code>、<code>place[]</code></td><td>抽取为标签数组，建标签索引</td><td>按实体交叉检索</td></tr>
+          <tr><td>约束（权限）</td><td>开放 / 校内 / 涉密</td><td><code>access_level</code></td><td>检索前先过滤，不依赖提示词自觉</td><td>权限隔离与合规审计</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>为什么出处字段必须单列？</b>因为 RAG 的“引用”不是模型凭空生成的一句话，而是检索命中片段的元数据。如果 <code>source_ref</code> 只在原文里而不在字段里，模型无法稳定引用，第 9 章的“幻觉与合规测试”也就无法机械核查。</p>
+    <div class="callout tip">💡 <b>落地检查清单：</b>① 主键全局唯一；② 字段类型与本体定义一致；③ 外键可解引用；④ <code>access_level</code> 必填；⑤ 每个分段保留 <code>source_ref</code>；⑥ 向量库与结构化库双写一致；⑦ 每个字段至少有一条“按字段过滤 / 召回”的测试用例（见 9.2.1）。</div>
+
+    <h2 class="part p3">练习思考</h2>
 <span class="mod mod-kb" id="lit" data-page-node-id="08DdLtcMJoQzSXhXRk5fEr">前沿文献 · 近三年精选（2023–2026）</span>
     <p data-page-node-id="nxKYJ8tFfrFz6AZkuyEwZL">以下文献反映本章主题在智能体时代的最新进展，供学有余力的同学延伸阅读（链接指向原文/预印本）。</p>
           <div class="callout src" data-page-node-id="K32CK1KyS2AB97QetHB3ON">🎓 <b data-page-node-id="e8O3fXWN3bmifm1fcrghFs">学界观点</b>：洪亮等（2026）以动态知识图谱增强 RAG，显著提升网络热词发现与演化预测；杨建梁等（2025）用大语言模型实现红色档案资源的交互式知识发现。这印证了“RAG 的回答质量，取决于底层知识组织的规范程度”。</div>
@@ -444,9 +398,9 @@
         <div class="lit-meta" data-page-node-id="OHaeFuxQMZdUBirhiJGQXG">Tian et al., 2025, 自动化学报, 51(6):1145–1169</div>
         <div class="lit-note" data-page-node-id="N3PMITQL83two9hKBRnyCr">中文顶刊，RAG 原理+拓展框架 SAGE</div></li>
 
-      <li data-page-node-id="GOMZiG7ueFYO4fUl9XJMEe"><a href="https://hub.baai.ac.cn/view/43613" target="_blank" rel="noopener" data-page-node-id="s7VadQD5gwMsJnc5DWPNhg">一文搞懂RAG技术的5种范式（技术社区解读，非学术论文）</a>
-        <div class="lit-meta" data-page-node-id="U9LLGU2tiORC1rWBB3y9Ce">BAAI, 2024, 智源研究院技术解读</div>
-        <div class="lit-note" data-page-node-id="myU4GiaGY44HceA6ngqp3z">Naive / Advanced / Modular / Graph / Agentic RAG 五代谱系梳理</div></li>
+      <li data-page-node-id="GOMZiG7ueFYO4fUl9XJMEe"><a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener" data-page-node-id="s7VadQD5gwMsJnc5DWPNhg">GraphRAG：从局部到全局的查询聚焦摘要（From Local to Global: A GraphRAG Approach to Query-Focused Summarization）</a>
+        <div class="lit-meta" data-page-node-id="U9LLGU2tiORC1rWBB3y9Ce">Edge et al., 2024, arXiv:2404.16130</div>
+        <div class="lit-note" data-page-node-id="myU4GiaGY44HceA6ngqp3z">图结构检索增强的代表性方法，对应本章 RAG 流水线与知识图谱融合专题</div></li>
 
       <li data-page-node-id="cdaYnOjgEKGdIXmFWMeQy1"><a href="https://arxiv.org/abs/2405.13576" target="_blank" rel="noopener" data-page-node-id="iCu1iHrDq3yrH3DAAHDDpo">FlashRAG：高效的模块化 RAG 研究工具包（FlashRAG: A Modular Toolkit for Efficient RAG Research）</a>
         <div class="lit-meta" data-page-node-id="AsvCUN3VxmwOuO1hBZZjK5">Jin et al., 2024/2025, WWW 2025 (arXiv:2405.13576)</div>
@@ -456,46 +410,53 @@
         <div class="lit-meta" data-page-node-id="AeBiGDBjrAmzWjxT0XSvhh">Zhao et al., 2024, arXiv:2402.19473</div>
         <div class="lit-note" data-page-node-id="KKEcJ4HouUU148wsUuTgMH">AIGC 全模态视角下“检索器如何增强生成器”的统一综述</div></li>
 
-          <li data-page-node-id="An5ARYF2UrtHbZPFiC3tVJ"><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E5%9F%BA%E4%BA%8E%E5%8A%A8%E6%80%81%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%9A%84%E7%BD%91%E7%BB%9C%E7%83%AD%E8%AF%8D%E5%8F%91%E7%8E%B0%E4%B8%8E%E6%BC%94%E5%8C%96%E9%A2%84%E6%B5%8B" target="_blank" rel="noopener" data-page-node-id="rQfE5hJiHpQrqRh0OYJu6y">基于动态知识图谱检索增强的网络热词发现与演化预测</a>
+          <li data-page-node-id="An5ARYF2UrtHbZPFiC3tVJ"><a href="https://jirm.whu.edu.cn/jwk3/xxzyglxb/CN/Y2026/V16/I2/140" target="_blank" rel="noopener" data-page-node-id="rQfE5hJiHpQrqRh0OYJu6y">基于动态知识图谱检索增强的网络热词发现与演化预测</a>
         <div class="lit-meta" data-page-node-id="2QUPEn5DdzOjoLdeuGhpR2">洪亮, 林志煜. 基于动态知识图谱检索增强的网络热词发现与演化预测[J]. 信息资源管理学报, 2026, 16(2): 140-153.（需在 CNKI 检索题名获取）</div>
         <div class="lit-note" data-page-node-id="8GN5i9vGexA2mU9hjdlZxv">GraphRAG 思路：四阶段动态图谱增强检索，缓解纯向量召回的割裂问题</div></li>
 
-      <li data-page-node-id="EX4JoHbDESuLYRFk0s5HBV"><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E5%9F%BA%E4%BA%8E%E7%BE%A4%E6%99%BA%E5%9B%BE%E8%B0%B1%E7%9A%84%E5%9B%BE%E4%B9%A6%E9%A6%86%E7%9F%A5%E8%AF%86%E6%9C%8D%E5%8A%A1%E6%A8%A1%E5%9E%8B" target="_blank" rel="noopener" data-page-node-id="gfWJjQ9kUSZeEgqW9ypYGA">基于群智图谱的图书馆知识服务模型</a>
+      <li data-page-node-id="EX4JoHbDESuLYRFk0s5HBV"><a href="https://jim.library.sh.cn/CN/Y2026/V11/I3/35" target="_blank" rel="noopener" data-page-node-id="gfWJjQ9kUSZeEgqW9ypYGA">基于群智图谱的图书馆知识服务模型</a>
         <div class="lit-meta" data-page-node-id="AHzScoUaZ3lPxrQCdw3ITb">曾子明, 等. 基于群智图谱的图书馆知识服务模型[J]. 图书馆杂志, 2026, 45(3): 20-30.（需在 CNKI 检索题名获取）</div>
         <div class="lit-note" data-page-node-id="KoEbYBy5zRBtOGgSyaAurv">将用户众包与图谱结合，构建新型图书馆知识模型</div></li>
 
-      <li data-page-node-id="AX1ChAkWLPBFpIRmfVDqfI"><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E5%9F%BA%E4%BA%8E%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BA%A2%E8%89%B2%E6%A1%A3%E6%A1%88%E8%B5%84%E6%BA%90%E4%BA%A4%E4%BA%92%E5%BC%8F%E7%9F%A5%E8%AF%86%E5%8F%91%E7%8E%B0" target="_blank" rel="noopener" data-page-node-id="2NqpdapIUyyh2Xt62jFH0R">基于大语言模型的红色档案资源交互式知识发现研究——以《南方局党史资料大事记》为例</a>
+      <li data-page-node-id="AX1ChAkWLPBFpIRmfVDqfI"><a href="https://www.lis.ac.cn/CN/10.13266/j.issn.0252-3116.2025.15.010" target="_blank" rel="noopener" data-page-node-id="2NqpdapIUyyh2Xt62jFH0R">基于大语言模型的红色档案资源交互式知识发现研究——以《南方局党史资料大事记》为例</a>
         <div class="lit-meta" data-page-node-id="G4gzc8r0NHvIV2QGRf7TJu">杨建梁, 王一多, 黄美雯 等. 基于大语言模型的红色档案资源交互式知识发现研究——以《南方局党史资料大事记》为例[J]. 图书情报工作, 2025, 69(15): 112-123.（需在 CNKI 检索题名获取）</div>
         <div class="lit-note" data-page-node-id="WMV0BqxxrHaErRJWiHO7qU">LLM + RAG 实现红色档案资源的可对话式知识发现</div></li>
 
-      <li data-page-node-id="wX0P7DwToMiQ4QN46tif88"><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E8%9E%8D%E5%90%88%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%99%BA%E8%83%BD%E9%97%AE%E7%AD%94%E7%B3%BB%E7%BB%9F%E7%A0%94%E7%A9%B6" target="_blank" rel="noopener" data-page-node-id="dC6ZCOv3Vfw8vCmVYF31hU">融合知识图谱与大模型的智能问答系统研究</a>
+      <li data-page-node-id="wX0P7DwToMiQ4QN46tif88"><a href="https://journals.istic.ac.cn/qbgc/ch/reader/view_abstract.aspx?file_no=202604006" target="_blank" rel="noopener" data-page-node-id="dC6ZCOv3Vfw8vCmVYF31hU">融合知识图谱与大模型的智能问答系统研究</a>
         <div class="lit-meta" data-page-node-id="O2RpaTmpsSGNMeg4UJETG1">王颖, 等. 融合知识图谱与大模型的智能问答系统研究[J]. 情报科学, 2024, 42(7): 80-90.（刊期待在 CNKI 核验）</div>
         <div class="lit-note" data-page-node-id="TUr3B5flKLpC0QojXayWYs">实体链接、知识补全、知识提示与混合推理互补机制</div></li>
 
     </ul>
         <div class="callout tip" data-page-node-id="hEO8xydTHAYIPjRvsxwyCp">💡 <b data-page-node-id="pbzW9xFzYZGHQGwPNdiiIW">软考/职业考点</b>：本章对应 CISA「保护信息资产(D5) 数据分级与保护」，并呼应《数据安全法》《个人信息保护法》。知识库即是受保护的信息资产。</div>
 
-      <!-- 本章学习方法 -->
-    <div class="callout method" data-page-node-id="XPvWSAhXFpuz7RxCuMOIZK">
-      <span class="m-tag" data-page-node-id="XqEF56PqBMpGkiVYRoZqwq">本章学习方法 · 费曼 + 检索式学习（Retrieval Practice）</span>
-      <p data-page-node-id="n7KWfRSY2WDb2rjELOT6GF"><b data-page-node-id="FyQEqTB7FgCYe1IoBiUbCa">核心理念：</b>先用法曼「讲出来」检验理解，再用「检索练习」(主动回忆)巩固——研究证明比反复阅读有效数倍。</p>
-      <p data-page-node-id="Y9gIElUOYnNcbYkrXHoDFj"><b data-page-node-id="R85SSqKhiQUQC44Y7DVsFr">四步/要点：</b>① 讲出来学完一段→合上书用自己的话讲一遍　② 主动回忆用提问自测，不翻书召回　③ 回看补漏讲不清处回去补，再讲　④ 类比收尾用一句类比固化记忆</p>
-      <p data-page-node-id="6nmeREo0lou7sjn9V6tc9I"><b data-page-node-id="S54qiWplJFrjibcN3ms32m">与录屏结合：</b>录屏时，先讲清「RAG 如何检索知识」，再现场自测 3 个问题，展示检索练习如何让知识真正长在自己身上。</p>
-    </div>
 
-              <!-- G3. 知识巩固与提高 -->
-    <h3 class="sec-h" id="review">知识巩固与提高</h3>
+
+<!-- AGENT-LIT-INJECT -->
+    <span class="mod mod-kb">📚 智能体工程必读文献 · 工程层 · 提示与编译（DSPy）</span>
+    <ul class="lit-list">
+      <li>
+        <a href="https://arxiv.org/abs/2310.03714" target="_blank" rel="noopener">Khattab et al.《DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines》(ICLR 2024)</a>
+        <div class="lit-meta">arXiv:2310.03714 · DOI https://doi.org/10.48550/arXiv.2310.03714</div>
+        <div class="lit-note">用“编程+编译”替代手搓提示词；与第5章提示工程/RAG 互补</div>
+      </li>
+    </ul>
+<!-- /AGENT-LIT-INJECT -->
+
 
 <h3 class="sec-h" id="exp">上机实验 · 创建知识库并编写提示词</h3>
     <div class="labtask" data-page-node-id="TBqDiTaLgz4siTQtaSilye">
-      <h3 data-page-node-id="B8PahSQH2dF6pBqHlByBIJ">📋 实验任务书</h3>
-      <p data-page-node-id="3mj0Xt7MjUxrhsYHTNtfVu"><b data-page-node-id="0ERdaBXmJ75zLefN4X83R7">目标：</b>为项目建立领域知识库并写出结构良好的系统提示词。</p>
-      <p data-page-node-id="ZGUxeBlU4ZYrnLiHrJlZDL"><b data-page-node-id="6UTRARp1R7MiPLmK13HfW8">环境：</b>任一支持知识库 / RAG 的平台或框架 + 提示词编辑器；也可用本地文档和检索脚本完成实验。</p>
-      <p data-page-node-id="Pm4ZOaS62JcICQrXXnhBQp"><b data-page-node-id="h4jrsjuQoBcLbceAW6EJYa">步骤：</b>① 建库（文本/表格/图片）并导入；② 配置召回策略与阈值；③ 写系统提示词（角色/技能/限制/格式）；④ 关联知识库预览测试，对比有无库差异；⑤ 记录参数实验。</p>
-      <p data-page-node-id="8oo3lE3U9Eg2XY7cvY1LB0"><b data-page-node-id="5ffcct2iFAO0hFWOyIR1GE">交付物：</b>知识库截图 + 系统提示词终稿 + 召回参数实验记录。</p>
-      <p data-page-node-id="PaugMX3Mfya8xYvYnBKVKy"><b data-page-node-id="58lEpKXcz0a2moHAmh2ukP">评分点：</b>知识库配置(25%) · 提示词结构(30%) · 测试对比(30%) · 参数记录(15%)。</p>
-    </div>
+  <h3>📋 实验任务书（平台无关版）</h3>
+  <p><b>项目编号：</b>P-&lt;学号后三位&gt; · <b>上游输入：</b>第 4 章接口契约 C- 与字段需求 · <b>本章输出：</b>字段映射表 + 出处字段 + 召回参数实验 P-（交第 6、7 章）</p>
+  <p><b>目标：</b>把个人数据建成领域知识库，完成实体关系到知识库字段的映射，并用参数实验证明检索配置有依据。</p>
+  <p><b>环境：</b>平台型、框架型、本地脚本或纸笔概念验证任选，只需提供等价能力证据；不要求特定平台账号、截图或发布渠道。</p>
+  <p><b>步骤：</b>① 用个人数据整理 5–10 条记录（含 1 条故意异常 / 缺失）；② 画 ERD，做 ERD→字段映射表（标注哪些进向量库、哪些进结构化库）；③ 为每条记录保留出处字段；④ 做召回参数实验 P-（≥3 组参数对比）；⑤ 观察那条异常记录在有无知识库时的差异；⑥ 记录一次 AI 生成字段表遗漏出处的补正。</p>
+  <p><b>交付物：</b>字段映射表 + 出处字段样例 + P- 参数实验记录 + 异常记录对比说明。</p>
+  <p><b>评分点（九章统一口径）：</b>能力实现 40（字段映射 15 · 出处与合规 10 · 参数实验有依据 15） · 过程证据 25（首次失败、参数/版本痕迹、原始运行记录、纠错记录） · 跨章衔接 20（复用上游编号与数据、输出可交接） · 合规与披露 15（权限边界、出处、AI 使用披露）。不及格红线见 <a href="lab-redesign.html">实验体系重构</a> 第四节。</p>
+</div>
+
     <h3 class="sec-h" id="labexp">🛠 分步操作 · 为项目创建知识库并编写提示词</h3>
+<div class="callout tip">💡 <b>平台说明：</b>以下分步操作只是<b>某一种工具上的示例路径</b>，用于建立操作直觉，不是必选环境或评分依据。用其他智能体平台、框架、本地脚本，甚至纸笔流程图完成同等能力证据，均可达成同一实验目标。评分以本节上方“平台无关版任务书”为准。</div>
+
     <span class="mod mod-lab" data-page-node-id="6TqRjLZLpgzOkH9botzXtS">动手 · 分步操作</span>
     <ol data-page-node-id="NWtQyrqOyLhI1mhZG8qZfi">
       <li data-page-node-id="kQwgKwAPdhFwNPzk1BF6Gh">准备一份领域资料（手册/表格/图片），在所选平台或 RAG 框架中建立知识源并导入。</li>
@@ -508,24 +469,7 @@
       <summary data-page-node-id="F9iDqGXFRR1Q10WnEdKWzh">📝 系统提示词模板（知识型助手）</summary>
       <p data-page-node-id="mzL8X5xXDS0sy5n2YcW82G"># 角色<br data-page-node-id="LVu9h48GMCUOgaOgSETgIH">你是[领域]专家助手，基于知识库严谨作答。<br data-page-node-id="v22bYY5wRmPFTLHVH6vQM6">## 技能<br data-page-node-id="CSo6539LltkFEi5IpbaiND">1. 检索知识库并引用来源 2. 按用户语言回答<br data-page-node-id="jbqM0Hos3gJsqzeAvOFfnP">## 限制<br data-page-node-id="BGfPmVVCTrhli1nWFNfenO">- 仅基于知识库内容，缺失则明确说明<br data-page-node-id="acUNGsGKEDMs63cMWnOOP5">- 不编造数据，给出可追溯引用<br data-page-node-id="T3lGTyyDgn11ob4W1DST0U">## 回复格式<br data-page-node-id="EfDq1CoPU1YxvrxBwU4S4P">结论 → 依据（引用） → 提示</p>
     </details>
-<h3 class="exp-h" data-page-node-id="N8Q4TcjvArOju7BeqczHtJ">🔬 扩展实验（选做 2–3 项，巩固本章学法）</h3>
-    <div class="expext" data-page-node-id="3BPDvdXQ6ItSZpo0Lworx3">
-      <h4 data-page-node-id="DxuwBXuuDpB45gAcO9BxNA">扩展实验 1 · 提示词模板库<span class="tag" data-page-node-id="cEoFw0hlKidxZGu5R266hC">工程</span></h4>
-      <p data-page-node-id="To6K6Fpabzc8UDrtT9YAEy"><b data-page-node-id="2oqwjcW6vCYwewWlFSHEHv">任务：</b>为你章内场景设计 3 套提示词模板(角色/任务/约束)。</p>
-      <p data-page-node-id="7CLQzw60Gh0ySFdw3Jdpl3"><b data-page-node-id="NcDkmLf0oWcQvIgwYyOf5a">交付：</b>对比效果，费曼式讲清「模板为何提效」，录屏演示。</p>
-    </div>
-    <div class="expext" data-page-node-id="l3JPXdYdlAfksbVGCMoEGf">
-      <h4 data-page-node-id="Dw4GCBZm0Kaki60hHfvHxH">扩展实验 2 · 分层索引<span class="tag" data-page-node-id="D2VgGdzNliHD2tSKpN67uo">检索</span></h4>
-      <p data-page-node-id="AqW8Zod9pF5I1mGW10vasl"><b data-page-node-id="s7hB8elj29vsv3SU3daWLc">任务：</b>给知识库建「摘要层 + 原文层」两级索引，测试命中率差异。</p>
-      <p data-page-node-id="JuNSuUFfldbXOPltUt0zIZ"><b data-page-node-id="ARAHD8UKS33E2A78PZv2UV">交付：</b>录屏总结分层检索何时优于平铺检索。</p>
-    </div>
-    <div class="expext" data-page-node-id="AoIyfnIejP8pYlJjyjjXvl">
-      <h4 data-page-node-id="QGYKcs0Yzfutd0m4Qg5oOi">扩展实验 3 · 问答评估<span class="tag" data-page-node-id="yAYp1zK1IHXBloVk5DvrtU">评测</span></h4>
-      <p data-page-node-id="rIBNpXbbHDtqWqxGNa3CcS"><b data-page-node-id="FJmEQtS6HROOOCwVsRen6Z">任务：</b>用 10 条问题评估 RAG 回答质量(相关性/准确性)。</p>
-      <p data-page-node-id="bQEtBShXLPQdLOJqdavGb9"><b data-page-node-id="6HuANM9HAdB9bn2OCubRHq">交付：</b>录屏讲解「如何判断知识库够不够好」，给出改进项。</p>
-    </div>
-
-    <h3 class="exp-h">🏛️ 名校对标进阶实验（选做，含操作要点与范例）</h3>
+<h3 class="exp-h">🏛️ 名校对标进阶实验（选做，含操作要点与范例）</h3>
     <div class="expext">
       <h4>进阶实验 · 叙事文本到 3NF 数据字典与结构化/向量库对照<span class="tag">CMU 67-272</span></h4>
       <p><b>目标：</b>打通传统关系型数据建模（ER + 3NF）与现代 RAG 知识库组织的底层逻辑，掌握“精确事实查表、模糊语义查向量”的混合知识架构。</p>
@@ -542,8 +486,28 @@
       </details>
     </div>
 
-<h2 class="part p4">第四部分　本章小结</h2>
-      <h3 class="sec-h" id="sum">本章小结</h3>
+      <h3 class="sec-h" id="caseext">案例分析 · 恒丰银行 Data Agent</h3>
+      <div class="casebox">
+        <p><span class="tagx">案例 B5-03</span> <b>Data Agent 激活企业数据生产力</b><br><span class="cunit">申报单位：杭州网易智企科技有限公司</span></p>
+        <p>在金融行业数字化转型深化的背景下，银行业虽拥有海量数据资产，却普遍面临"数据丰富、洞察贫瘠"的治理困境。恒丰银行作为中国12 家全国性股份制商业银行之一，以"建设一流数字化敏捷银行"为战略目标，携手网易智企基于数帆DataAgent 产品"网易知数"，打造"恒丰银行绩效助手"数字员工。该智能体构建覆盖数据层、AI 层、触达层、交互层的智能问数体系，基于银行私有化大模型部署，通过角色化Prompt 实现多维度绩效解读，支持PC 端自主用数平台与移动端即时通讯工具"丰秘"双入口触达。</p>
+        <p><b>看点</b>：恒丰银行的“绩效助手”把知识库的三个关键决策摊开给我们看：指标口径要不要先治理？Prompt 要不要按角色定制？答案要不要带来源？这三点决定了 RAG 系统是“能问”还是“可信”。</p>
+      <p><b>🔗 与本章理论的关联：</b>① 「自然语言问数」的链路就是 <b>5.3 知识库与 RAG 工作原理</b>：检索指标口径与表结构 → 拼装上下文 → 生成答案；② 「统一指标口径」依赖 <b>5.6 ERD/本体 → 知识库字段映射</b>——字段映射表是问答一致性的地基，口径错了检索越准错得越远；③ 「面向不同岗位的话术模板」对应 <b>5.1 提示词分类与组成</b>与 <b>5.5 知识库赋能提示词资源</b>的分层设计；④ 「口径命中率、答错率」等运营指标可用 <b>5.4</b> 的检索质量度量（命中率 / 排序质量 / 忠实度）持续观测，形成 5.2 的"编写—评测—优化"闭环。</p>
+        <h4>延伸思考题</h4>
+        <ol>
+          <li>恒丰银行在 POC 阶段横向对比 16 家主流数据厂商，评估维度含产品架构、AI 能力成熟度、数据体系兼容性、实施难度、安全合规与长期演进潜力。请把它改写成本章的“知识库选型评估表”，并补充你认为缺失的两项指标。</li>
+          <li>案例采用“角色化 Prompt（如个贷客户经理视角）”生成绩效解读。请为一个“班主任视角的班级学情解读”写一段角色化提示词，须包含角色、任务、约束、输出格式四要素。</li>
+          <li>若知识库中同时存在“绩效指标口径说明”（长文本制度）与“月度绩效明细表”（结构化表格）两类文档，你会如何设计分块策略与元数据？说明原因。</li>
+        </ol>
+
+      </div>
+
+
+<div class="btnrow" data-page-node-id="e1hbaPsRRoQuqpOGIu1YuZ">
+      <button class="btn" id="exportPdf" data-page-node-id="5RvKWJtEvPWHiVWxQ2aVo6">⬇ 导出本章 PDF</button>
+      <a class="btn ghost" href="index.html" data-page-node-id="cxjvSnhMEkF8S5QcsKHNnl">← 返回门户</a>
+    </div>
+
+<h3 class="sec-h" id="sum">本章小结</h3>
     <div class="summary" data-page-node-id="IOXT8cfAKpr2E0MI0KRFJM">
             <h4>核心要点回顾</h4>
       <ul data-page-node-id="7B8N8zyn1K8z4fqhVFFODB">
@@ -555,35 +519,6 @@
         <li data-page-node-id="lYot2qd7GiGY9Ci2kXPcqy">下一章：记忆与多模态——让智能体记住用户、看懂世界。</li>
       </ul>
       <p class="progress-txt" data-page-node-id="lKUF8jXCB3RPyvwm084I4d">延伸阅读：ima 知识库《大模型 Prompt 提示词编写指南》《万字长文讲清 Prompt·Skill·MCP·Agent》；DIKW 与数据建模相关教材；上下文工程指南。</p>
-    </div>
-      <h3 class="sec-h" id="caseext">拓展案例 · 恒丰银行 Data Agent</h3>
-      <div class="casebox">
-        <p><span class="tagx">案例 B5-03</span> <b>Data Agent 激活企业数据生产力</b><br><span class="cunit">申报单位：杭州网易智企科技有限公司</span></p>
-        <p>在金融行业数字化转型深化的背景下，银行业虽拥有海量数据资产，却普遍面临"数据丰富、洞察贫瘠"的治理困境。恒丰银行作为中国12 家全国性股份制商业银行之一，以"建设一流数字化敏捷银行"为战略目标，携手网易智企基于数帆DataAgent 产品"网易知数"，打造"恒丰银行绩效助手"数字员工。该智能体构建覆盖数据层、AI 层、触达层、交互层的智能问数体系，基于银行私有化大模型部署，通过角色化Prompt 实现多维度绩效解读，支持PC 端自主用数平台与移动端即时通讯工具"丰秘"双入口触达。</p>
-        <p><b>看点</b>：恒丰银行的“绩效助手”把知识库的三个关键决策摊开给我们看：指标口径要不要先治理？Prompt 要不要按角色定制？答案要不要带来源？这三点决定了 RAG 系统是“能问”还是“可信”。</p>
-        <h4>延伸思考题</h4>
-        <ol>
-          <li>恒丰银行在 POC 阶段横向对比 16 家主流数据厂商，评估维度含产品架构、AI 能力成熟度、数据体系兼容性、实施难度、安全合规与长期演进潜力。请把它改写成本章的“知识库选型评估表”，并补充你认为缺失的两项指标。</li>
-          <li>案例采用“角色化 Prompt（如个贷客户经理视角）”生成绩效解读。请为一个“班主任视角的班级学情解读”写一段角色化提示词，须包含角色、任务、约束、输出格式四要素。</li>
-          <li>若知识库中同时存在“绩效指标口径说明”（长文本制度）与“月度绩效明细表”（结构化表格）两类文档，你会如何设计分块策略与元数据？说明原因。</li>
-        </ol>
-        
-      </div>
-
-    <!-- AGENT-LIT-INJECT -->
-    <span class="mod mod-kb">📚 智能体工程必读文献 · 工程层 · 提示与编译（DSPy）</span>
-    <ul class="lit-list">
-      <li>
-        <a href="https://arxiv.org/abs/2310.03714" target="_blank" rel="noopener">Khattab et al.《DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines》(ICLR 2024)</a>
-        <div class="lit-meta">arXiv:2310.03714 · DOI https://doi.org/10.48550/arXiv.2310.03714</div>
-        <div class="lit-note">用“编程+编译”替代手搓提示词；与第5章提示工程/RAG 互补</div>
-      </li>
-    </ul>
-<!-- /AGENT-LIT-INJECT -->
-
-<div class="btnrow" data-page-node-id="e1hbaPsRRoQuqpOGIu1YuZ">
-      <button class="btn" id="exportPdf" data-page-node-id="5RvKWJtEvPWHiVWxQ2aVo6">⬇ 导出本章 PDF</button>
-      <a class="btn ghost" href="index.html" data-page-node-id="cxjvSnhMEkF8S5QcsKHNnl">← 返回门户</a>
     </div>
 
     <div class="readbox" data-page-node-id="8uZpUgevvEgINgrcIdvnUg">

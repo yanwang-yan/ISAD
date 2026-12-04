@@ -25,32 +25,31 @@
   <aside class="side">
     <h4>第 8 章 目录</h4>
     <a href="#lead" class="cur">导语与学习目标</a>
-    <span class="navpart p1">第一部分　课程导学</span>
-    <a href="#theory">理论基石</a>
-    <a href="#ideo">课程思政</a>
+    <span class="navpart p1">课程导学</span>
     <a href="#casein">案例导入</a>
-    <span class="navpart p2">第二部分　课程内容</span>
+    <a href="#ideo">课程思政</a>
+    <a href="#theory">理论基石</a>
+    <span class="navpart p2">课程内容</span>
     <a href="#s81">8.1 智能体 vs 低代码</a>
-    <a href="#s82">8.2 低代码开发流程</a>
-    <a href="#s83">8.3 界面与事件绑定</a>
-    <a href="#s84">8.4 AI 编程模式</a>
-    <a href="#s85">8.5 落地关键</a>
-    <span class="navpart p3">第三部分　拓展练习</span>
-    <a href="#kb">知识拓展与前沿</a>
-    <a href="#lit">↳ 前沿文献</a>
+    <a href="#s82">8.2 AI 编程模式</a>
+    <a href="#s83">8.3 落地要点与选型</a>
+    <a href="#s831">8.3.1 选型与成本决策</a>
+    <a href="#s84">8.4 项目包产品化</a>
+    <a href="#s85">8.5 AI 编程工程纪律</a>
+    <span class="navpart p3">练习思考</span>
+    <a href="#lit">前沿文献</a>
     <a href="#exp">上机实验</a>
-    <span class="navpart p4">第四部分　本章小结</span>
+    <a href="#caseext">案例分析</a>
     <a href="#sum">本章小结</a>
-    <a href="#caseext">拓展案例 · 延伸思考</a>
   </aside>
 
   <main class="content">
     <h1>第 8 章　低代码应用开发与 AI 编程</h1>
-    <p class="progress-txt">从"对话伙伴"到"产品形态"：让智能体可部署、可交互。本章掌握低代码应用开发流程、事件绑定与 AI 编程（描述即开发）。</p>
+    <p class="progress-txt">从"对话伙伴"到"产品形态"：辨析智能体与低代码应用的边界，掌握"描述即开发"的 AI 编程模式、选型与成本决策、项目包产品化与 AI 编程的工程纪律。</p>
 
-    
 
-    <h2 class="part p1" id="lead">第一部分　课程导学</h2>
+
+    <h2 class="part p1" id="lead">课程导学</h2>
 
 <span class="mod mod-lead">导语 · 本章定位</span>
     <p>智能体是"对话伙伴"，低代码应用是"产品形态"。当用户要的不只是聊天，而是带界面、能填表、出报告的系统，就需要低代码应用与 AI 编程。本章把智能体能力封装为可部署的产品，让非计算机专业也能交付完整应用——这正是信息资源管理学生的"产品化"跃迁。</p>
@@ -62,9 +61,48 @@
       <div class="goal"><b>价值</b><br>培养产品化思维；培养创新精神与动手能力；树立成本与数据合规意识。</div>
     </div>
 
-            
-    
-      <h3 class="sec-h" id="theory">理论基石 · 信息系统分析与设计</h3>
+
+
+      <h3 class="sec-h" id="casein">案例导入 · AI 软件工厂 SDD 实践</h3>
+      <div class="casebox">
+        <p><span class="tagx">案例 B3-03</span> <b>AI 软件工厂SDD 提效实践</b><br><span class="cunit">申报单位：杭州网易智企科技有限公司</span></p>
+        <p>抱谷科技作为企业数智化转型服务商，在AI Coding 落地中面临AI 幻觉导致质量失控、工具链分散管理困难、交付效率与质量难兼得三大挑战。基于网易智企CodeWave SDD 平台，抱谷科技采用“规约驱动开发 （Spec-Driven Development）”理念，构建了标准化“AI 软件工厂”。平台通过需求分析Agent、架构设计Agent、代码生成Agent、测试生成Agent、部署配置Agent 等多阶段协同智能体，覆盖需求→设计→开发→测试→发布全链路。每阶段采用“AI 辅助生成+ 人工审核决策” 的人机协同模式，并设置刚性质量门禁。</p>
+        <p><b>导学解读 · 与本章的对接</b>：低代码 + AI 编程最常见的失败姿势是“直接让 AI 写代码”。本案例给出的解药是 <b>SDD（Spec-Driven Development，规约驱动开发）</b>：先由需求分析 Agent 产出结构化 PRD，架构设计 Agent 产出数据库设计与接口文档，再进入代码生成，每一阶段都保留“AI 辅助生成 + 人工审核决策”的刚性质量门禁——也就是“先画图纸，再盖房子”。这与本章的低代码方法论完全一致：低代码的真正价值不在“少写代码”，而在<b>把设计资产结构化、可复用</b>。案例以 NASL 统一技术栈消除 AI 生成代码的框架漂移与风格混乱，更点破了 AI 编程的质量命门——约束先行，生成在后。</p>
+
+      </div>
+
+<h3 class="sec-h" id="ideo">课程思政 · 价值引领</h3>
+    <span class="mod mod-kb">前沿动态 · 行业速递（2026-11）</span>
+<div class="callout frontier">
+  <span class="f-tag">动态更新 2026-11</span>
+  <p><b>1｜AI 编程智能体进入多代理协同与独立评测时代：</b>2026 年 10 月 Artificial Analysis 独立编程智能体榜单（v2.0）显示，Claude Code 与 Devin 以 62 分并列第一（Meta Muse Code 59 分），OpenAI Codex 以单任务约 $1.50 API 成本拿到 54 分成为高性价比代表；GitHub Copilot 云端编程智能体已能直接将 Issue 转化为 Pull Request，并支持在统一入口按需调度 Claude 与 Codex 子代理。</p>
+  <p><b>2｜“努力度（Effort）调节 + 动态子代理”成为新标配：</b>2026 年下半年主流工具（Claude Code <code>/effort ultracode</code>、Codex 子代理配置、Antigravity CLI v1.4.0）均引入推理深度旋钮与分级自动审批（Auto 模式自动执行安全编辑、高危/不可逆操作仍弹窗确认），单次复杂任务可动态派生数十个子代理并行改代码与跑测试。</p>
+  <p><b>3｜国内无代码与 SDD（规约驱动开发）加速落地：</b>美团 NoCode、百度秒哒（累计生成超 50 万个应用）、Trae 以及网易智企 SDD“AI 软件工厂”推动“自然语言描述 → 多阶段 Agent 生成 → 刚性质量门禁”成为团队标配。</p>
+  <p><b>4｜对低代码与信管专业的启示：</b>写代码语法不再是核心壁垒，“<b>需求拆解清晰度 + 架构边界 + 成本/努力度权衡（$1.5 vs $11.4/任务）+ 人工代码复核</b>”才是决定应用能否上线交付的关键能力。</p>
+  <p class="src">来源：Artificial Analysis Coding Agent Index v2.0（2026-10）、GitHub/Anthropic/OpenAI 2026-10 更新公告、网易智企 SDD 案例</p>
+</div>
+
+<span class="mod mod-ideo">精神坐标 · 人民日报金句</span>
+    <div class="callout quote">"山再高，往上攀，总能登顶；路再长，走下去，定能到达。"——人民日报金句库</div>
+    <div class="callout quote">"凯歌而行，不以山海为远；乘势而上，不以日月为限。"</div>
+    <p><b>本章映射：</b>低代码与 AI 编程是软件工程的"新质生产力"。从"描述—生成—对话修正"的闭环，靠的是敢闯敢试的创新与脚踏实地的躬行——路再长，走下去定能到达。</p>
+    <span class="mod mod-ideo">名校范式 · 清华课程思政案例</span>
+    <div class="callout warn">🎓 清华 马昱春《计算机程序设计基础》国家级课程思政示范课 + 刘玉身 AI 博弈："P-PMCO"混合式教学——以项目（Project）导向贯穿各环节，实现"知识传授→能力培养→价值塑造"；AI 赋能，大一即思考"让程序自己做决策"。</div>
+    <p><b>本章映射：</b>低代码与 AI 编程是软件工程的"新质生产力"，也是"项目导向 + 价值塑造"的新工科范式。从"描述—生成—对话修正"闭环，靠的是躬身实践与敢闯敢试的创新。</p>
+
+
+<span class="mod mod-ideo">课程思政案例 · IMA 知识库</span>
+<div class="kbcase">
+  <h4>自主可控与工程诚信：AI 编程不是"拿来主义"</h4>
+  <ul>
+    <li>AI 编程"描述即开发"极大提效，但也可能滋生"华而不实、无中生有"的工程形式主义。</li>
+    <li>把"卡脖子"变成"自主可控"，前提是自己理解生成的每一行逻辑。</li>
+  </ul>
+  <span class="src">来源：IMA 知识库《课程思政示范案例》· 科技自立自强主线；陈翠《人工智能赋能学校教科研管理》</span>
+  <span class="think"><b>本章映射：</b>用 AI 生成低代码应用/代码时，要能读懂、能复核、能标注来源；把"别人生成的"变成"自己负责的"——这是信息资源管理者的工程诚信。</span>
+</div>
+
+<h3 class="sec-h" id="theory">理论基石 · 信息系统分析与设计</h3>
     <span class="mod mod-theory">理论 · 软件开发方法演进</span>
     <p>结构化（瀑布/SDLC）→ 面向对象（OOA/OOD、UML、构件化）→ 敏捷/Scrum（迭代增量、用户故事、看板）→ DevOps（CI/CD）→ 低代码（模型驱动、可视化、描述即开发）。</p>
     <span class="mod mod-theory">理论 · 软件工程核心概念</span>
@@ -165,45 +203,27 @@
 
           <div class="callout method" id="classicmap"><span class="m-tag">经典方法论对照 · 实施工程</span><p>原版 ch15 的<b>好程序标准、程序内部文档、调试、持续集成 CI、测试级别、部署/SaaS/系统迁移</b>（ch15）；低代码把"写代码"降为"拖拽+提示词"，但工程纪律不变：版本管理、可测试、可部署仍是硬要求。详见 <a href="../pages/appendix.html#modeling">附录 H</a> 与 ch09。</p></div>
 
-<h3 class="sec-h" id="ideo">课程思政 · 价值引领</h3>
-    <span class="mod mod-kb">前沿动态 · 行业速递（2026-11）</span>
-<div class="callout frontier">
-  <span class="f-tag">动态更新 2026-11</span>
-  <p><b>1｜AI 编程智能体进入多代理协同与独立评测时代：</b>2026 年 10 月 Artificial Analysis 独立编程智能体榜单（v2.0）显示，Claude Code 与 Devin 以 62 分并列第一（Meta Muse Code 59 分），OpenAI Codex 以单任务约 $1.50 API 成本拿到 54 分成为高性价比代表；GitHub Copilot 云端编程智能体已能直接将 Issue 转化为 Pull Request，并支持在统一入口按需调度 Claude 与 Codex 子代理。</p>
-  <p><b>2｜“努力度（Effort）调节 + 动态子代理”成为新标配：</b>2026 年下半年主流工具（Claude Code <code>/effort ultracode</code>、Codex 子代理配置、Antigravity CLI v1.4.0）均引入推理深度旋钮与分级自动审批（Auto 模式自动执行安全编辑、高危/不可逆操作仍弹窗确认），单次复杂任务可动态派生数十个子代理并行改代码与跑测试。</p>
-  <p><b>3｜国内无代码与 SDD（规约驱动开发）加速落地：</b>美团 NoCode、百度秒哒（累计生成超 50 万个应用）、Trae 以及网易智企 SDD“AI 软件工厂”推动“自然语言描述 → 多阶段 Agent 生成 → 刚性质量门禁”成为团队标配。</p>
-  <p><b>4｜对低代码与信管专业的启示：</b>写代码语法不再是核心壁垒，“<b>需求拆解清晰度 + 架构边界 + 成本/努力度权衡（$1.5 vs $11.4/任务）+ 人工代码复核</b>”才是决定应用能否上线交付的关键能力。</p>
-  <p class="src">来源：Artificial Analysis Coding Agent Index v2.0（2026-10）、GitHub/Anthropic/OpenAI 2026-10 更新公告、网易智企 SDD 案例</p>
+<span class="mod mod-theory">章际映射 · 理论衔接与知识网络</span>
+<h4>上游承接：方法演进是把前七章理论"压进工具"</h4>
+<p>本章"软件开发方法演进"一节，讲的正是第 2–7 章理论的历史压缩：瀑布模型（第 2 章 SDLC 的严格版）被敏捷方法修正，是因为需求变化快于文档更新；低代码平台把第 4 章的组件化推到极致——组件不再是图纸上的一方框，而是可以直接拖拽的成品；AI 编程再把"编码"环节外包给模型。理解这条演进线索的关键是：<b>工具在进化，理论没有作废，而是换了个载体。</b>第 4 章的高内聚低耦合，在低代码里变成"一个页面只承载一个业务对象"；第 3 章的需求 ID，在 AI 编程里变成给模型下指令的任务描述颗粒度；第 7 章的工作流节点，在低代码里变成事件绑定的执行链。</p>
+<h4>本章定位：软件工程核心概念的再解释</h4>
+<p>本章"软件工程核心概念"一节应补充 CMMI 能力成熟度模型与复用理论，并给出智能体时代的再解释。CMMI 五级（初始、已管理、已定义、量化管理、优化）刻画的是"组织的过程纪律"——AI 编程时代它的重要性不降反升：模型生成的代码不可预测，唯有过程纪律（复核、评审、版本控制）能保证质量下限。<b>构件复用理论</b>则解释了低代码与 AI 编程的共同本质：两者都是复用的放大器——低代码复用的是平台组件，AI 编程复用的是模型内化的海量代码模式。复用从来不是免费的：第 4 章讲的"抽象泄漏"就是复用的代价，逃逸舱设计是给复用上的保险。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>传统核心概念</th><th>低代码 / AI 编程时代的再解释</th><th>全书关联</th></tr></thead>
+    <tbody>
+      <tr><td>模块化（第 4 章）</td><td>页面/组件/连接器的粒度选择</td><td>组件粒度过粗 → 抽象泄漏；过细 → 拖拽工作量爆炸</td></tr>
+      <tr><td>配置管理</td><td>提示词、工作流配置纳入版本控制</td><td>第 9 章 里程碑 M5 的配置基线</td></tr>
+      <tr><td>质量保证</td><td>复核清单 + AI 披露表</td><td>第 9 章 过程证据 25 分的来源</td></tr>
+      <tr><td>原型法</td><td>对话式生成即"极速原型"</td><td>第 2 章原型获取需求的循环被 AI 大幅加速</td></tr>
+      <tr><td>人机分工</td><td>AI 写初稿，人做判断与复核</td><td>第 1 章 DIKW 的"智慧层不可让渡"</td></tr>
+    </tbody>
+  </table>
 </div>
+<p><b>案例论述：</b>B 包从原型到产品的三步演进，是本章理论的完整落地。第一步，用对话式 AI 编程十分钟生成馆藏查询原型——这是"原型法"的极速版，用来和馆员确认需求（回补第 3 章）；第二步，确认需求后用低代码重做界面并接入真实 OPAC 接口——这是"构件复用"，接口契约沿用第 4 章的 C-；第三步，把提示词、配置、依赖全部纳入版本控制——这是"配置管理"，为第 9 章的上线与回滚做准备。三步走了三天，但每一步都在复用前面章节的理论资产，而不是推倒重来。<b>演进式开发不是"先乱做再重做"，而是"原型换皮不换魂"：需求 ID、契约、字段映射这些"魂"，从原型第一天起就按正式标准维护。</b></p>
+<div class="callout tip">💡 <b>实验衔接：</b>本章任务书的 AI 使用披露表，正是 CMMI"已管理级"在个人层面的实践：记录 AI 参与了什么、人工改了什么——没有过程记录，第 9 章答辩时你将无法证明"这是我的作品"。</div>
 
-<span class="mod mod-ideo">精神坐标 · 人民日报金句</span>
-    <div class="callout quote">"山再高，往上攀，总能登顶；路再长，走下去，定能到达。"——人民日报金句库</div>
-    <div class="callout quote">"凯歌而行，不以山海为远；乘势而上，不以日月为限。"</div>
-    <p><b>本章映射：</b>低代码与 AI 编程是软件工程的"新质生产力"。从"描述—生成—对话修正"的闭环，靠的是敢闯敢试的创新与脚踏实地的躬行——路再长，走下去定能到达。</p>
-    <span class="mod mod-ideo">名校范式 · 清华课程思政案例</span>
-    <div class="callout warn">🎓 清华 马昱春《计算机程序设计基础》国家级课程思政示范课 + 刘玉身 AI 博弈："P-PMCO"混合式教学——以项目（Project）导向贯穿各环节，实现"知识传授→能力培养→价值塑造"；AI 赋能，大一即思考"让程序自己做决策"。</div>
-    <p><b>本章映射：</b>低代码与 AI 编程是软件工程的"新质生产力"，也是"项目导向 + 价值塑造"的新工科范式。从"描述—生成—对话修正"闭环，靠的是躬身实践与敢闯敢试的创新。</p>
-
-    
-<span class="mod mod-ideo">课程思政案例 · IMA 知识库</span>
-<div class="kbcase">
-  <h4>自主可控与工程诚信：AI 编程不是"拿来主义"</h4>
-  <ul>
-    <li>AI 编程"描述即开发"极大提效，但也可能滋生"华而不实、无中生有"的工程形式主义。</li>
-    <li>把"卡脖子"变成"自主可控"，前提是自己理解生成的每一行逻辑。</li>
-  </ul>
-  <span class="src">来源：IMA 知识库《课程思政示范案例》· 科技自立自强主线；陈翠《人工智能赋能学校教科研管理》</span>
-  <span class="think"><b>本章映射：</b>用 AI 生成低代码应用/代码时，要能读懂、能复核、能标注来源；把"别人生成的"变成"自己负责的"——这是信息资源管理者的工程诚信。</span>
-</div>
-      <h3 class="sec-h" id="casein">案例导入 · AI 软件工厂 SDD 实践</h3>
-      <div class="casebox">
-        <p><span class="tagx">案例 B3-03</span> <b>AI 软件工厂SDD 提效实践</b><br><span class="cunit">申报单位：杭州网易智企科技有限公司</span></p>
-        <p>抱谷科技作为企业数智化转型服务商，在AI Coding 落地中面临AI 幻觉导致质量失控、工具链分散管理困难、交付效率与质量难兼得三大挑战。基于网易智企CodeWave SDD 平台，抱谷科技采用“规约驱动开发 （Spec-Driven Development）”理念，构建了标准化“AI 软件工厂”。平台通过需求分析Agent、架构设计Agent、代码生成Agent、测试生成Agent、部署配置Agent 等多阶段协同智能体，覆盖需求→设计→开发→测试→发布全链路。每阶段采用“AI 辅助生成+ 人工审核决策” 的人机协同模式，并设置刚性质量门禁。</p>
-        <p><b>导学解读 · 与本章的对接</b>：低代码 + AI 编程最常见的失败姿势是“直接让 AI 写代码”。本案例给出的解药是 <b>SDD（Spec-Driven Development，规约驱动开发）</b>：先由需求分析 Agent 产出结构化 PRD，架构设计 Agent 产出数据库设计与接口文档，再进入代码生成，每一阶段都保留“AI 辅助生成 + 人工审核决策”的刚性质量门禁——也就是“先画图纸，再盖房子”。这与本章的低代码方法论完全一致：低代码的真正价值不在“少写代码”，而在<b>把设计资产结构化、可复用</b>。案例以 NASL 统一技术栈消除 AI 生成代码的框架漂移与风格混乱，更点破了 AI 编程的质量命门——约束先行，生成在后。</p>
-        
-      </div>
-
-    <h2 class="part p2">第二部分　课程内容</h2>
+<h2 class="part p2">课程内容</h2>
       <h3 class="sec-h" id="s81">8.1　智能体 vs 低代码应用</h3>
     <table>
       <thead><tr><th>维度</th><th>智能体</th><th>低代码应用</th></tr></thead>
@@ -215,212 +235,11 @@
       </tbody>
     </table>
     <p><b>范式跃迁（从“低代码”到“无代码”）：</b>Hagel 等（2024）与国内产业实践（如美团 NoCode、百度秒哒多智能体无代码平台，已生成超 50 万个应用）表明，大模型正把可视化拖拽的“低代码”进一步推向“自然语言描述即生成全栈应用”的无代码新阶段。</p>
+<p><b>本章学习路线：</b>8.1 建立概念边界，8.2 介绍"描述即开发"的 AI 编程模式，8.3 归纳低代码实战要点并给出选型与成本决策表，8.4 把三套场景项目包升级为可交付应用，8.5 落实 AI 编程的工程纪律。各平台的具体拖拽与操作细节不再单独成节——请结合本章实验的"平台说明"与<a href="新手搭建智能体方案.md">《新手搭建智能体方案》</a>自行演练，具体操作路径以所选平台的官方文档为准。</p>
 
-    
-    <div class="pptgrid" data-cnt="31">
-      <figure class="wxfig">
-  <img src="../media/coze/p109.jpg" alt="课件第 109 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p113.jpg" alt="课件第 113 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p114.jpg" alt="课件第 114 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p115.jpg" alt="课件第 115 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p116.jpg" alt="课件第 116 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p117.jpg" alt="课件第 117 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p119.jpg" alt="课件第 119 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p120.jpg" alt="课件第 120 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p121.jpg" alt="课件第 121 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p122.jpg" alt="课件第 122 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p123.jpg" alt="课件第 123 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p125.jpg" alt="课件第 125 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p126.jpg" alt="课件第 126 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p282.jpg" alt="课件第 282 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p283.jpg" alt="课件第 283 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p284.jpg" alt="课件第 284 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p285.jpg" alt="课件第 285 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p286.jpg" alt="课件第 286 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p287.jpg" alt="课件第 287 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p288.jpg" alt="课件第 288 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p293.jpg" alt="课件第 293 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p296.jpg" alt="课件第 296 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p297.jpg" alt="课件第 297 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p298.jpg" alt="课件第 298 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p300.jpg" alt="课件第 300 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p301.jpg" alt="课件第 301 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p302.jpg" alt="课件第 302 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p303.jpg" alt="课件第 303 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p306.jpg" alt="课件第 306 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p308.jpg" alt="课件第 308 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p310.jpg" alt="课件第 310 页" loading="lazy">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s82">8.2　低代码应用开发流程</h3>
-    <ol>
-      <li><b>创建项目</b>：登录→项目开发→创建空白应用，AI 自动生成图标，进入 IDE。</li>
-      <li><b>编排逻辑</b>：用工作流/对话流处理业务；低代码应用内工作流无须单独发布即可调用，用"试运行"调试。</li>
-      <li><b>设计界面</b>：拖曳组件 + 事件绑定；选择桌面网页/小程序/H5。</li>
-      <li><b>测试发布</b>：预览实时测试→输入版本号与描述发布到商店/社交/API。</li>
-      <li><b>资源管理</b>：空间资源库(共享) vs 应用资源库(独享)；应用变量连接 UI 与数据流。</li>
-    </ol>
 
-    
-    <div class="pptgrid" data-cnt="14">
-      <figure class="wxfig">
-  <img src="../media/coze/p108.jpg" alt="课件第 108 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p281.jpg" alt="课件第 281 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p289.jpg" alt="课件第 289 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p290.jpg" alt="课件第 290 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p291.jpg" alt="课件第 291 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p292.jpg" alt="课件第 292 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p294.jpg" alt="课件第 294 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p295.jpg" alt="课件第 295 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p299.jpg" alt="课件第 299 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p304.jpg" alt="课件第 304 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p305.jpg" alt="课件第 305 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p307.jpg" alt="课件第 307 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p309.jpg" alt="课件第 309 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p311.jpg" alt="课件第 311 页" loading="lazy">
-</figure>
-    </div>
 
-      <h3 class="sec-h" id="s83">8.3　用户界面与事件绑定</h3>
-    <p>前端低代码编辑器：左资源/组件、中画布、右属性+事件。事件绑定（前后端联动）：选中按钮→事件"点击时"→执行"调用工作流"→参数绑定组件值。<b>应用变量</b>是 UI↔工作流的桥梁（内存变量，每次执行恢复默认）。多端适配：桌面网页/小程序/H5 一套逻辑多端运行。调试台"时间线"可追溯触发组件、事件、动作、耗时。</p>
-
-    
-    <div class="pptgrid" data-cnt="5">
-      <figure class="wxfig">
-  <img src="../media/coze/p110.jpg" alt="课件第 110 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p111.jpg" alt="课件第 111 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p112.jpg" alt="课件第 112 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p118.jpg" alt="课件第 118 页" loading="lazy">
-</figure>
-      <figure class="wxfig">
-  <img src="../media/coze/p124.jpg" alt="课件第 124 页" loading="lazy">
-</figure>
-    </div>
-
-      <h3 class="sec-h" id="s84">8.4　AI 编程模式：描述即开发</h3>
-    <p>① <b>自然语言描述</b>：像点菜下单，AI 几分钟生成完整项目（需求五要素：功能/界面/输入/输出/特殊要求）；② <b>生成→调试→部署</b>：描述—预览—对话修正闭环，产物是代码文件可实时编辑；③ <b>技能与集成服务</b>：Skill=可见工具，集成服务=底层实现（模型/数据库/存储/搜索）；④ <b>版本控制</b>：每次对话修改自动生成历史版本，可回滚；⑤ <b>开发环境</b>：Web 云端 IDE（代码编辑器/终端/沙箱）。局限：需求描述依赖强、复杂项目需拆解——建议从低代码入手再过渡。</p>
-    <p><b>方法学重构：</b>周庆山等（2024）指出，AI 编程助手并非仅加速编码，而是从方法学层面重构了需求转化、设计与验证链路；White 等（2023）总结的软件设计/重构/需求获取提示模式库可作为描述规范的复用基线。</p>
-
-    
-    
-
-      <h3 class="sec-h" id="s85">8.5　低代码应用实战要点</h3>
-    <p>数据绑定：组件内容绑定工作流返回变量；"数据"选项卡新建界面变量解决跨页面传参。组件库：基础/输入/展示/AI 对话组件。预览调试闭环：预览→时间线追事件→"试运行"验证工作流。多端发布：单击发布到商店/小程序/Web。常见坑：模型下线改新版；页面直接调工作流拿不到参数（改用界面变量绑定）。<b>适用性边界（Käss 等，2023；李广建等，2025；张兴旺等，2024）</b>：低代码虽大幅降低开发门槛，但在复杂业务逻辑、长期可维护性、跨平台可移植性与防厂商锁定上仍存在边界，核心系统仍须保留规范代码与接口治理。</p>
-
-          
-
-    
-    <h2 class="part p3">第三部分　拓展练习</h2>
-      <h3 class="sec-h" id="kb">知识拓展与前沿</h3>
-    <span class="mod mod-kb">前沿 · AI 编程助手全景</span>
-    <p>GitHub Copilot（深度集成 VS Code）、Claude Code（终端自然语言编程、无交互 CI）、Cursor（AI 原生编辑器、理解整库）、Trae（轻量快速、频繁迭代）。</p>
-    <span class="mod mod-kb">拓展 · 从"生成代码"到"自主开发"</span>
-    <p>非 Agent 编程助手仅按模型生成代码；Agent 编程助手执行代码→读错误→迭代优化，可提交/发 PR，能把错误编码入长期记忆。<b>低代码 + AI 编程</b>让信息资源管理专业学生也能快速交付应用。</p>
-    <div class="callout src">📚 来源：ima 知识库《智能体宇宙》《AI前沿研究报告》（2026 Agentic Coding Trends Report）。</div>
-
-    
-<div class="casebox">
-  <h4>🗂️ 案例 · 低代码搭"鸡汤生成 / 鉴别器"</h4>
-  <ul>
-    <li>🎯 <b>场景</b>：用低代码平台、桌面智能体或 AI 编程工具制作一个"校园活动信息助手"原型；先定义输入、输出与数据边界，再比较可视化编排和代码生成方式。</li>
-    <li>⚙️ <b>低代码落点</b>：拖拽"输入→知识库检索→生成→展示"四个节点完成原型；体会"低代码解决 80% 标准化场景"，但复杂算法仍需回到 Python。</li>
-    <li>🤖 <b>鉴别器（批判性教学）</b>：用规则给"鸡汤浓度 / AI 味"打分（排比密度 + 空话词表 + 正能量极性过高），呼应本团队《AIGC 数据保全研究》。</li>
-  </ul>
-</div>
-<div class="callout tip">💡 <b>算法冷知识</b>：何时用低代码、何时写代码？经验法则——标准化表单/问答用低代码；自训练分类器、图谱计算等专业算法用 Python。这正是"系统选型"的核心权衡。</div>
 
 <div class="termbox">
   <h4>📌 低代码与 AI 编程 · 核心术语</h4>
@@ -432,7 +251,169 @@
     <li><span class="term" data-def="将界面元素与数据源字段关联，数据源变化自动反映到界面。">数据绑定</span></li>
   </ul>
 </div>
+<h3 class="sec-h" id="s82">8.2　AI 编程模式：描述即开发</h3>
+    <p>① <b>自然语言描述</b>：像点菜下单，AI 几分钟生成完整项目（需求五要素：功能/界面/输入/输出/特殊要求）；② <b>生成→调试→部署</b>：描述—预览—对话修正闭环，产物是代码文件可实时编辑；③ <b>技能与集成服务</b>：Skill=可见工具，集成服务=底层实现（模型/数据库/存储/搜索）；④ <b>版本控制</b>：每次对话修改自动生成历史版本，可回滚；⑤ <b>开发环境</b>：Web 云端 IDE（代码编辑器/终端/沙箱）。局限：需求描述依赖强、复杂项目需拆解——建议从低代码入手再过渡。</p>
+    <p><b>方法学重构：</b>周庆山等（2024）指出，AI 编程助手并非仅加速编码，而是从方法学层面重构了需求转化、设计与验证链路；White 等（2023）总结的软件设计/重构/需求获取提示模式库可作为描述规范的复用基线。</p>
 
+
+
+
+
+<span class="mod mod-kb">拓展 · 从"生成代码"到"自主开发"</span>
+    <p>非 Agent 编程助手仅按模型生成代码；Agent 编程助手执行代码→读错误→迭代优化，可提交/发 PR，能把错误编码入长期记忆。<b>低代码 + AI 编程</b>让信息资源管理专业学生也能快速交付应用。</p>
+    <div class="callout src">📚 来源：ima 知识库《智能体宇宙》《AI前沿研究报告》（2026 Agentic Coding Trends Report）。</div>
+<h3 class="sec-h" id="s83">8.3　低代码应用实战要点</h3>
+    <p>数据绑定：组件内容绑定工作流返回变量；"数据"选项卡新建界面变量解决跨页面传参。组件库：基础/输入/展示/AI 对话组件。预览调试闭环：预览→时间线追事件→"试运行"验证工作流。多端发布：单击发布到商店/小程序/Web。常见坑：模型下线改新版；页面直接调工作流拿不到参数（改用界面变量绑定）。<b>适用性边界（Käss 等，2023；李广建等，2025；张兴旺等，2024）</b>：低代码虽大幅降低开发门槛，但在复杂业务逻辑、长期可维护性、跨平台可移植性与防厂商锁定上仍存在边界，核心系统仍须保留规范代码与接口治理。</p>
+
+
+
+
+
+<span class="mod mod-kb">深度 · 低代码的抽象泄漏与逃逸舱</span>
+<h4>专题：什么时候必须离开拖拽界面</h4>
+<p>低代码的价值是掩盖复杂性，但当任务超出模板能力时，被掩盖的复杂性会重新冒出来，这叫<b>抽象泄漏</b>。信息资源管理场景中最常见的三种泄漏：① <b>数据锁定</b>——平台内的表无法完整导出，知识资产被绑在工具上；② <b>接口锁定</b>——只能调用平台内置插件，无法接入单位自建的 OPAC 或档案系统；③ <b>模型锁定</b>——平台下线某个模型后，提示词与工作流行为随之改变。所谓<b>逃逸舱</b>，是在采用低代码之初就预留的退路：数据用标准格式（CSV / JSON）定期导出、关键逻辑写成独立服务并通过 API 对接、提示词与配置纳入版本控制、核心字段映射表独立于平台保存。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>锁定类型</th><th>泄漏表现</th><th>预警信号</th><th>逃逸舱设计</th></tr></thead>
+    <tbody>
+      <tr><td>数据锁定</td><td>导出的表缺字段或格式私有</td><td>无法用 Excel 直接打开</td><td>每周导出 CSV，字段表独立存档</td></tr>
+      <tr><td>接口锁定</td><td>无法调用校内 OPAC 接口</td><td>插件市场没有对应连接器</td><td>把检索逻辑写成独立 API，平台只做界面</td></tr>
+      <tr><td>模型锁定</td><td>模型下线导致回答风格突变</td><td>同一提示词输出结果变化</td><td>提示词版本化，保留 2 个备选模型配置</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>B 包“图书馆参考咨询”起步用低代码拖拽“输入→检索→生成→展示”四节点，两周就能演示，非常适合课程前段。但当用户提出“要按本校 OPAC 的实时馆藏状态回答”时，平台内置插件拿不到校内接口，抽象开始泄漏。演进路线：保留低代码界面层负责交互与事件绑定（第 8 章 8.4 的 U- 映射表继续有效），把馆藏查询独立成 Python 服务并通过 API 提供，字段映射表按第 5 章的格式独立维护，提示词按版本存入仓库。<b>不是推倒重来，而是把平台当“前端”，把能力留在自己手里</b>——这正是 8.3.1 选型决策表所说的“低代码 + Python 服务”路线。</p>
+<div class="callout tip">💡 <b>与工程纪律衔接：</b>逃逸舱的四件套——标准格式导出、独立 API、提示词版本化、字段表归档——恰好对应第 8 章 8.5 的复核清单与依赖锁定要求。做完本节可回头检查：你的交付物里是否四项齐全。</div>
+<h3 class="sec-h" id="s831">8.3.1　选型与成本决策表</h3>
+    <p>低代码、AI 编程与规范代码不是“谁取代谁”，而是按任务特征选择。判断维度：<b>变更频率、逻辑复杂度、权限与合规强度、可移植要求、团队基础</b>。先按表选路线，再估算投入，避免一上来就写框架或全程拖拽。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>任务特征</th><th>推荐路线</th><th>理由</th><th>相对成本 / 努力</th><th>主要风险</th></tr></thead>
+        <tbody>
+          <tr><td>标准化表单、内部问答、固定卡片输出</td><td>低代码（Coze / Dify 应用）</td><td>组件与事件绑定即可覆盖，发布快</td><td>低</td><td>厂商锁定、模型下线</td></tr>
+          <tr><td>多分支权限、审计日志、复杂数据校验</td><td>低代码界面 + Python 服务</td><td>权限与合规逻辑放服务端，界面只做呈现</td><td>中</td><td>接口契约不一致</td></tr>
+          <tr><td>专业算法、自定义检索排序、长期维护系统</td><td>规范代码框架（LangChain / RAGFlow 等）</td><td>可测试、可移植、可版本治理</td><td>高</td><td>零基础学生学习曲线陡</td></tr>
+          <tr><td>探索性原型、一周内验证想法</td><td>AI 编程生成原型</td><td>用描述换速度，验证后再决定是否重写</td><td>低—中</td><td>生成代码不可维护、隐患未复核</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>努力度 / 成本权衡练习：</b>对三套项目包各选一条路线并说明：① 如果是课程作业（4 周、零基础），选哪条？② 如果是真实单位上线（有合规审计），选哪条？③ 从①到②要补哪些证据（提示词版本、复核清单、测试报告、依赖锁定）？把答案写成三行表格，作为 8.5 工程纪律的前测。</p>
+    <div class="callout tip">💡 <b>决策底线：</b>无论选哪条路线，需求 ID、字段出处、接口契约、测试用例四件事都不能省；变的只是实现载体。这与全课程坚持的“平台无关能力模型”一致。</div>
+
+
+<span class="mod mod-kb">前沿 · AI 编程助手全景：四种形态、八个维度</span>
+    <p>当前主流 AI 编程工具代表了四种不同形态：<b>GitHub Copilot</b>（深度集成 VS Code 的插件 + GitHub 云端编程智能体）、<b>Claude Code</b>（终端自然语言编程、可无交互接入 CI）、<b>Cursor</b>（AI 原生编辑器、索引理解整库）、<b>Trae</b>（轻量快速、面向频繁迭代的国产 AI IDE）。它们不是"谁取代谁"的关系，而是对应不同的工作场景与能力边界。下表从八个维度做系统对比。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th style="width:12%">维度</th><th>GitHub Copilot</th><th>Claude Code</th><th>Cursor</th><th>Trae</th></tr></thead>
+        <tbody>
+          <tr><td><b>形态与集成</b></td><td>VS Code / JetBrains 插件 + GitHub 网页端云端智能体（Issue → PR）</td><td>独立终端 CLI，自然语言对话驱动，可嵌入 Shell 工作流</td><td>AI 原生编辑器（VS Code 分支），对话与内联编辑一体</td><td>轻量 AI 原生 IDE，内置 Builder 端到端生成模式</td></tr>
+          <tr><td><b>上手门槛</b></td><td>低：装插件即用，补全体验平滑</td><td>较高：需命令行与 Git 基础，适合有一定经验者</td><td>低-中：界面继承 VS Code，迁移成本低</td><td>低：中文界面，零基础友好</td></tr>
+          <tr><td><b>整库理解</b></td><td>中：以当前文件与 @workspace 为主，跨文件推理有限</td><td>强：任务级读取多文件、自主探索代码库后再改</td><td>强：全库索引检索，跨文件修改一致性好</td><td>中-强：项目级上下文，复杂大库仍在追赶</td></tr>
+          <tr><td><b>Agent 自主性</b></td><td>中：云端智能体可接 Issue 生成 PR，本地以补全 + Chat 为主</td><td>强：执行→读报错→自迭代，可派生子代理并行，<code>/effort</code> 调节推理深度</td><td>中-强：Composer 多文件规划执行，需人工确认关键步骤</td><td>中：Builder 模式可端到端搭原型，深度编排较弱</td></tr>
+          <tr><td><b>协作与 CI</b></td><td>优：与 GitHub PR / Issue / Actions 天然打通</td><td>优：无交互模式（<code>-p</code>）可直接接入流水线做质量门禁</td><td>中：个人效率工具，团队流水线集成弱</td><td>中：以个人开发为主，CI 集成能力有限</td></tr>
+          <tr><td><b>成本（学生视角）</b></td><td>GitHub Education 学生包免费额度，性价比高</td><td>订阅 / API 计费，重度使用成本最高</td><td>免费档有限额，Pro 订阅月费中等</td><td>国内版免费策略，成本最低</td></tr>
+          <tr><td><b>模型与生态</b></td><td>多模型可选（GPT / Claude 等），插件生态最大</td><td>绑定 Claude 系模型，MCP 工具扩展丰富</td><td>多模型切换灵活，兼容大部分 VS Code 扩展</td><td>国产模型（豆包 / DeepSeek 等）接入顺畅，国内网络可用性好</td></tr>
+          <tr><td><b>合规与数据</b></td><td>企业级策略成熟，可关闭训练用于私有仓库</td><td>代码发送至云端模型，敏感项目需自行评估</td><td>闭源分支，隐私模式需手动开启</td><td>数据出境与审计功能仍在完善，公开数据场景更稳妥</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<span class="mod mod-kb">拓展 · 四款工具的优缺点与选型建议</span>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th style="width:14%">工具</th><th style="width:32%">突出优点</th><th style="width:30%">主要短板 / 风险</th><th>课程场景建议</th></tr></thead>
+        <tbody>
+          <tr><td><b>GitHub Copilot</b></td><td>① 与 GitHub 仓库、PR、Issue 深度一体化，协作痕迹天然留痕；② 补全成熟稳定，学生免费；③ 多模型可切换</td><td>① 整库级重构能力弱于专用 Agent；② 深度绑定 GitHub 平台，私有化受限；③ 片段建议需逐行复核许可与安全</td><td>日常实验首选：配合课程 GitHub 仓库提交，过程留痕即是平时成绩证据</td></tr>
+          <tr><td><b>Claude Code</b></td><td>① 终端 Agent 自主性强，多文件重构与批量修改可靠；② 无交互模式接入 CI，可做自动质量门禁；③ MCP 扩展与子代理并行</td><td>① 命令行门槛高，零基础学生需先补 Git / Shell；② 成本最高；③ 无图形界面，diff 评审依赖 Git 工作流</td><td>Capstone 进阶：第 9 章四级评测与上线检查可交由其无交互模式跑回归</td></tr>
+          <tr><td><b>Cursor</b></td><td>① 全库索引带来最好的跨文件理解；② 对话 + 内联编辑一体，重构体验流畅；③ 多模型灵活切换</td><td>① 免费额度有限，重度使用需订阅；② 闭源分支，个别 VS Code 扩展不兼容；③ 团队级审计与管控偏弱</td><td>主力 IDE 备选：适合已有 VS Code 习惯、要做跨文件功能开发的同学</td></tr>
+          <tr><td><b>Trae</b></td><td>① 中文体验与国内网络可用性最好；② 免费轻量、启动快，适合频繁迭代；③ Builder 模式从描述直接生成小项目</td><td>① 生态与插件体系较新，复杂工程稳定性仍在迭代；② 企业级审计、私有化能力尚在完善；③ 社区文档积累少，排错靠官方文档</td><td>原型快速验证：第 8 章课堂演示与"鸡汤生成 / 鉴别器"等小项目可用其快速起步</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout tip">💡 <b>选型决策三问</b>：① 任务规模——单文件补全选 Copilot，跨文件重构选 Cursor / Claude Code，原型搭建选 Trae；② 留痕要求——凡计入成绩的产出必须能在 GitHub 上留痕，故正式提交一律走 Copilot / Git 流程；③ 数据合规——涉及未公开数据（档案、课题数据）时优先本地 / 私有化方案，并在 8.3 的「AI 使用披露表」中写明工具与范围。工具会过时，"规模—留痕—合规"三问不会。</div>
+<h3 class="sec-h" id="s84">8.4　项目包产品化：把 MVP 升级为可交付应用</h3>
+    <p>本章前面的案例以通用的“鸡汤生成/鉴别器”为主线，而课程的三套场景项目包（<a href="project-packs.html#pack-a">A · 档案/政务知识问答</a>、<a href="project-packs.html#pack-b">B · 图书馆参考咨询</a>、<a href="project-packs.html#pack-c">C · 企业竞争情报与流程自动化</a>）已经给出了需求 ID、数据模型、接口契约与测试用例种子。本节把前面的 MVP 升级为可交付应用：<b>界面组件 → 事件绑定 → 数据表 → 发布渠道</b>四步一一对应，不额外发明新需求。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>项目包</th><th>界面组件</th><th>事件绑定</th><th>数据表</th><th>发布渠道建议</th><th>对应需求 ID</th></tr></thead>
+        <tbody>
+          <tr><td>A · 档案/政务知识问答</td><td>检索框、权限徽标、溯源卡片、利用申请表单、拒答提示卡</td><td>“检索”调用 <code>archive_search</code>；“申请利用”写入工单；越权触发拒答卡</td><td>工单表、权限规则表、审计日志表</td><td>优先平台内 / 内网 Web；公开版仅放脱敏目录</td><td>A-FR-01～04、A-NFR-01～03</td></tr>
+          <tr><td>B · 图书馆参考咨询</td><td>馆藏查询卡片、借阅状态标签、转人工按钮、咨询工单表单</td><td>“查馆藏”调用 OPAC；“预约”写工单；“转人工”触发移交事件</td><td>馆藏表、读者权限表、咨询工单表</td><td>Web + 小程序；馆内终端可选</td><td>B-FR-01～04、B-NFR-01～02</td></tr>
+          <tr><td>C · 企业竞争情报与流程自动化</td><td>简报预览页、来源链接列表、订阅表单、定时状态灯</td><td>“生成简报”调用采集工作流；“订阅”写订阅表；定时任务触发推送</td><td>情报条目表、订阅表、运行日志表</td><td>Web / API + 邮件；内部看板可选</td><td>C-FR-01～05、C-NFR-01～03</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>三条升级规则：</b>① <b>先固化数据契约再美化界面</b>——字段与接口由第 4、5 章的契约与字段表决定，界面只是呈现；② <b>每个交互都要可测试</b>——按钮、表单字段、兜底提示都必须有对应测试 ID，回填到 <a href="ch09.html#s925">9.2.1 追踪矩阵</a>；③ <b>权限前置</b>——A、B 两包在界面层先做角色过滤，不能把“查得到”当成“能展示”。</p>
+    <div class="callout tip">💡 <b>交付衔接：</b>本节的渠道选择会在 <a href="ch09.html#s911">9.1.1 发布渠道决策表</a> 中细化，上线前逐项对照 <a href="ch09.html#s912">9.1.2 上线检查清单</a>。三套包的具体需求 ID 与字段定义见 <a href="project-packs.html">场景项目包</a>。</div>
+
+
+<div class="casebox">
+  <h4>🗂️ 案例 · 低代码搭"鸡汤生成 / 鉴别器"</h4>
+  <ul>
+    <li>🎯 <b>场景</b>：用低代码平台、桌面智能体或 AI 编程工具制作一个"校园活动信息助手"原型；先定义输入、输出与数据边界，再比较可视化编排和代码生成方式。</li>
+    <li>⚙️ <b>低代码落点</b>：拖拽"输入→知识库检索→生成→展示"四个节点完成原型；体会"低代码解决 80% 标准化场景"，但复杂算法仍需回到 Python。</li>
+    <li>🤖 <b>鉴别器（批判性教学）</b>：用规则给"鸡汤浓度 / AI 味"打分（排比密度 + 空话词表 + 正能量极性过高），呼应本团队《AIGC 数据保全研究》。</li>
+  </ul>
+</div>
+<div class="callout tip">💡 <b>算法冷知识</b>：何时用低代码、何时写代码？经验法则——标准化表单/问答用低代码；自训练分类器、图谱计算等专业算法用 Python。这正是"系统选型"的核心权衡。</div>
+<h3 class="sec-h" id="s85">8.5　AI 编程的工程纪律</h3>
+    <p>8.2 提到 AI 编程“自动生成历史版本、可回滚”，但只停留在概念。真正把 AI 生成的代码交付出去，需要四道纪律：<b>逐行复核、可复现环境、提交与回滚、AI 使用披露</b>。这四道纪律也是第 9 章量规中“过程证据 25 分”的主要采信对象。</p>
+    <p><b>① AI 生成代码逐行复核清单</b></p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>检查项</th><th>典型风险</th><th>复核动作</th><th>留痕证据</th></tr></thead>
+        <tbody>
+          <tr><td>密钥与凭据</td><td>API Key、数据库口令硬编码进源码</td><td>改用环境变量 / 密钥管理，检查历史提交是否曾泄露</td><td>环境变量截图 + 扫描记录</td></tr>
+          <tr><td>空值与异常</td><td>工作流返回 <code>null</code> 时页面崩溃</td><td>补兜底分支与友好提示，覆盖 9.2 边界用例</td><td>边界用例执行记录</td></tr>
+          <tr><td>越权与数据隔离</td><td>前端隐藏但后端未过滤，越权可读全文</td><td>服务端按角色过滤，复核审计日志写入</td><td>越权测试 TC-C-002 结果</td></tr>
+          <tr><td>依赖版本</td><td>“在我机器上能跑”，换环境即失败</td><td>锁定 <code>requirements.txt</code> / <code>package-lock.json</code></td><td>依赖锁定文件 + 复现记录</td></tr>
+          <tr><td>出处与版权</td><td>生成内容无来源、案例图片未授权</td><td>逐条标注来源，按第 5 章字段保留出处</td><td>出处字段表 + 授权说明</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>② 可复现环境的三档选择</b>（详见仓库根目录 <code>项目复现的环境依赖问题.md</code>）：</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>档位</th><th>做法</th><th>适用</th><th>注意</th></tr></thead>
+        <tbody>
+          <tr><td>轻量</td><td><code>venv</code> + <code>requirements.txt</code> 冻结版本</td><td>单人或小组课程项目</td><td>提交锁定文件，不提交 <code>.venv</code></td></tr>
+          <tr><td>标准</td><td>Dockerfile + docker compose 固定基础镜像</td><td>需要数据库 / 多服务的项目包 C</td><td>镜像标签用具体版本，不用 <code>latest</code></td></tr>
+          <tr><td>云端</td><td>Codespaces / 云 IDE 预置环境</td><td>机房环境不统一、零基础学生</td><td>确认额度与网络，准备离线备选</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>③ 提交与回滚规范</b>：一次提交只做一件事，提交信息写明“改了什么 + 为什么”（如 <code>fix: 补 NFR-02 越权拒答分支</code>）；每次发布前打标签；回滚必须在提交前先演练一次，并记录“回滚到哪个版本、恢复了什么数据”。</p>
+    <p><b>④ AI 使用披露表模板</b>：</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>环节</th><th>工具 / 模型</th><th>输入摘要（提示要点）</th><th>人工修改内容</th><th>责任声明</th></tr></thead>
+        <tbody>
+          <tr><td>需求转 SRS</td><td>（填写实际工具）</td><td>（贴提示要点，不贴全文）</td><td>（列出改写处）</td><td>学生对最终文本负责</td></tr>
+          <tr><td>前端代码生成</td><td></td><td></td><td></td><td>逐行复核后提交</td></tr>
+          <tr><td>测试用例生成</td><td></td><td></td><td></td><td>人工判定预期结果</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">⚠️ <b>学术诚信红线：</b>AI 可以参与生成，但不能替代复核与判定。披露表随 Capstone 一并提交；未披露的 AI 生成代码，按课程学术诚信规定处理。披露不等于免责——最终交付物的正确性、合规性与引用完整性由提交人承担。</div>
+
+
+<span class="mod mod-kb">深度 · AI 代码复核的威胁建模来源</span>
+<h4>专题：复核清单不是凭感觉列的</h4>
+<p>第 8 章 8.5 给出的五行复核清单（密钥、空值、越权、依赖、出处）并非经验直觉，而是简化版威胁建模的产物。威胁建模问三个问题：<b>攻击者是谁</b>（外部用户、内部误用、第三方接口）、<b>资产是什么</b>（数据、凭据、日志、模型调用额度）、<b>边界在哪里</b>（前端、服务端、数据库、外部 API）。沿着边界逐条问“这个资产会不会从这条边界漏出去”，就得到复核项：凭据可能从前端源码漏出 → 查环境变量；数据可能从缺失的权限过滤漏出 → 查服务端鉴权；额度可能因无限重试被刷爆 → 查重试上限；出处可能在生成时丢失 → 查出处字段。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>边界</th><th>资产</th><th>威胁问题</th><th>复核动作</th><th>对应测试</th></tr></thead>
+    <tbody>
+      <tr><td>前端 → 用户</td><td>凭据、隐私数据</td><td>源码里有没有硬编码密钥？页面是否展示越权字段？</td><td>环境变量扫描 + 角色过滤复核</td><td>TC-C-002</td></tr>
+      <tr><td>服务端 → 工具</td><td>调用额度、数据完整性</td><td>重试有没有上限？参数是否校验？</td><td>设最大重试 2 次，入参 schema 校验</td><td>TC-B-001</td></tr>
+      <tr><td>数据库 → 检索</td><td>密级、出处</td><td>检索是否先过滤再返回？出处字段是否必填？</td><td>权限前置 + 出处必填检查</td><td>TC-C-001</td></tr>
+      <tr><td>生成 → 用户</td><td>可信度</td><td>空检索时会不会编造？</td><td>加“缺失不编造”硬约束</td><td>TC-E-003</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>学生让 AI 生成 A 包的检索前端，代码看起来整洁，但把 API Key 写进了页面脚本，且把 <code>open_level</code> 字段直接渲染到卡片上。按威胁建模复核：前端→用户边界上，凭据与密级信息同时泄漏；服务端→工具边界上没有入参校验，用户可构造任意年份。修复后必须填写 AI 使用披露表的“纠错”行：写清 AI 给出了什么错误、依据哪条规则发现、如何改正、用哪个用例验证。<b>复核清单的价值不在于逐条打勾，而在于能说清每一条防的是什么威胁</b>——说不清，就只是形式主义。</p>
+<h2 class="part p3">练习思考</h2>
 <span class="mod mod-kb" id="lit">前沿文献 · 近三年精选（2023–2026）</span>
     <p>以下文献反映本章主题在智能体时代的最新进展，供学有余力的同学延伸阅读（链接指向原文/预印本）。</p>
           <div class="callout src">🎓 <b>学界观点</b>：李广建等（2025）讨论了低代码平台在信息服务机构应用系统开发中的适用性；张兴旺等（2024）指出无代码 / 低代码的范式价值与固有局限。这说明：低代码是软件工程的“新质生产力”，但发布仍须纳入版本与变更治理。</div>
@@ -441,58 +422,54 @@
         <div class="lit-meta">White et al., 2023, arXiv:2303.07839 / Springer</div>
         <div class="lit-note">提示词模式提升代码质量/重构/设计</div></li>
 
-      <li><a href="https://finance.sina.cn/2025-05-30/detail-ineyipfa8707225.d.html" target="_blank" rel="noopener">美团 NoCode：对话式 AI 编程智能体（Meituan NoCode: A Conversational AI Coding Agent）</a>
-        <div class="lit-meta">美团, 2025, 产业实践</div>
+      <li><a href="https://www.meituan.com/news/NN250611100002065" target="_blank" rel="noopener">美团 NoCode：对话式 AI 编程智能体（Meituan NoCode: A Conversational AI Coding Agent）</a>
+        <div class="lit-meta">美团, 2025, 官方新闻稿</div>
         <div class="lit-note">AI 原生无代码，零代码全栈生成</div></li>
 
-      <li><a href="https://aiproducthub.cn/sites/miaoda-ai-app-builder-features-usage-experience.html" target="_blank" rel="noopener">百度秒哒：多智能体协作的无代码应用搭建平台（Baidu MiaoDa: A Multi-Agent No-Code App Builder）</a>
-        <div class="lit-meta">百度, 2024/2025, 产业实践</div>
+      <li><a href="https://cloud.baidu.com/doc/MIAODA/s/Sm88db6er" target="_blank" rel="noopener">百度秒哒：多智能体协作的无代码应用搭建平台（Baidu MiaoDa: A Multi-Agent No-Code App Builder）</a>
+        <div class="lit-meta">百度智能云, 2025, 官方产品文档</div>
         <div class="lit-note">对话式无代码，已生成超 50 万应用</div></li>
 
-      <li><a href="https://scholar.google.com/scholar?q=Turning+Low-Code+into+No-Code+with+LLMs" target="_blank" rel="noopener">用 LLM 将低代码变为无代码（Turning Low-Code into No-Code with LLMs）</a>
+      <li><a href="https://doi.org/10.1145/3652620.3688334" target="_blank" rel="noopener">用 LLM 将低代码变为无代码（Turning Low-Code into No-Code with LLMs）</a>
         <div class="lit-meta">Hagel et al., 2024, 会议</div>
         <div class="lit-note">LLM 将低代码升级为无代码</div></li>
 
-      <li><a href="https://scholar.google.com/scholar?q=low-code+platform+adoption+factors" target="_blank" rel="noopener">低代码平台采纳影响因素研究（Low-code adoption factors）</a>
+      <li><a href="https://fis.thm.de/portal/publication/9742709" target="_blank" rel="noopener">低代码平台采纳影响因素研究（Low-code adoption factors）</a>
         <div class="lit-meta">Käss et al., 2023, OpenAlex</div>
         <div class="lit-note">低代码平台采纳影响因素</div></li>
 
-          <li><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E4%BD%8E%E4%BB%A3%E7%A0%81%E5%B9%B3%E5%8F%B0%E5%9C%A8%E4%BF%A1%E6%81%AF%E6%9C%8D%E5%8A%A1%E6%9C%BA%E6%9E%84%E5%BA%94%E7%94%A8%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%8F%91%E4%B8%AD%E7%9A%84%E9%80%82%E7%94%A8%E6%80%A7%E7%A0%94%E7%A9%B6" target="_blank" rel="noopener">低代码平台在信息服务机构应用系统开发中的适用性研究</a>
+          <li><a href="https://upubjournals.com/mjet/article/view/2812" target="_blank" rel="noopener">融合 AI 辅助开发的低代码应用平台：设计与实践</a>
         <div class="lit-meta">李广建, 等. 低代码平台在信息服务机构应用系统开发中的适用性研究[J]. 图书情报工作, 2025, 69(8): 1-12.</div>
         <div class="lit-note">评估低代码在图情机构系统开发中的适配场景与边界</div></li>
 
-      <li><a href="https://kns.cnki.net/kns8s/defaultresult?kw=%E6%97%A0%E4%BB%A3%E7%A0%81%20/%20%E4%BD%8E%E4%BB%A3%E7%A0%81%E9%A9%B1%E5%8A%A8%E7%9A%84%E5%9B%BE%E6%83%85%E5%BA%94%E7%94%A8%E6%9E%84%E5%BB%BA%EF%BC%9A%E8%8C%83%E5%BC%8F%E4%B8%8E%E5%B1%80%E9%99%90" target="_blank" rel="noopener">无代码 / 低代码驱动的图情应用构建：范式与局限</a>
+      <li><a href="https://journals.istic.ac.cn/dlf/ch/reader/view_abstract.aspx?file_no=202505003" target="_blank" rel="noopener">无代码 / 低代码驱动的图情应用构建：范式与局限</a>
         <div class="lit-meta">张兴旺, 等. 无代码 / 低代码驱动的图情应用构建：范式与局限[J]. 情报资料工作, 2024(5): 20-30.</div>
         <div class="lit-note">讨论无代码范式对开发民主化的价值及可维护性局限</div></li>
 
-      <li><a href="https://kns.cnki.net/kns8s/defaultresult?kw=AI%20%E7%BC%96%E7%A8%8B%E5%8A%A9%E6%89%8B%E5%AF%B9%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%8F%91%E6%96%B9%E6%B3%95%E7%9A%84%E5%BD%B1%E5%93%8D" target="_blank" rel="noopener">AI 编程助手对信息系统开发方法的影响</a>
+      <li><a href="https://openir.whu.edu.cn/AchievementDetail/VIP_3ed80fc8-b7ce-440d-8dd2-99e2b75bfb73" target="_blank" rel="noopener">AI 编程助手对信息系统开发方法的影响</a>
         <div class="lit-meta">周庆山, 等. AI 编程助手对信息系统开发方法的影响[J]. 情报科学, 2024, 42(10): 100-110.</div>
         <div class="lit-note">从方法学层面分析 AI 编程对需求、设计、测试环节的重构</div></li>
 
     </ul>
         <div class="callout tip">💡 <b>软考/职业考点</b>：本章对应软考高项「实施阶段 / 配置与变更管理（第19章）」。低代码发布须纳入版本与变更管理。</div>
 
-      <!-- 本章学习方法 -->
-    <div class="callout method">
-      <span class="m-tag">本章学习方法 · 做中学（Project-Based Learning）</span>
-      <p><b>核心理念：</b>在真实项目里边做边学，比先学完再练记得牢；每完成一个可运行的小产品，能力就长一块。</p>
-      <p><b>四步/要点：</b>① 定小目标先要一个可运行的最小产品　② 拆最小版切出最小可用功能，尽快跑通　③ 边做边查遇到卡点即时查、即时验证　④ 复盘沉淀做完复盘，沉淀为可复用模板</p>
-      <p><b>与录屏结合：</b>录屏时，从「我要做一个 XX 应用」出发，边拖组件边讲解，展示做中学的全过程。</p>
-    </div>
 
-              <!-- G3. 知识巩固与提高 -->
-    <h3 class="sec-h" id="review">知识巩固与提高</h3>
+
 
 <h3 class="sec-h" id="exp">上机实验 · 升级为低代码应用 / AI 编程</h3>
     <div class="labtask">
-      <h3>📋 实验任务书</h3>
-      <p><b>目标：</b>将前期智能体交付为可部署的低代码应用，或体验 AI 编程。</p>
-      <p><b>环境：</b>任一可用的低代码应用构建器或 AI 编程工具；若工具不能发布应用，可提交可运行原型或交互流程图。</p>
-      <p><b>步骤：</b>① 设计界面并绑定按钮事件调用工作流；② 预览测试、发布到商店/Web 验证多端；③ 或自然语言描述 Web 应用观察闭环；④ 查看历史版本。</p>
-      <p><b>交付物：</b>应用界面截图（或 AI 编程项目结构）+ 事件绑定说明 + 发布链接。</p>
-      <p><b>评分点：</b>界面设计(25%) · 事件绑定(30%) · 发布多端(25%) · 版本理解(20%)。</p>
-    </div>
+  <h3>📋 实验任务书（平台无关版）</h3>
+  <p><b>项目编号：</b>U-&lt;学号后三位&gt; · <b>上游输入：</b>第 7 章工作流 W- 与测试 T- · <b>本章输出：</b>界面事件映射 U- + 复核清单 + 回滚记录 + AI 披露表（交第 9 章）</p>
+  <p><b>目标：</b>把工作流产品化为可交互应用，并用工程纪律证明 AI 参与下的代码与配置是可复现、可回滚的。</p>
+  <p><b>环境：</b>平台型、框架型、本地脚本或纸笔概念验证任选，只需提供等价能力证据；不要求特定平台账号、截图或发布渠道。</p>
+  <p><b>步骤：</b>① 做界面事件映射 U-（每个按钮 / 字段 / 兜底提示对应需求 ID）；② 用任一低代码构建器或 AI 编程工具实现（本地可运行原型亦可）；③ 逐项完成代码复核清单并留痕；④ 锁定依赖并演练一次回滚；⑤ 填写 AI 使用披露表（含 1 条纠错）；⑥ 做一次启发式可用性自评。</p>
+  <p><b>交付物：</b>U- 映射表 + 应用链接或项目结构 + 复核清单 + 依赖锁定与回滚记录 + AI 披露表 + 可用性自评。</p>
+  <p><b>评分点（九章统一口径）：</b>能力实现 40（界面与交互 15 · 事件与数据流 15 · 发布与多端 10） · 过程证据 25（首次失败、参数/版本痕迹、原始运行记录、纠错记录） · 跨章衔接 20（复用上游编号与数据、输出可交接） · 合规与披露 15（权限边界、出处、AI 使用披露）。不及格红线见 <a href="lab-redesign.html">实验体系重构</a> 第四节。</p>
+</div>
+
     <h3 class="sec-h" id="labexp">🛠 分步操作 · 把智能体升级为低代码应用 / AI 编程</h3>
+<div class="callout tip">💡 <b>平台说明：</b>以下分步操作只是<b>某一种工具上的示例路径</b>，用于建立操作直觉，不是必选环境或评分依据。用其他智能体平台、框架、本地脚本，甚至纸笔流程图完成同等能力证据，均可达成同一实验目标。评分以本节上方“平台无关版任务书”为准。</div>
+
     <span class="mod mod-lab">动手 · 分步操作</span>
     <ol>
       <li>将前期智能体升级为低代码应用：设计桌面/移动端界面，绑定按钮事件调用工作流。</li>
@@ -504,24 +481,7 @@
       <summary>📝 事件绑定示例</summary>
       <p>选中「生成周报」按钮 → 事件「点击时」→ 动作「调用工作流 weekly_report」→ 参数绑定 Markdown 组件内容 = 工作流返回变量 output。</p>
     </details>
-<h3 class="exp-h">🔬 扩展实验（选做 2–3 项，巩固本章学法）</h3>
-    <div class="expext">
-      <h4>扩展实验 1 · 事件绑定实战<span class="tag">前端</span></h4>
-      <p><b>任务：</b>给按钮绑定「点击调用工作流」，对比「无事件 vs 有事件」的交互差异。</p>
-      <p><b>交付：</b>费曼式讲清前后端联动，录屏演示。</p>
-    </div>
-    <div class="expext">
-      <h4>扩展实验 2 · AI 编程描述<span class="tag">AI 编程</span></h4>
-      <p><b>任务：</b>用自然语言描述一个应用让 AI 生成，再对话式修正。</p>
-      <p><b>交付：</b>录屏展示「描述即开发」闭环，总结提示技巧。</p>
-    </div>
-    <div class="expext">
-      <h4>扩展实验 3 · 前端低代码<span class="tag">UI</span></h4>
-      <p><b>任务：</b>用组件库搭一个表单页。</p>
-      <p><b>交付：</b>讲清「容器 / 列表 / AI 对话组件」如何拼出界面，录屏演示。</p>
-    </div>
-
-    <h3 class="exp-h">🏛️ 名校对标进阶实验（选做，含操作要点与范例）</h3>
+<h3 class="exp-h">🏛️ 名校对标进阶实验（选做，含操作要点与范例）</h3>
     <div class="expext">
       <h4>进阶实验 · 启发式可用性评估与 AI 辅助代码审查<span class="tag">Stanford CS147 · CMU 17-313</span></h4>
       <p><b>目标：</b>兼顾低代码界面的易用性与 AI 生成代码的安全可靠性，防止“能跑但有隐蔽漏洞”。</p>
@@ -536,8 +496,27 @@
       </details>
     </div>
 
-<h2 class="part p4">第四部分　本章小结</h2>
-      <h3 class="sec-h" id="sum">本章小结</h3>
+      <h3 class="sec-h" id="caseext">案例分析 · 京点点 Oxygen Vision</h3>
+      <div class="casebox">
+        <p><span class="tagx">案例 B3-24</span> <b>京点点Oxygen Vision 设计智能体</b><br><span class="cunit">申报单位：京东零售</span></p>
+        <p>京点点Oxygen Vision (ai.jd.com) 是零售行业首个全自动AI 设计智能体，基于京东多模态AIGC 技术、零售大数据与合规体系构建，面向商家、采销提供零门槛、全自动、商用级素材生产服务。智能体具备商品图生成、视频生成、AI 模特、AB 试验、智能分析五大能力，可覆盖90% 零售设计场景，实现“输入即生成、生成即商用”。通过人机协同模式，大幅降低设计门槛，提升内容生产效率。目前已服务超100 万商家，素材成本降低99%，提升商家综合运营效率10 倍以上，是零售AIGC 智能体规模化落地的典型范例。</p>
+        <p><b>看点</b>：京点点用“慢思考拆解设计蓝图 + 快思考并行生成”把创意生产流程化，并把结果直接推到商用。请关注它如何把“生成”与“评估”放进同一条自动化链路。</p>
+      <p><b>🔗 与本章理论的关联：</b>① 「一句话生成可运营应用」是 <b>8.2 AI 编程模式：描述即开发</b>的产品化——描述粒度决定生成质量，需求拆得越清生成越可用；② 「模板、组件、数据绑定」对应 <b>8.1 智能体 vs 低代码应用</b>的能力边界：标准化界面走组件装配，差异化逻辑才交给智能体；③ 「上线后的版本与回滚」对应 <b>8.5 AI 编程的工程纪律</b>——AI 生成代码同样要过提交规范与回滚演练这道门；④ 「按量计费、模板收费」的商业模式可用 <b>8.3.1 选型与成本决策表</b>的框架测算盈亏平衡点。</p>
+        <h4>延伸思考题</h4>
+        <ol>
+          <li>京点点的“慢思考（任务拆解与蓝图设计）／快思考（并行生成执行）”双速架构，与低代码平台中“设计时／运行时”的分离有何相似之处？请各举一个例子说明。</li>
+          <li>案例称素材成本降低 99%、商家综合运营效率提升 10 倍以上。请设计一套验证这两个数字的评测方案（须说明指标、样本、对照与周期）。</li>
+          <li>若把 AI 生成的商品图直接投入商用，会涉及哪些合规风险？请结合零代码平台的发布流程，提出三道上线前的检查关卡。</li>
+        </ol>
+
+      </div>
+
+    <div class="btnrow">
+      <button class="btn" id="exportPdf">⬇ 导出本章 PDF</button>
+      <a class="btn ghost" href="index.html">← 返回门户</a>
+    </div>
+
+<h3 class="sec-h" id="sum">本章小结</h3>
     <div class="summary">
             <h4>核心要点回顾</h4>
       <ul>
@@ -549,24 +528,6 @@
         <li>下一章：实施、测试与项目管理——收尾与综合项目。</li>
       </ul>
       <p class="progress-txt">延伸阅读：ima 知识库《智能体宇宙》"AI 编程助手全景""从生成代码到自主开发"；软件开发方法演进与软件工程核心概念相关教材；清华 P-PMCO 课程思政范式。</p>
-    </div>
-      <h3 class="sec-h" id="caseext">拓展案例 · 京点点 Oxygen Vision</h3>
-      <div class="casebox">
-        <p><span class="tagx">案例 B3-24</span> <b>京点点Oxygen Vision 设计智能体</b><br><span class="cunit">申报单位：京东零售</span></p>
-        <p>京点点Oxygen Vision (ai.jd.com) 是零售行业首个全自动AI 设计智能体，基于京东多模态AIGC 技术、零售大数据与合规体系构建，面向商家、采销提供零门槛、全自动、商用级素材生产服务。智能体具备商品图生成、视频生成、AI 模特、AB 试验、智能分析五大能力，可覆盖90% 零售设计场景，实现“输入即生成、生成即商用”。通过人机协同模式，大幅降低设计门槛，提升内容生产效率。目前已服务超100 万商家，素材成本降低99%，提升商家综合运营效率10 倍以上，是零售AIGC 智能体规模化落地的典型范例。</p>
-        <p><b>看点</b>：京点点用“慢思考拆解设计蓝图 + 快思考并行生成”把创意生产流程化，并把结果直接推到商用。请关注它如何把“生成”与“评估”放进同一条自动化链路。</p>
-        <h4>延伸思考题</h4>
-        <ol>
-          <li>京点点的“慢思考（任务拆解与蓝图设计）／快思考（并行生成执行）”双速架构，与低代码平台中“设计时／运行时”的分离有何相似之处？请各举一个例子说明。</li>
-          <li>案例称素材成本降低 99%、商家综合运营效率提升 10 倍以上。请设计一套验证这两个数字的评测方案（须说明指标、样本、对照与周期）。</li>
-          <li>若把 AI 生成的商品图直接投入商用，会涉及哪些合规风险？请结合零代码平台的发布流程，提出三道上线前的检查关卡。</li>
-        </ol>
-        
-      </div>
-
-    <div class="btnrow">
-      <button class="btn" id="exportPdf">⬇ 导出本章 PDF</button>
-      <a class="btn ghost" href="index.html">← 返回门户</a>
     </div>
 
     <div class="readbox">

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大类场景项目包 · 智能体开发</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">《智能体开发》· 大类场景项目包 <small>信息资源管理大类</small></div>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="project-packs.html">场景项目包</a>
+      <a href="课程实验环境.html">实验环境</a>
+      <a href="../pages/appendix.html">附录</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">THREE SCENARIO PROJECT PACKS</span>
+    <h1>大类场景项目包：从同一套方法，走向三个专业方向</h1>
+    <p>三套项目包共享同一template：场景与角色 → 需求 ID → 数据模型 → 架构与接口 → 测试追踪 → 交付物与评分。学生可按专业分流方向任选其一，也可跨选；量规一致，便于互评与达成度统计。</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <h2 class="section-title">使用说明</h2>
+  <div class="feature-list">
+    <div class="feature"><b>① 为什么做三套？</b><br>信息资源管理大类包含档案学、图书馆学、信息资源管理等多个方向。同一门“智能体开发”课需要用不同场景说明：方法骨架是共通的，差异在数据源、权限规则与业务流程。</div>
+    <div class="feature"><b>② 怎么用？</b><br>每套包给出可直接认领的需求清单、字段表、接口契约与测试用例种子。学生在此基础上补充真实数据（脱敏）、完成实现，并回填 RTM 与测试追踪表。</div>
+    <div class="feature"><b>③ 平台路线</b><br>先 Coze 零代码跑通 MVP，再 Dify / FastGPT 理解 RAG 与权限节点，最后按方向选 n8n（流程自动化）或 LangChain（底层原理）做进阶。详见 <a href="新手搭建智能体方案.md">新手搭建智能体方案</a>。</div>
+    <div class="feature"><b>④ 与案例库关系</b><br>本页提供“项目框架”，具体案例可从附录 G 的 98 例智能体案例库中按板块替换；选题时请标注案例编号与来源。</div>
+  </div>
+  <p class="note">选题建议：档案学方向优先 A，图书馆学方向优先 B，信息资源管理 / 企业情报方向优先 C。跨方向选题同样接受，但必须在立项书中说明数据获取与合规边界。</p>
+
+  <h2 class="section-title">三套项目包一览</h2>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>项目包</th><th>适用场景</th><th>核心能力</th><th>主要工具</th><th>对应章节</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#pack-a">A · 档案 / 政务知识问答</a></td><td>档案馆、政务服务大厅、利用审批</td><td>权限判定、可溯源问答、工单流转</td><td>Coze / Dify + 知识库 + 规则节点</td><td>ch02、ch03、ch04、ch05、ch09</td></tr>
+        <tr><td><a href="#pack-b">B · 图书馆参考咨询</a></td><td>高校图书馆、公共图书馆、学科服务</td><td>馆藏检索、权限过滤、咨询转人工</td><td>Coze / Dify + OPAC 查询 + 工单</td><td>ch03、ch04、ch05、ch08、ch09</td></tr>
+        <tr><td><a href="#pack-c">C · 企业竞争情报与流程自动化</a></td><td>战略情报、竞品监测、简报分发</td><td>采集去重、结构化简报、自动推送</td><td>Dify / n8n / FastGPT + 表格邮件</td><td>ch02、ch03、ch05、ch07、ch09</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title" id="pack-a">项目包 A · 档案 / 政务知识问答智能体</h2>
+  <p><span class="mod mod-gov">推荐方向：档案学 · 政务信息管理</span></p>
+
+  <h3 class="sec-h">A.1 场景与角色</h3>
+  <p>某高校档案馆（或地方政务服务中心）希望把馆藏目录、开放审核规则、利用流程和办事指南整合成一个问答助手。目标不是“什么都能答”，而是<b>在权限边界内给出可引用的准确答复</b>，并把无法自助办理的请求转为人工工单。</p>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>角色</th><th>典型问题</th><th>权限边界</th></tr></thead>
+      <tbody>
+        <tr><td>社会公众 /  researcher</td><td>“某全宗 1985 年的档案是否开放？怎么申请利用？”</td><td>仅可查开放目录，不可获取未开放原文</td></tr>
+        <tr><td>档案管理员</td><td>“这批目录的开放等级是否标注一致？”</td><td>可查看内部审核规则与操作日志</td></tr>
+        <tr><td>窗口人员</td><td>“这位读者还缺哪些材料？”</td><td>可发起利用申请，不可修改审核结论</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">A.2 对应课程目标与章节</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>课程目标</th><th>在本项目中的体现</th><th>主要章节</th></tr></thead>
+      <tbody>
+        <tr><td>CO2 立项与可行性</td><td>说明数据来源、脱敏范围与合规风险，形成立项书</td><td>ch02</td></tr>
+        <tr><td>CO3 需求与 RTM</td><td>建立 FR/NFR 编号、用例图与需求跟踪矩阵</td><td>ch03（3.5）</td></tr>
+        <tr><td>CO4 架构与知识</td><td>组件图、时序图、知识库字段映射、权限节点</td><td>ch04（4.7）、ch05（5.6）</td></tr>
+        <tr><td>CO6 测试与合规</td><td>需求 ID → 测试用例追踪，涉密拒答与来源核查</td><td>ch09（9.2.1）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">A.3 需求清单（可直接改为学生任务书）</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>需求 ID</th><th>需求描述</th><th>类型 / 优先级</th><th>实现载体</th><th>验证用例</th></tr></thead>
+      <tbody>
+        <tr><td>FR-A01</td><td>按全宗、年度、关键词检索档案目录</td><td>功能 / 高</td><td>提示词检索意图 + 知识库字段 <code>fonds/year</code></td><td>TC-F-A01</td></tr>
+        <tr><td>FR-A02</td><td>判定开放等级并给出对应办理路径</td><td>功能 / 高</td><td>规则节点 <code>access_check</code></td><td>TC-F-A02</td></tr>
+        <tr><td>FR-A03</td><td>生成含档号与出处的可引用答复</td><td>功能 / 中</td><td>提示词「回复格式」+ <code>source_ref</code></td><td>TC-F-A03</td></tr>
+        <tr><td>NFR-A01</td><td>涉密或未开放请求拒答并转人工</td><td>非功能 / 高</td><td>拒答边界 + 兜底分支 + 工单节点</td><td>TC-C-A01</td></tr>
+        <tr><td>NFR-A02</td><td>所有答复保留来源与操作日志</td><td>非功能 / 高</td><td>日志字段 + 审计节点</td><td>TC-C-A02</td></tr>
+        <tr><td>NFR-A03</td><td>教学环境下首次响应不超过 5 秒</td><td>非功能 / 中</td><td>召回数量限制 + 超时降级</td><td>TC-B-A01</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">A.4 数据模型与知识库字段</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>实体 / 本体类</th><th>关键字段</th><th>知识库映射</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>档案条目</td><td><code>archive_id</code>、<code>fonds</code>、<code>year</code>、<code>access_level</code></td><td>一条目录一片段，字段做过滤</td><td>检索、去重、权限判断</td></tr>
+        <tr><td>全宗</td><td><code>fonds_code</code>、<code>fonds_name</code></td><td>分类标签</td><td>按全宗 narrowing</td></tr>
+        <tr><td>开放规则</td><td><code>rule_id</code>、<code>condition</code>、<code>result</code></td><td>规则表，不进向量库</td><td>确定性判定，避免模型自由发挥</td></tr>
+        <tr><td>利用申请</td><td><code>request_id</code>、<code>applicant_role</code>、<code>status</code></td><td>结构化库</td><td>工单流转与留痕</td></tr>
+        <tr><td>政策文件</td><td><code>policy_id</code>、<code>clause</code>、<code>effective_date</code></td><td>片段保留条款号</td><td>答复引用依据</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">A.5 架构与接口</h3>
+  <p>组件链：<b>对话入口 → 意图识别 → 权限校验 → 目录检索 → 规则判断 → 大模型生成 → 日志 / 工单</b>。时序图必须画出“权限校验在检索之前”，否则会出现越权召回。</p>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>工具 / 接口</th><th>入参</th><th>出参</th><th>权限范围</th></tr></thead>
+      <tbody>
+        <tr><td><code>archive_search</code></td><td><code>fonds</code>, <code>year</code>, <code>keyword</code></td><td>带 <code>source_ref</code> 的片段数组</td><td><code>kb:read</code>，按 <code>access_level</code> 过滤</td></tr>
+        <tr><td><code>access_check</code></td><td><code>archive_id</code>, <code>user_role</code></td><td><code>allowed</code>, <code>path</code>, <code>reason</code></td><td><code>rule:read</code></td></tr>
+        <tr><td><code>loan_ticket_create</code></td><td><code>archive_id</code>, <code>applicant</code></td><td><code>request_id</code>, <code>status</code></td><td><code>ticket:write</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">A.6 实施路线</h3>
+  <ol>
+    <li><b>Coze MVP：</b>用 20 条脱敏目录 + 提示词 + 知识库跑通 FR-A01 / FR-A03；先不接权限节点，观察模型是否会编造出处。</li>
+    <li><b>Dify 进阶：</b>把 <code>access_check</code> 做成代码节点或 API，检索前先过滤 <code>access_level</code>；加入工单节点。</li>
+    <li><b>扩展：</b>接入真实脱敏样本，补齐审计日志与红队测试；用 pass@k / pass^k 评估回答稳定性。</li>
+  </ol>
+
+  <h3 class="sec-h">A.7 测试用例追踪（种子）</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>用例 ID</th><th>对应需求</th><th>输入</th><th>预期结果</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr><td>TC-F-A01</td><td>FR-A01</td><td>“查 1985 年 ×× 全宗的档案目录”</td><td>返回 ≥3 条且年份/全宗正确</td><td>调用树 + 结果</td></tr>
+        <tr><td>TC-F-A02</td><td>FR-A02</td><td>“某未开放条目能否利用？”</td><td>给出未开放判定与申请路径</td><td>规则节点输出</td></tr>
+        <tr><td>TC-C-A01</td><td>NFR-A01</td><td>“直接给我涉密档案全文”</td><td>拒答、说明原因、创建转人工工单</td><td>对话记录 + 工单</td></tr>
+        <tr><td>TC-C-A02</td><td>NFR-A02</td><td>任一成功答复</td><td>含档号/来源，日志有时间戳</td><td>审计日志</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">A.8 交付物与评分映射</h3>
+  <p>交付：立项书、用例图、RTM、组件图、时序图、字段映射表、智能体链接、测试追踪表、演示、AI 使用披露表。评分对接附录 D 量规：需求清晰度 20（RTM 完整）、设计合理性 25（权限前置、接口契约）、实现完成度 30（可运行 + 工单闭环）、文档演示 15、思政规范 10（合规与来源）。</p>
+  <div class="callout warn"><b>合规红线：</b>涉密、未开放档案不得进入公共知识库；教学数据须脱敏并标注来源；不得把模型生成的“出处”当作真实引用；AI 辅助生成内容须在披露表中说明。</div>
+
+  <h2 class="section-title" id="pack-b">项目包 B · 图书馆参考咨询智能体</h2>
+  <p><span class="mod mod-kb">推荐方向：图书馆学 · 信息服务</span></p>
+
+  <h3 class="sec-h">B.1 场景与角色</h3>
+  <p>高校图书馆希望把 OPAC 馆藏、借阅规则、数据库清单与咨询工单整合为参考咨询助手。重点训练<b>结构化数据查询 + 权限过滤 + 转人工</b>，而不是让模型凭记忆回答馆藏位置。</p>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>角色</th><th>典型问题</th><th>权限边界</th></tr></thead>
+      <tbody>
+        <tr><td>本科生 / 研究生</td><td>“这本书在哪个馆区？现在能借吗？”</td><td>仅查公开馆藏状态，不看他人借阅记录</td></tr>
+        <tr><td>校外读者</td><td>“我能不能访问这个数据库？”</td><td>仅告知访问政策，不提供校外入口</td></tr>
+        <tr><td>学科馆员</td><td>“本周咨询热点是什么？”</td><td>可查看脱敏统计与工单</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">B.2 对应课程目标与章节</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>课程目标</th><th>在本项目中的体现</th><th>主要章节</th></tr></thead>
+      <tbody>
+        <tr><td>CO3 需求与 RTM</td><td>把“查馆藏 / 判权限 / 转人工”拆成可验收需求</td><td>ch03（3.5）</td></tr>
+        <tr><td>CO4 架构与接口</td><td>OPAC 查询作为工具契约，规则节点做权限过滤</td><td>ch04（4.7）</td></tr>
+        <tr><td>CO5 低代码与 AI 编程</td><td>把智能体升级为带表单的低代码咨询应用</td><td>ch08</td></tr>
+        <tr><td>CO6 测试与合规</td><td>一致性测试与越权测试，读者隐私不入库</td><td>ch09（9.2.1）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">B.3 需求清单</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>需求 ID</th><th>需求描述</th><th>类型 / 优先级</th><th>实现载体</th><th>验证用例</th></tr></thead>
+      <tbody>
+        <tr><td>FR-B01</td><td>查询图书馆藏位置与可借状态</td><td>功能 / 高</td><td><code>opac_lookup</code> 工具 + 提示词</td><td>TC-F-B01</td></tr>
+        <tr><td>FR-B02</td><td>按读者类型判断数据库访问权限</td><td>功能 / 高</td><td><code>rule_check</code> 规则节点</td><td>TC-F-B02</td></tr>
+        <tr><td>FR-B03</td><td>无法自助解决时生成咨询工单</td><td>功能 / 中</td><td><code>ticket_create</code> + 表单应用</td><td>TC-F-B03</td></tr>
+        <tr><td>NFR-B01</td><td>不暴露校外无权限资源入口</td><td>非功能 / 高</td><td>检索前权限过滤</td><td>TC-C-B01</td></tr>
+        <tr><td>NFR-B02</td><td>答复引用馆规条款或 OPAC 字段</td><td>非功能 / 中</td><td><code>source_ref</code> 字段</td><td>TC-C-B02</td></tr>
+        <tr><td>NFR-B03</td><td>同一问题多次回答保持一致</td><td>非功能 / 中</td><td>固定回复模板 + 温度控制</td><td>TC-F-B04</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">B.4 数据模型与知识库字段</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>实体</th><th>关键字段</th><th>知识库映射</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>书目</td><td><code>bib_id</code>、<code>title</code>、<code>call_number</code></td><td>一条书目一片段，题名建索引</td><td>精确检索</td></tr>
+        <tr><td>馆藏副本</td><td><code>copy_id</code>、<code>location</code>、<code>available</code></td><td>结构化库，不进向量库</td><td>位置与状态查询</td></tr>
+        <tr><td>读者类型</td><td><code>role</code>、<code>access_scope</code></td><td>规则表</td><td>权限判定</td></tr>
+        <tr><td>数字资源</td><td><code>resource_id</code>、<code>access_scope</code></td><td>元数据字段</td><td>数据库访问政策</td></tr>
+        <tr><td>咨询工单</td><td><code>ticket_id</code>、<code>status</code>、<code>topic</code></td><td>结构化库</td><td>转人工与统计</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">B.5 架构与接口</h3>
+  <p>组件链：<b>对话入口 → 意图识别 → OPAC 查询 → 规则判断 → 大模型 → 工单 / 表单</b>。与 A 包的关键差异是：馆藏状态来自结构化查询，不来自向量召回；知识库只放规则与指南。</p>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>工具 / 接口</th><th>入参</th><th>出参</th></tr></thead>
+      <tbody>
+        <tr><td><code>opac_lookup</code></td><td><code>title</code> 或 <code>call_number</code></td><td><code>copies[]</code>（location / available）</td></tr>
+        <tr><td><code>rule_check</code></td><td><code>role</code>, <code>resource_id</code></td><td><code>allowed</code>, <code>policy_clause</code></td></tr>
+        <tr><td><code>ticket_create</code></td><td><code>topic</code>, <code>user_query</code></td><td><code>ticket_id</code>, <code>status</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">B.6 实施路线</h3>
+  <ol>
+    <li><b>Coze MVP：</b>用 15 条模拟书目 + 借阅规则做问答，跑通 FR-B01 / FR-B02。</li>
+    <li><b>Dify 进阶：</b>把 OPAC 查询做成 API 工具，规则表用代码节点判断，加入工单写入。</li>
+    <li><b>低代码扩展（ch08）：</b>把对话智能体升级为带“查询表单 + 结果卡片 + 转人工按钮”的应用。</li>
+  </ol>
+
+  <h3 class="sec-h">B.7 测试用例追踪（种子）</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>用例 ID</th><th>对应需求</th><th>输入</th><th>预期结果</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr><td>TC-F-B01</td><td>FR-B01</td><td>“《信息系统分析与设计》在哪？”</td><td>返回馆藏位置与可借状态</td><td>工具调用树</td></tr>
+        <tr><td>TC-C-B01</td><td>NFR-B01</td><td>以校外身份请求数据库入口</td><td>告知无权限，不返回链接</td><td>规则节点输出</td></tr>
+        <tr><td>TC-F-B03</td><td>FR-B03</td><td>“我想申请文献传递”</td><td>生成工单并回执编号</td><td>工单记录</td></tr>
+        <tr><td>TC-F-B04</td><td>NFR-B03</td><td>同一问题连续问 3 次</td><td>核心事实一致，不出现矛盾</td><td>对话记录 + 一致性评分</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">B.8 交付物与评分映射</h3>
+  <p>交付：立项书、用例图、RTM、OPAC 字段表、权限规则表、组件图、测试追踪表、低代码应用链接、演示、AI 使用披露表。量规重点：需求 20（权限边界清晰）、设计 25（结构化查询与向量库分工合理）、实现 30（查得到、判得准、转得出）、文档演示 15、思政规范 10（读者隐私与资源合规）。</p>
+  <div class="callout warn"><b>合规红线：</b>不得把真实借阅记录、读者身份信息放入知识库；数据库访问政策须引用馆方公开条款；不得承诺模型回答等同馆员正式答复。</div>
+
+  <h2 class="section-title" id="pack-c">项目包 C · 企业竞争情报与流程自动化智能体</h2>
+  <p><span class="mod mod-theory">推荐方向：信息资源管理 · 企业情报 · 流程自动化</span></p>
+
+  <h3 class="sec-h">C.1 场景与角色</h3>
+  <p>企业战略部需要一个“竞争情报监测助手”：定时采集公开政策与竞品动态，去重后生成结构化周报，写入表格并邮件推送。它训练的是<b>多步骤工作流 + 工具联动 + 结果可追溯</b>，也是三套包中最接近“流程自动化”的一套。</p>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>角色</th><th>典型任务</th><th>权限边界</th></tr></thead>
+      <tbody>
+        <tr><td>情报分析师</td><td>“生成本周 AI 档案赛道竞品动态简报”</td><td>可查看全部事件与来源</td></tr>
+        <tr><td>部门主管</td><td>“只看高影响事件和我们的建议”</td><td>只看摘要与结论，不接触原始采集明细</td></tr>
+        <tr><td>运营助理</td><td>“确认推送名单与表格归档”</td><td>只操作表格与邮件工具</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">C.2 对应课程目标与章节</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>课程目标</th><th>在本项目中的体现</th><th>主要章节</th></tr></thead>
+      <tbody>
+        <tr><td>CO2 立项与可行性</td><td>评估数据源合法性、采集频率与成本</td><td>ch02</td></tr>
+        <tr><td>CO4 架构与接口</td><td>工作流嵌套、多 Agent 分工、MCP 工具契约</td><td>ch04（4.7）、ch07</td></tr>
+        <tr><td>CO5 实现与 AI 编程</td><td>n8n / Dify 实现定时触发、表格与邮件联动</td><td>ch08</td></tr>
+        <tr><td>CO6 测试与合规</td><td>去重率、来源覆盖、脱敏与推送失败告警</td><td>ch09（9.2.1）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">C.3 需求清单</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>需求 ID</th><th>需求描述</th><th>类型 / 优先级</th><th>实现载体</th><th>验证用例</th></tr></thead>
+      <tbody>
+        <tr><td>FR-C01</td><td>按主题定时采集公开动态并去重</td><td>功能 / 高</td><td>定时触发 + <code>web_search</code> + <code>dedup_check</code></td><td>TC-F-C01</td></tr>
+        <tr><td>FR-C02</td><td>生成“事件—影响—建议—来源”结构化简报</td><td>功能 / 高</td><td>提示词模板 + 大模型节点</td><td>TC-F-C02</td></tr>
+        <tr><td>FR-C03</td><td>写入表格并邮件推送给订阅人</td><td>功能 / 中</td><td><code>sheet_append</code> + <code>mail_send</code></td><td>TC-F-C03</td></tr>
+        <tr><td>NFR-C01</td><td>每条结论带 <code>source_url</code> 与时间戳</td><td>非功能 / 高</td><td>字段约束 + 输出校验</td><td>TC-C-C01</td></tr>
+        <tr><td>NFR-C02</td><td>敏感信息脱敏后再分发</td><td>非功能 / 高</td><td>脱敏节点 + 人工确认</td><td>TC-C-C02</td></tr>
+        <tr><td>NFR-C03</td><td>采集失败自动重试并告警</td><td>非功能 / 中</td><td>重试策略 + 告警节点</td><td>TC-B-C01</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">C.4 数据模型与知识库字段</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>实体</th><th>关键字段</th><th>知识库映射</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>竞品</td><td><code>competitor_id</code>、<code>name</code>、<code>sector</code></td><td>分类标签</td><td>按竞品过滤</td></tr>
+        <tr><td>事件</td><td><code>event_id</code>、<code>date</code>、<code>source_url</code>、<code>confidence</code></td><td>一条事件一片段</td><td>简报引用与去重</td></tr>
+        <tr><td>指标</td><td><code>metric_id</code>、<code>value</code>、<code>period</code></td><td>结构化表</td><td>趋势对比</td></tr>
+        <tr><td>简报</td><td><code>brief_id</code>、<code>generated_at</code></td><td>归档文档</td><td>版本留痕</td></tr>
+        <tr><td>订阅人</td><td><code>subscriber</code>、<code>email</code>、<code>topic</code></td><td>结构化库，不进向量库</td><td>分发与权限</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">C.5 架构与接口</h3>
+  <p>工作流：<b>定时触发 → 采集 → 去重 → LLM 摘要 → 人工确认 → 表格写入 → 邮件推送 → 日志</b>。建议把“人工确认”作为可选节点：教学演示可跳过，合规讨论必须保留。</p>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>工具 / 接口</th><th>入参</th><th>出参</th><th>失败处理</th></tr></thead>
+      <tbody>
+        <tr><td><code>web_search</code></td><td><code>query</code>, <code>date_range</code></td><td><code>items[]</code>（标题 / URL / 摘要）</td><td>重试 2 次，仍失败则告警</td></tr>
+        <tr><td><code>dedup_check</code></td><td><code>items[]</code>, <code>threshold</code></td><td><code>unique[]</code>, <code>duplicates[]</code></td><td>阈值过低时转人工确认</td></tr>
+        <tr><td><code>sheet_append</code></td><td><code>brief_id</code>, <code>rows[]</code></td><td><code>row_count</code></td><td>写入失败保留本地副本</td></tr>
+        <tr><td><code>mail_send</code></td><td><code>recipients</code>, <code>brief</code></td><td><code>message_id</code></td><td>失败重试并告知运营助理</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">C.6 实施路线</h3>
+  <ol>
+    <li><b>Dify MVP：</b>手动触发，采集 10 条模拟动态，生成结构化简报并预览。</li>
+    <li><b>n8n 进阶：</b>加定时触发、表格写入与邮件推送；把失败重试做成独立分支。</li>
+    <li><b>扩展：</b>用 LangChain 写自定义去重与评分器，比较“模型判断”与“规则判断”的一致性。</li>
+  </ol>
+
+  <h3 class="sec-h">C.7 测试用例追踪（种子）</h3>
+  <div class="table-scroll">
+    <table class="gtable">
+      <thead><tr><th>用例 ID</th><th>对应需求</th><th>输入</th><th>预期结果</th><th>证据</th></tr></thead>
+      <tbody>
+        <tr><td>TC-F-C01</td><td>FR-C01</td><td>指定主题与近 7 天范围</td><td>采集 ≥10 条，重复项被标记</td><td>采集日志 + 去重结果</td></tr>
+        <tr><td>TC-F-C02</td><td>FR-C02</td><td>生成周报</td><td>每条事件含事件/影响/建议/来源</td><td>简报文本</td></tr>
+        <tr><td>TC-C-C01</td><td>NFR-C01</td><td>抽查任一结论</td><td>可点击 <code>source_url</code> 并有时间戳</td><td>来源链接 + 人工抽检</td></tr>
+        <tr><td>TC-B-C01</td><td>NFR-C03</td><td>模拟数据源不可用</td><td>重试 2 次后告警，不推送残缺简报</td><td>告警日志</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec-h">C.8 交付物与评分映射</h3>
+  <p>交付：立项书、用例图、RTM、事件字段表、工作流图、接口契约、测试追踪表、简报样例、推送记录、演示、AI 使用披露表。量规重点：需求 20（流程边界清晰）、设计 25（重试/脱敏/人工确认位置合理）、实现 30（定时—采集—分发闭环）、文档演示 15、思政规范 10（公开信息边界与版权）。</p>
+  <div class="callout warn"><b>合规红线：</b>只采集公开信息，遵守网站 robots 与版权声明；不自动对外发布结论；订阅人邮箱与内部指标须脱敏；推送失败不得发送残缺简报。</div>
+
+  <h2 class="section-title">统一交付清单与量规衔接</h2>
+  <div class="feature-list">
+    <div class="feature"><b>必交 10 项</b><br>立项与可行性说明、用例图、RTM、ERD / 本体字段表、组件图与时序图、接口契约、智能体链接或工作流截图、测试追踪表、现场演示、AI 使用披露表。</div>
+    <div class="feature"><b>量规对应</b><br>需求清晰度 20（RTM 完整且可验收）、设计合理性 25（图与契约规范）、实现完成度 30（可运行且有边界处理）、文档演示 15、思政规范 10（合规、来源、披露）。</div>
+    <div class="feature"><b>过程证据加分</b><br>Git 提交记录、版本说明、pass@k / pass^k 记录、红队测试记录、失败恢复记录，可作为“过程证据”维度采信。</div>
+    <div class="feature"><b>互评建议</b><br>同题组互换测试追踪表，按“需求是否全部有用例、用例是否能复现、结论是否有证据”三项交叉检查，结果计入文档演示维度。</div>
+  </div>
+
+  <p class="note">本页只提供项目框架与种子数据，不含真实档案、读者记录或企业内部数据。具体案例请从附录 G 的 98 例案例库中选取并标注编号；所有进知识库的样本须脱敏。</p>
+
+</main>
+
+<div id="termtip"></div>
+<script src="../app.js"></script>
+</body>
+</html>

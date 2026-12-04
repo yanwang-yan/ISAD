@@ -25,32 +25,30 @@
   <aside class="side">
     <h4>第 2 章 目录</h4>
     <a href="#lead" class="cur">导语与学习目标</a>
-    <span class="navpart p1">第一部分　课程导学</span>
-    <a href="#theory">理论基石</a>
-    <a href="#ideo">课程思政</a>
+    <span class="navpart p1">课程导学</span>
     <a href="#casein">案例导入</a>
-    <span class="navpart p2">第二部分　课程内容</span>
+    <a href="#ideo">课程思政</a>
+    <a href="#theory">理论基石</a>
+    <span class="navpart p2">课程内容</span>
     <a href="#s21">2.1 系统生命周期</a>
     <a href="#s22">2.2 系统规划与立项</a>
     <a href="#s23">2.3 可行性四维度</a>
     <a href="#s24">2.4 智能体项目特殊考量</a>
     <a href="#s25">2.5 课程主线</a>
-    <span class="navpart p3">第三部分　拓展练习</span>
-    <a href="#kb">知识拓展与前沿</a>
-    <a href="#lit">↳ 前沿文献</a>
+    <span class="navpart p3">练习思考</span>
+    <a href="#lit">前沿文献</a>
     <a href="#exp">上机实验</a>
-    <span class="navpart p4">第四部分　本章小结</span>
+    <a href="#caseext">案例分析</a>
     <a href="#sum">本章小结</a>
-    <a href="#caseext">拓展案例 · 延伸思考</a>
   </aside>
 
   <main class="content">
     <h1>第 2 章　信息系统规划与可行性分析</h1>
     <p class="progress-txt">在动手之前，先学会像系统分析师一样规划与立项。本章把"为什么要建、为谁建、能不能建"想清楚，并用智能体项目的视角重写规划与可行性分析。</p>
 
-    
 
-    <h2 class="part p1" id="lead">第一部分　课程导学</h2>
+
+    <h2 class="part p1" id="lead">课程导学</h2>
 
 <span class="mod mod-lead">导语 · 本章定位</span>
     <p>很多初学者一上来就写提示词、拖工作流，结果做到一半发现：目标没说清、范围无限膨胀、合规出问题。信息系统的教训告诉我们——<b>规划与可行性分析是项目成败的"先手棋"</b>。本章用经典 SDLC 的规划阶段作为骨架，落到智能体项目的立项书、可行性四维与 MVP 验证，让"先想清楚"成为你的工程习惯。</p>
@@ -62,9 +60,129 @@
       <div class="goal"><b>价值</b><br>培养工程化规划思维；树立成本意识与数据合规意识；理解技术永远服务于业务。</div>
     </div>
 
-            
-    
-      <h3 class="sec-h" id="theory">理论基石 · 信息系统分析与设计</h3>
+
+
+      <h3 class="sec-h" id="casein">案例导入 · 充电桩规划多智能体系统</h3>
+      <div class="casebox">
+        <p><span class="tagx">案例 B3-10</span> <b>多模态智能决策充电桩规划系统</b><br><span class="cunit">申报单位：中国移动通信集团广西有限公司</span></p>
+        <p>本案例面向充电设施选址规划与运营难题，构建了以“规-建-营”一体化为核心的多智能体协同调度系统。系统支持语音、文本等多模态输入，输出涵盖选址热力图、收益分析图表、结构化报告等多模态结果，实现从自然语言意图到专业决策报告的端到端转换。架构上，中心智能体作为调度中枢统一编排任务队列与动态优先级，选址规划智能体负责站点评估，运营管理智能体执行定价与收益分析，用户服务智能体处理预约与支付，终端智能体完成设备控制与状态上报，五层智能体通过协同调度与动态优先级机制实现高效协作。已在广西电网落地应用，带动经济效益1300 万元，试点充电站利用率提升18%，用户排队时长下降23%。</p>
+        <p><b>导学解读 · 与本章的对接</b>：这是“系统规划”一章的标准样本。它的规划对象虽是物理站点而非软件模块，却完整走过了 ISAD 的规划链路：现状调查（多源时空数据）→ 需求与约束识别（语音、文本多模态输入）→ 方案生成（选址热力图）→ 可行性论证（收益分析图表）→ 成果交付（结构化报告）。请特别注意一组数字：规划周期从 30 天以上压缩到 3 天以内。这<b>不是省略了步骤</b>，而是把步骤交给了智能体编排——中心智能体维护任务队列与依赖，专业智能体各司其职。本章要回答的正是：哪些规划活动可以被自动化，哪些判断必须由人保留。</p>
+
+      </div>
+
+    <h3 class="ppt-src-h">第3章《信息系统建设概论》</h3>
+    <div class="ppt-gallery">
+      <figure><img loading="lazy" src="../images/ppt/p03_005.jpg" alt="第3章 P.5"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_006.jpg" alt="第3章 P.6"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_007.jpg" alt="第3章 P.7"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_008.jpg" alt="第3章 P.8"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_009.jpg" alt="第3章 P.9"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_010.jpg" alt="第3章 P.10"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_011.jpg" alt="第3章 P.11"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_012.jpg" alt="第3章 P.12"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_013.jpg" alt="第3章 P.13"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_014.jpg" alt="第3章 P.14"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_015.jpg" alt="第3章 P.15"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_016.jpg" alt="第3章 P.16"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_017.jpg" alt="第3章 P.17"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_018.jpg" alt="第3章 P.18"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_019.jpg" alt="第3章 P.19"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_020.jpg" alt="第3章 P.20"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_021.jpg" alt="第3章 P.21"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_022.jpg" alt="第3章 P.22"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_023.jpg" alt="第3章 P.23"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_024.jpg" alt="第3章 P.24"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_025.jpg" alt="第3章 P.25"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_026.jpg" alt="第3章 P.26"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_027.jpg" alt="第3章 P.27"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_028.jpg" alt="第3章 P.28"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_029.jpg" alt="第3章 P.29"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_030.jpg" alt="第3章 P.30"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_031.jpg" alt="第3章 P.31"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_032.jpg" alt="第3章 P.32"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_033.jpg" alt="第3章 P.33"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_034.jpg" alt="第3章 P.34"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_035.jpg" alt="第3章 P.35"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_036.jpg" alt="第3章 P.36"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_037.jpg" alt="第3章 P.37"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_038.jpg" alt="第3章 P.38"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_039.jpg" alt="第3章 P.39"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_040.jpg" alt="第3章 P.40"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_041.jpg" alt="第3章 P.41"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_042.jpg" alt="第3章 P.42"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_043.jpg" alt="第3章 P.43"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_044.jpg" alt="第3章 P.44"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_045.jpg" alt="第3章 P.45"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_046.jpg" alt="第3章 P.46"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_047.jpg" alt="第3章 P.47"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_048.jpg" alt="第3章 P.48"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_049.jpg" alt="第3章 P.49"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_050.jpg" alt="第3章 P.50"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_051.jpg" alt="第3章 P.51"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_052.jpg" alt="第3章 P.52"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_053.jpg" alt="第3章 P.53"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_054.jpg" alt="第3章 P.54"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_055.jpg" alt="第3章 P.55"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_056.jpg" alt="第3章 P.56"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_057.jpg" alt="第3章 P.57"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_058.jpg" alt="第3章 P.58"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_059.jpg" alt="第3章 P.59"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_060.jpg" alt="第3章 P.60"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_061.jpg" alt="第3章 P.61"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_062.jpg" alt="第3章 P.62"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_063.jpg" alt="第3章 P.63"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_064.jpg" alt="第3章 P.64"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_065.jpg" alt="第3章 P.65"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_066.jpg" alt="第3章 P.66"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_067.jpg" alt="第3章 P.67"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_068.jpg" alt="第3章 P.68"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_069.jpg" alt="第3章 P.69"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_070.jpg" alt="第3章 P.70"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_071.jpg" alt="第3章 P.71"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_072.jpg" alt="第3章 P.72"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_073.jpg" alt="第3章 P.73"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_074.jpg" alt="第3章 P.74"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_075.jpg" alt="第3章 P.75"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_076.jpg" alt="第3章 P.76"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_077.jpg" alt="第3章 P.77"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_078.jpg" alt="第3章 P.78"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_079.jpg" alt="第3章 P.79"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_080.jpg" alt="第3章 P.80"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_081.jpg" alt="第3章 P.81"></figure>
+      <figure><img loading="lazy" src="../images/ppt/p03_082.jpg" alt="第3章 P.82"></figure>
+    </div>
+
+<h3 class="sec-h" id="ideo">课程思政 · 价值引领</h3>
+    <span class="mod mod-kb">前沿动态 · 行业速递（2026-08）</span>
+<div class="callout frontier">
+  <span class="f-tag">动态更新 2026-08</span>
+  <p><b>1</b> 开源 + 低价策略使 AI 选型从“是否用开源”变为“用哪个开源”，企业落地门槛持续下降（2026-07）。</p>
+  <p><b>2</b> OpenAI 因国产模型价格压力大幅下调 API 价格，推理成本快速走低。</p>
+  <p><b>3</b> 对可行性分析启示：技术可行性不再是主要瓶颈，经济可行性与合规风险成为新焦点。</p>
+  <p class="src">来源：诚通证券研报 2026-08-01、yunthe.com 2026-08</p>
+</div>
+
+<span class="mod mod-ideo">精神坐标 · 人民日报金句</span>
+    <div class="callout quote">"志不求易者成，事不避难者进。"——人民日报金句库</div>
+    <div class="callout quote">"不要高估短期的热闹，也不要低估长期的寂寞。当你慢下来，沉下心，慢慢打磨自己，时间会沉淀出真正的价值。"</div>
+    <p><b>本章映射：</b>系统规划与可行性分析拒绝"拍脑袋"，必须以调查研究、多维论证为本——这是工程伦理里的"踏实"。直面"难而正确"的问题，把可行性做扎实，系统才能行稳致远。</p>
+    <span class="mod mod-ideo">名校范式 · 清华课程思政案例</span>
+    <div class="callout warn">🎓 清华《计算机程序设计基础》课程思政（黄永峰，电子系）：课程特点引申"基础性·实践性·协作性·严谨性"；在"严谨性"中引导学生培养严谨认真的科学态度与求实精神。思政四维：家国情怀·大国工匠·科学精神·人类价值。</div>
+    <p><b>本章映射：</b>规划与可行性分析拒绝"拍脑袋"，正对应"严谨性"引申的求实科学态度。把可行性做扎实，系统才能行稳致远。</p>
+
+
+<span class="mod mod-ideo">课程思政案例 · IMA 知识库</span>
+<div class="kbcase">
+  <h4>新质生产力：把国家战略写进立项书</h4>
+  <ul>
+    <li>新质生产力以科技创新为核心引擎，数字经济与实体经济深度融合是重要路径——信息系统规划，正是为数字中国做顶层设计。</li>
+    <li>立项的"战略可行性"维度，应把服务国家战略、惠及人民群众作为顶层目标，与可行性四维度（技术/经济/操作/法律）并列。</li>
+  </ul>
+  <span class="src">来源：IMA 知识库《AI思政课》· 时事报告专题《新质生产力"新"在哪里》；习近平关于新质生产力重要论述</span>
+  <span class="think"><b>本章映射：</b>做可行性分析时，建议补上"伦理与社会可行性"：一个智能体项目是否惠及人民、是否符合国家战略，应在立项阶段就评估，而非上线后补救。</span>
+</div>
+
+<h3 class="sec-h" id="theory">理论基石 · 信息系统分析与设计</h3>
     <span class="mod mod-theory">理论 · 信息系统生命周期（SDLC）</span>
     <p>经典 SDLC 五阶段：① 规划（目标、范围、可行性、立项）；② 分析（需求获取、建模与规格说明）；③ 设计（总体与详细设计）；④ 实施（编码、测试、转换与上线）；⑤ 运维（运行维护、评价与持续改进）。</p>
     <span class="mod mod-theory">理论 · 信息系统战略规划方法</span>
@@ -161,137 +279,42 @@
 
           <div class="callout method" id="classicmap"><span class="m-tag">经典方法论对照 · 规划工具箱</span><p>原版 ch4 的规划四件套——<b>SST（战略集转化）、BSP（企业系统规划）、U-C 矩阵、CSF（关键成功因素）、价值链分析</b>，以及<b>可行性四维度</b>（技术/经济/操作/法律）——本书 ch02 已融入主文。其符号与画法速查见 <a href="../pages/appendix.html#modeling">附录 H</a>；规划的制度理性与诺兰模型参见 ch01 对照框。</p></div>
 
-<h3 class="sec-h" id="ideo">课程思政 · 价值引领</h3>
-    <span class="mod mod-kb">前沿动态 · 行业速递（2026-08）</span>
-<div class="callout frontier">
-  <span class="f-tag">动态更新 2026-08</span>
-  <p><b>1</b> 开源 + 低价策略使 AI 选型从“是否用开源”变为“用哪个开源”，企业落地门槛持续下降（2026-07）。</p>
-  <p><b>2</b> OpenAI 因国产模型价格压力大幅下调 API 价格，推理成本快速走低。</p>
-  <p><b>3</b> 对可行性分析启示：技术可行性不再是主要瓶颈，经济可行性与合规风险成为新焦点。</p>
-  <p class="src">来源：诚通证券研报 2026-08-01、yunthe.com 2026-08</p>
+<span class="mod mod-theory">章际映射 · 理论衔接与知识网络</span>
+<h4>上游承接：从"系统是什么"到"系统何时建、值不值得建"</h4>
+<p>第 1 章回答了"信息系统是什么"——静态的构成与分类；本章把它推进到时间维度。第 1 章的开放系统观（系统必须与环境交换信息才能维持）是本章战略规划的理论根据：战略规划就是在回答"组织环境变化了，哪些系统要建、先建哪个"。这里补一个经典模型——<b>诺兰阶段模型</b>：组织信息化经历初装、蔓延、控制、集成、数据管理、成熟六个阶段，各阶段的信息化投入与治理方式不同。它对智能体项目特别有用：多数单位目前处于"蔓延"向"控制"过渡期——各业务口零散搭了不少智能体（蔓延），开始要求统一账号、统一知识库、统一审计（控制）。判断组织处于哪个阶段，立项书的口气完全不同：蔓延期可以强调"快速见效"，控制期必须强调"合规、可集成、可复用"。</p>
+<h4>本章定位：SDLC 是全书的"总目录"</h4>
+<p>本章最重要的理论资产是生命周期框架本身：规划、分析、设计、实施、运维各阶段，与后续章节几乎一一对应。可以把 SDLC 想象成课程的"总目录"，每章都是其中一页的详细展开；而三套项目包，则是在同一个生命周期里跑三遍不同的业务。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>SDLC 阶段</th><th>对应章节</th><th>传统方法载体</th><th>智能体方法载体</th><th>项目包证据</th></tr></thead>
+    <tbody>
+      <tr><td>系统规划</td><td>本章</td><td>战略规划法、可行性研究</td><td>立项书 + 敏感度分析</td><td>R- 需求种子、ROI 核算</td></tr>
+      <tr><td>系统分析</td><td>第 3 章</td><td>DFD、数据字典、用例</td><td>需求 ID、RTM、提示词 v1</td><td>FR/NFR 清单</td></tr>
+      <tr><td>系统设计</td><td>第 4 章</td><td>结构图、类图、架构风格</td><td>组件图、时序图、接口契约</td><td>C-/F- 架构资产</td></tr>
+      <tr><td>数据与实现</td><td>第 5–8 章</td><td>数据库设计、编码、集成</td><td>知识库、记忆、工作流、低代码</td><td>P-/M-/W-/U- 交付物</td></tr>
+      <tr><td>实施与运维</td><td>第 9 章</td><td>转换策略、测试、项目管理</td><td>四级评测、上线清单、SLO</td><td>证据包与答辩</td></tr>
+    </tbody>
+  </table>
 </div>
+<p><b>案例论述：</b>本章可行性四维与第 9 章有一条隐藏的双向通道。立项时写"经济可行：回收期 X 个月"，依据的是<u>预测</u>；第 9 章收口时要写"成效后评价（post-implementation review）：实际回收期 Y 个月"，依据的是<u>实测</u>。A 包的典型情况是：立项时预测人工审核每条目录 3 分钟，上线后实测 40 秒——收益比预测高；但人工复核比例从 10% 涨到 35%——合规成本比预测高。把预测与实测并排放进第 9 章证据包，就是一次完整的可行性闭环。这也解释了为什么本章强调"可行性研究不是一次性盖章"：<b>规划阶段埋下的每一个假设，都会在第 9 章被运营数据检验。</b></p>
+<div class="callout tip">💡 <b>与第 1 章的呼应：</b>第 1 章的反馈环在第 9 章完成最大一圈——运营数据回灌新一轮规划。闭环转完一圈，你就走完了一个真实的信息系统生命周期。</div>
 
-<span class="mod mod-ideo">精神坐标 · 人民日报金句</span>
-    <div class="callout quote">"志不求易者成，事不避难者进。"——人民日报金句库</div>
-    <div class="callout quote">"不要高估短期的热闹，也不要低估长期的寂寞。当你慢下来，沉下心，慢慢打磨自己，时间会沉淀出真正的价值。"</div>
-    <p><b>本章映射：</b>系统规划与可行性分析拒绝"拍脑袋"，必须以调查研究、多维论证为本——这是工程伦理里的"踏实"。直面"难而正确"的问题，把可行性做扎实，系统才能行稳致远。</p>
-    <span class="mod mod-ideo">名校范式 · 清华课程思政案例</span>
-    <div class="callout warn">🎓 清华《计算机程序设计基础》课程思政（黄永峰，电子系）：课程特点引申"基础性·实践性·协作性·严谨性"；在"严谨性"中引导学生培养严谨认真的科学态度与求实精神。思政四维：家国情怀·大国工匠·科学精神·人类价值。</div>
-    <p><b>本章映射：</b>规划与可行性分析拒绝"拍脑袋"，正对应"严谨性"引申的求实科学态度。把可行性做扎实，系统才能行稳致远。</p>
-
-    
-<span class="mod mod-ideo">课程思政案例 · IMA 知识库</span>
-<div class="kbcase">
-  <h4>新质生产力：把国家战略写进立项书</h4>
-  <ul>
-    <li>新质生产力以科技创新为核心引擎，数字经济与实体经济深度融合是重要路径——信息系统规划，正是为数字中国做顶层设计。</li>
-    <li>立项的"战略可行性"维度，应把服务国家战略、惠及人民群众作为顶层目标，与可行性四维度（技术/经济/操作/法律）并列。</li>
-  </ul>
-  <span class="src">来源：IMA 知识库《AI思政课》· 时事报告专题《新质生产力"新"在哪里》；习近平关于新质生产力重要论述</span>
-  <span class="think"><b>本章映射：</b>做可行性分析时，建议补上"伦理与社会可行性"：一个智能体项目是否惠及人民、是否符合国家战略，应在立项阶段就评估，而非上线后补救。</span>
-</div>
-      <h3 class="sec-h" id="casein">案例导入 · 充电桩规划多智能体系统</h3>
-      <div class="casebox">
-        <p><span class="tagx">案例 B3-10</span> <b>多模态智能决策充电桩规划系统</b><br><span class="cunit">申报单位：中国移动通信集团广西有限公司</span></p>
-        <p>本案例面向充电设施选址规划与运营难题，构建了以“规-建-营”一体化为核心的多智能体协同调度系统。系统支持语音、文本等多模态输入，输出涵盖选址热力图、收益分析图表、结构化报告等多模态结果，实现从自然语言意图到专业决策报告的端到端转换。架构上，中心智能体作为调度中枢统一编排任务队列与动态优先级，选址规划智能体负责站点评估，运营管理智能体执行定价与收益分析，用户服务智能体处理预约与支付，终端智能体完成设备控制与状态上报，五层智能体通过协同调度与动态优先级机制实现高效协作。已在广西电网落地应用，带动经济效益1300 万元，试点充电站利用率提升18%，用户排队时长下降23%。</p>
-        <p><b>导学解读 · 与本章的对接</b>：这是“系统规划”一章的标准样本。它的规划对象虽是物理站点而非软件模块，却完整走过了 ISAD 的规划链路：现状调查（多源时空数据）→ 需求与约束识别（语音、文本多模态输入）→ 方案生成（选址热力图）→ 可行性论证（收益分析图表）→ 成果交付（结构化报告）。请特别注意一组数字：规划周期从 30 天以上压缩到 3 天以内。这<b>不是省略了步骤</b>，而是把步骤交给了智能体编排——中心智能体维护任务队列与依赖，专业智能体各司其职。本章要回答的正是：哪些规划活动可以被自动化，哪些判断必须由人保留。</p>
-        
-      </div>
-
-    <h3 class="ppt-src-h">第3章《信息系统建设概论》</h3>
-    <div class="ppt-gallery">
-      <figure><img loading="lazy" src="../images/ppt/p03_005.jpg" alt="第3章 P.5"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_006.jpg" alt="第3章 P.6"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_007.jpg" alt="第3章 P.7"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_008.jpg" alt="第3章 P.8"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_009.jpg" alt="第3章 P.9"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_010.jpg" alt="第3章 P.10"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_011.jpg" alt="第3章 P.11"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_012.jpg" alt="第3章 P.12"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_013.jpg" alt="第3章 P.13"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_014.jpg" alt="第3章 P.14"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_015.jpg" alt="第3章 P.15"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_016.jpg" alt="第3章 P.16"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_017.jpg" alt="第3章 P.17"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_018.jpg" alt="第3章 P.18"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_019.jpg" alt="第3章 P.19"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_020.jpg" alt="第3章 P.20"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_021.jpg" alt="第3章 P.21"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_022.jpg" alt="第3章 P.22"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_023.jpg" alt="第3章 P.23"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_024.jpg" alt="第3章 P.24"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_025.jpg" alt="第3章 P.25"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_026.jpg" alt="第3章 P.26"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_027.jpg" alt="第3章 P.27"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_028.jpg" alt="第3章 P.28"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_029.jpg" alt="第3章 P.29"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_030.jpg" alt="第3章 P.30"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_031.jpg" alt="第3章 P.31"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_032.jpg" alt="第3章 P.32"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_033.jpg" alt="第3章 P.33"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_034.jpg" alt="第3章 P.34"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_035.jpg" alt="第3章 P.35"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_036.jpg" alt="第3章 P.36"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_037.jpg" alt="第3章 P.37"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_038.jpg" alt="第3章 P.38"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_039.jpg" alt="第3章 P.39"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_040.jpg" alt="第3章 P.40"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_041.jpg" alt="第3章 P.41"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_042.jpg" alt="第3章 P.42"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_043.jpg" alt="第3章 P.43"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_044.jpg" alt="第3章 P.44"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_045.jpg" alt="第3章 P.45"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_046.jpg" alt="第3章 P.46"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_047.jpg" alt="第3章 P.47"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_048.jpg" alt="第3章 P.48"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_049.jpg" alt="第3章 P.49"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_050.jpg" alt="第3章 P.50"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_051.jpg" alt="第3章 P.51"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_052.jpg" alt="第3章 P.52"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_053.jpg" alt="第3章 P.53"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_054.jpg" alt="第3章 P.54"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_055.jpg" alt="第3章 P.55"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_056.jpg" alt="第3章 P.56"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_057.jpg" alt="第3章 P.57"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_058.jpg" alt="第3章 P.58"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_059.jpg" alt="第3章 P.59"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_060.jpg" alt="第3章 P.60"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_061.jpg" alt="第3章 P.61"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_062.jpg" alt="第3章 P.62"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_063.jpg" alt="第3章 P.63"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_064.jpg" alt="第3章 P.64"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_065.jpg" alt="第3章 P.65"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_066.jpg" alt="第3章 P.66"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_067.jpg" alt="第3章 P.67"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_068.jpg" alt="第3章 P.68"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_069.jpg" alt="第3章 P.69"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_070.jpg" alt="第3章 P.70"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_071.jpg" alt="第3章 P.71"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_072.jpg" alt="第3章 P.72"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_073.jpg" alt="第3章 P.73"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_074.jpg" alt="第3章 P.74"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_075.jpg" alt="第3章 P.75"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_076.jpg" alt="第3章 P.76"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_077.jpg" alt="第3章 P.77"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_078.jpg" alt="第3章 P.78"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_079.jpg" alt="第3章 P.79"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_080.jpg" alt="第3章 P.80"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_081.jpg" alt="第3章 P.81"></figure>
-      <figure><img loading="lazy" src="../images/ppt/p03_082.jpg" alt="第3章 P.82"></figure>
-    </div>
-<h2 class="part p2">第二部分　课程内容</h2>
+<h2 class="part p2">课程内容</h2>
       <h3 class="sec-h" id="s21">2.1　系统生命周期：规划是第一站</h3>
     <p>任何信息系统都要经历一条生命线——<span class="term" data-def="信息系统生命周期（SDLC）：系统从规划、分析、设计、实施到运行维护的全过程。">信息系统生命周期（SDLC）</span>。它通常分为五段：<b>规划 → 需求 → 设计 → 实施 → 维护</b>。规划阶段回答"为什么要建、为谁服务、解决什么痛点"，产出<span class="term" data-def="立项书：说明项目背景、目标、范围、可行性与预算的正式文档，是规划阶段的核心产出。">立项书</span>。</p>
     <div class="callout tip">💡 一句话：规划定方向，需求定内容，设计定结构，实施定落地，维护定长久。智能体项目的"定义目标→设计人设→搭工作流→发布→迭代"正对应这条生命线。</div>
 
-    
+
     <div class="pptgrid" data-cnt="1">
       <figure class="wxfig">
   <img src="../media/coze/p060.jpg" alt="课件第 60 页" loading="lazy">
 </figure>
     </div>
 
-      <h3 class="sec-h" id="s22">2.2　系统规划与立项说明</h3>
+
+<span class="mod mod-kb">前沿 · 2025—2026 是「智能体元年」</span>
+    <p>AI 正从 L2（Copilot 辅助）向 L3（自主 Agent）加速演进；BC 两端应用（企业级流程自动化 + 个人助理）百花齐放；企业级智能体进入价值验证期，商业化路径逐渐清晰。对信息资源管理专业：<b>智能体是新一代信息系统的主流形态</b>。</p>
+<h3 class="sec-h" id="s22">2.2　系统规划与立项说明</h3>
     <p>立项不是写感想，而是一份结构化清单。智能体项目立项书至少包含六要素：① 背景与目标；② 目标用户；③ 核心功能；④ 技术选型；⑤ 数据来源；⑥ 合规与成本估算。</p>
     <p>例如"校园失物招领智能助手"：面向师生，整合公告与图像识别，数据来自校园公告与用户上传。关键还在于<b>范围管理</b>——明确"做什么"与"不做什么"，避免<span class="term" data-def="范围蔓延（Scope Creep）：项目范围在过程中无控制地扩大，导致成本超支、进度失控。">范围蔓延（scope creep）</span>。MVP 阶段应比较桌面智能体、模型 API、开源框架与低代码平台，按数据权限、工具接入、部署方式和总成本选型，不预设某一个平台。</p>
     <div class="callout tip">
@@ -300,7 +323,10 @@
       • <b>Veolia 两层对齐网格（Sabir，2025）</b>：企业从 BSP 升级为 SISP 时，须同时检视<b>战略层对齐</b>（长期 IT 是否支撑业务目标，如 Veolia 集成 ERP 后销售额增长逾 16%）与<b>战术层对齐</b>（日常项目管理与业务—IT 沟通），并建立“高层入执委会 + 项目指导委员会”治理机制。
     </div>
 
-          <h3 class="sec-h" id="s23">2.3　可行性分析四维度</h3>
+
+<span class="mod mod-kb">拓展 · 企业级智能体价值评估维度</span>
+    <p>① 业务价值（降本增效、体验提升、可量化 ROI）；② 技术可行（模型能力、知识库质量、工具生态）；③ 数据与合规（可得性、隐私、监管）；④ 组织就绪（流程再造意愿、人员技能、治理能力）。</p>
+<h3 class="sec-h" id="s23">2.3　可行性分析四维度</h3>
     <p>光有热情不够，立项还要回答"能不能做"。可行性通常从四个维度论证：</p>
     <table>
       <thead><tr><th>维度</th><th>核心问题</th><th>智能体项目中的落点</th></tr></thead>
@@ -313,7 +339,7 @@
     </table>
     <p><b>进阶扩展（4+3 七维核查清单）：</b>综合 Owusu（2024）SISP 五因素模型（战略对齐、分析深度、跨职能协作、员工能力 + 资源可得性调节）与 Sabir（2025），实际立项还应补查三项常被忽略的维度：<b>⑤ 战略可行性</b>（是否对齐组织战略与公共价值）、<b>⑥ 组织可行性</b>（高层作为“规划者+资源保障者”的承诺、跨部门本位主义破除）、<b>⑦ 资源可行性</b>（高技能人力、持续算力资金与数据资产可得性）。</p>
 
-    
+
     <div class="pptgrid" data-cnt="2">
       <figure class="wxfig">
   <img src="../media/coze/p062.jpg" alt="课件第 62 页" loading="lazy">
@@ -323,7 +349,49 @@
 </figure>
     </div>
 
-      <h3 class="sec-h" id="s24">2.4　智能体项目的特殊考量</h3>
+
+<div class="casebox">
+  <h4>🧩 案例 · 智能体立项可行性四维度</h4>
+  <ul>
+    <li><b>场景：</b>学生想做“考研资讯智能体”：技术上先验证公开资讯检索与来源标注；经济上估算模型、搜索和维护成本；操作上测试学生能否顺畅使用；法律上核查转载、个人信息和平台条款。四项均需证据支持，不能因选了某个平台就直接判定立项可行。</li>
+    <li><b>映射：</b>本章‘可行性四维度’直接等于第9章综合项目立项书骨架；也是软考高项‘项目立项管理/可行性研究’的案例雏形。</li>
+    <li><b>动手：</b>任选可用的智能体产品或开发框架，先搭建仅含角色说明与开场白的空白原型，体验‘先立项、再逐步充实’的迭代节奏。</li>
+  </ul>
+</div>
+
+<span class="mod mod-kb">深度 · 可行性四维度的量化方法</span>
+<h4>专题：把“可行”写成可核算的数字</h4>
+<p>立项书里最常见的空话是“技术上可行、经济上合理”。要把四维度写成证据，需要掌握三个基本算法。① <b>ROI（投资回报率）</b>＝（年化收益 − 年化成本）÷ 年化成本 × 100%；② <b>投资回收期</b>＝初始投入 ÷ 月净收益，用于回答“多久回本”；③ <b>单次调用成本</b>＝模型 token 单价 × 平均 token 数 ＋ 工具 / 检索调用费 ＋ 人工复核分摊。技术可行性用“最小原型能否在限定数据上跑通”验证；操作可行性用“3 名真实用户能否独立完成任务”验证；法律可行性用“数据来源授权与平台条款核查表”验证。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>核算项</th><th>口径</th><th>C 包“竞争情报简报”示例</th></tr></thead>
+    <tbody>
+      <tr><td>模型调用</td><td>平均 token × 单价 × 月次数</td><td>每次约 8,000 token，每月 200 次，按所选模型单价折算</td></tr>
+      <tr><td>检索 / 工具</td><td>搜索 API 与向量库查询费</td><td>每期简报 3 次检索，按实际计价</td></tr>
+      <tr><td>人工复核</td><td>复核时长 × 小时成本</td><td>每期 15 分钟人工核对来源，按岗位成本折算</td></tr>
+      <tr><td>收益</td><td>节省工时或新增价值</td><td>原人工汇编每期 2 小时，自动化后节省约 1.75 小时</td></tr>
+      <tr><td>回收期</td><td>初始投入 ÷ 月净收益</td><td>原型开发投入 ÷（月节省工时折算 − 月运行成本）</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>学生做 C 包立项时常写“能大幅提高工作效率”，但没有口径。改成可核算表述：“当前每期简报人工汇编约 2 小时，每月 20 期；原型上线后每期需人工复核 15 分钟，月节省约 35 小时；运行成本为模型调用＋检索费用＋复核分摊。按岗位小时成本折算，回收期约 X 个月。”——其中 X 必须用自己选型的真实单价计算。<b>关键不是算得多准，而是让读者能复核你的假设。</b>把这张表附在立项书后，技术、经济、操作、法律四维就都有了证据落点。</p>
+<div class="callout tip">💡 <b>与实验衔接：</b>第 2 章平台无关版任务书要求“每维至少引用一条个人数据”。上表就是四维中“经济”维度的标准写法；第 9 章 9.6 的课程目标达成度会把这类量化证据计入 CO2。</div>
+
+<span class="mod mod-kb">深度 · 敏感度分析与风险登记册</span>
+<h4>专题：结论在什么条件下会翻转</h4>
+<p>可行性结论不是绝对的，而是依赖若干关键假设。敏感度分析的做法是：每次只改变一个关键变量，观察 ROI 或回收期是否由正转负。常测三个变量：数据可得性（能否持续拿到数据）、调用量（用户是否真的用）、人工复核比例（合规要求是否提高）。凡是“一动就翻转”的变量，必须写进风险登记册，并预设触发后的动作。</p>
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>关键变量</th><th>基准假设</th><th>不利情形</th><th>结论变化</th><th>应对</th></tr></thead>
+    <tbody>
+      <tr><td>数据源连续性</td><td>公开网页可持续抓取</td><td>目标站点改版 / 反爬</td><td>检索失败，简报质量骤降</td><td>准备 2 个备选源，失败时切换并标注</td></tr>
+      <tr><td>实际调用量</td><td>每月 200 次</td><td>降到 50 次</td><td>固定维护成本无法摊薄，回收期拉长</td><td>缩小范围，转为校内试点</td></tr>
+      <tr><td>人工复核比例</td><td>每期 15 分钟</td><td>合规要求提升至全文复核</td><td>节省工时大幅减少</td><td>把“出处字段完整”做进系统，降低复核负担</td></tr>
+    </tbody>
+  </table>
+</div>
+<p><b>案例论述：</b>A 包“档案开放审核助手”的立项常假设“目录数据可直接使用”。敏感度分析显示：一旦数据需要逐条脱敏，数据准备工时可能超过开发工时，ROI 由正转负。因此立项书中应写明前置条件——“若目录脱敏工作量超过 X 人日，则先做单门类试点”。这正是第 9 章 9.4.2 风险登记册的雏形，也是软考高项“项目立项管理 / 可行性研究”的常见考点：可行性研究不是一次性盖章，而是对关键假设的持续核验。</p>
+<h3 class="sec-h" id="s24">2.4　智能体项目的特殊考量</h3>
     <p>相比传统系统，智能体项目有三个"生命线级"风险点：</p>
     <ul>
       <li><b>数据合规</b>：个人数据需授权，知识库素材注意版权——这是不可逾越的红线。</li>
@@ -333,14 +401,18 @@
     </ul>
     <div class="callout tip">💡 可借助知识库《AI 辅助下的需求探索》提示词，用对话式方法收敛需求，避免"想当然"。</div>
 
-    
+
     <div class="pptgrid" data-cnt="1">
       <figure class="wxfig">
   <img src="../media/coze/p061.jpg" alt="课件第 61 页" loading="lazy">
 </figure>
     </div>
 
-      <h3 class="sec-h" id="s25">2.5　课程主线：为何用智能体重构 ISAD</h3>
+
+<span class="mod mod-kb">拓展 · 面向企业的智能体选型</span>
+    <p>明确任务边界（确定性规则 vs 自主决策）；评估平台能力（低代码、知识库、工作流、多模态、可观测性）；关注可靠性与防护（权限最小化、护栏 Guardrails、人工兜底）；核算总拥有成本 TCO（调用、维护、重试与人工复核）。</p>
+    <div class="callout src">📚 来源：ima 知识库《AI前沿研究报告》《智能体宇宙》。</div>
+<h3 class="sec-h" id="s25">2.5　课程主线：为何用智能体重构 ISAD</h3>
     <p>从生成式 AI 到智能体 AI，AI 从"被动生成工具"进化为"主动理解、规划、执行的数字行动者"，正成为新质生产力引擎。本课程用智能体贯穿 ISAD 各环节——规划、需求、设计、实施都可落到<b>可运行的智能体</b>，而非停留在文档。对信息资源管理专业，<b>知识库=知识组织、记忆=用户画像、多模态=信息资源富媒体化</b>，让方法论"看得见、跑得通"。</p>
 
       <div class="casebox">
@@ -371,9 +443,9 @@
 </ul>
 <div class="callout tip">💡 一句话：立项是工程的起点，也是软考高项与本书共同的"第一道题"。把本章立项书写规范，等于提前演练了高项案例题的"背景段"。</div>
 
-      
 
-    
+
+
     <h3 class="ppt-src-h">第4章《信息系统规划》</h3>
     <div class="ppt-gallery">
       <figure><img loading="lazy" src="../images/ppt/p04_005.jpg" alt="第4章 P.5"></figure>
@@ -413,26 +485,7 @@
       <figure><img loading="lazy" src="../images/ppt/p04_039.jpg" alt="第4章 P.39"></figure>
       <figure><img loading="lazy" src="../images/ppt/p04_040.jpg" alt="第4章 P.40"></figure>
     </div>
-<h2 class="part p3">第三部分　拓展练习</h2>
-      <h3 class="sec-h" id="kb">知识拓展与行业前沿</h3>
-    <span class="mod mod-kb">前沿 · 2025—2026 是「智能体元年」</span>
-    <p>AI 正从 L2（Copilot 辅助）向 L3（自主 Agent）加速演进；BC 两端应用（企业级流程自动化 + 个人助理）百花齐放；企业级智能体进入价值验证期，商业化路径逐渐清晰。对信息资源管理专业：<b>智能体是新一代信息系统的主流形态</b>。</p>
-    <span class="mod mod-kb">拓展 · 企业级智能体价值评估维度</span>
-    <p>① 业务价值（降本增效、体验提升、可量化 ROI）；② 技术可行（模型能力、知识库质量、工具生态）；③ 数据与合规（可得性、隐私、监管）；④ 组织就绪（流程再造意愿、人员技能、治理能力）。</p>
-    <span class="mod mod-kb">拓展 · 面向企业的智能体选型</span>
-    <p>明确任务边界（确定性规则 vs 自主决策）；评估平台能力（低代码、知识库、工作流、多模态、可观测性）；关注可靠性与防护（权限最小化、护栏 Guardrails、人工兜底）；核算总拥有成本 TCO（调用、维护、重试与人工复核）。</p>
-    <div class="callout src">📚 来源：ima 知识库《AI前沿研究报告》《智能体宇宙》。</div>
-
-    
-<div class="casebox">
-  <h4>🧩 案例 · 智能体立项可行性四维度</h4>
-  <ul>
-    <li><b>场景：</b>学生想做“考研资讯智能体”：技术上先验证公开资讯检索与来源标注；经济上估算模型、搜索和维护成本；操作上测试学生能否顺畅使用；法律上核查转载、个人信息和平台条款。四项均需证据支持，不能因选了某个平台就直接判定立项可行。</li>
-    <li><b>映射：</b>本章‘可行性四维度’直接等于第9章综合项目立项书骨架；也是软考高项‘项目立项管理/可行性研究’的案例雏形。</li>
-    <li><b>动手：</b>任选可用的智能体产品或开发框架，先搭建仅含角色说明与开场白的空白原型，体验‘先立项、再逐步充实’的迭代节奏。</li>
-  </ul>
-</div>
-
+<h2 class="part p3">练习思考</h2>
 <span class="mod mod-kb" id="lit">前沿文献 · 近三年精选（2023–2026）</span>
     <p>以下文献反映本章主题在智能体时代的最新进展，供学有余力的同学延伸阅读（部分期刊文献摘要可读、全文需机构权限）。</p>
     <ul class="lit-list">
@@ -459,27 +512,23 @@
     </ul>
         <div class="callout tip">💡 <b>软考/职业考点</b>：本章对应软考高项「项目立项管理 / 可行性研究（技术·经济·运行·法律）」。课堂立项书即高项案例题的“背景段”雏形。</div>
 
-      <!-- 本章学习方法 -->
-    <div class="callout method">
-      <span class="m-tag">本章学习方法 · 康奈尔笔记法（Cornell Notes）</span>
-      <p><b>核心理念：</b>把一页笔记分「线索区 / 笔记区 / 总结区 / 提问区」，强迫自己在课后用一句话提炼与提问，比抄书有效得多。</p>
-      <p><b>四步/要点：</b>① 笔记区课上/阅读时记录要点，不追求工整，重完整　② 线索区左侧写关键词 / 问题线索，便于回看定位　③ 总结区页底用 1–2 句概括整页核心　④ 提问区写下「我还不懂什么」，驱动下一次探究</p>
-      <p><b>与录屏结合：</b>录屏讲解时，先展示你的康奈尔笔记页，再照「线索→笔记→总结→提问」的顺序讲清立项与可行性分析。</p>
-    </div>
 
-              <!-- G3. 知识巩固与提高 -->
-    <h3 class="sec-h" id="review">知识巩固与提高</h3>
+
 
 <h3 class="sec-h" id="exp">上机实验 · 撰写立项与可行性分析</h3>
     <div class="labtask">
-      <h3>📋 实验任务书</h3>
-      <p><b>目标：</b>为你的智能体项目产出一份真实可用的立项与可行性分析文档。</p>
-      <p><b>环境：</b>任一可用的模型/智能体平台或开发框架 + 文档编辑器；涉及校园数据时仅使用脱敏或公开样例。</p>
-      <p><b>步骤：</b>① 选定场景；② 写立项说明（背景/用户/功能/选型）；③ 完成四维度可行性（各 2–3 句）；④ 说明数据来源与合规；⑤ 用 KB 需求探索提示词收敛需求。</p>
-      <p><b>交付物：</b>立项与可行性简析文档（≥500 字）+ 项目范围清单（做/不做）+ 需求要点列表。</p>
-      <p><b>评分点：</b>目标清晰(20%) · 四维度完整(30%) · 合规说明(25%) · 范围边界明确(25%)。</p>
-    </div>
+  <h3>📋 实验任务书（平台无关版）</h3>
+  <p><b>项目编号：</b>R-&lt;学号后三位&gt; · <b>上游输入：</b>第 1 章场景卡 S- · <b>本章输出：</b>立项书 + 范围清单 + 需求种子 R-（交第 3 章）</p>
+  <p><b>目标：</b>把场景卡转化为立项判断，完成技术、经济、法律、伦理四维可行性分析并明确范围边界。</p>
+  <p><b>环境：</b>平台型、框架型、本地脚本或纸笔概念验证任选，只需提供等价能力证据；不要求特定平台账号、截图或发布渠道。</p>
+  <p><b>步骤：</b>① 写立项说明（背景 / 用户 / 功能 / 选型）；② 四维可行性各 2–3 句，每维至少引用一条个人数据；③ 列出“做 / 不做”清单；④ 说明数据来源与合规边界；⑤ 从 AI 生成的可行性论证中挑出一处过度乐观判断并修正。</p>
+  <p><b>交付物：</b>立项与可行性简析（≥500 字）+ 范围清单 + 需求种子 R-（≥5 条）+ AI 纠错记录 1 条。</p>
+  <p><b>评分点（九章统一口径）：</b>能力实现 40（四维完整且有依据 20 · 范围边界明确 10 · 合规说明 10） · 过程证据 25（首次失败、参数/版本痕迹、原始运行记录、纠错记录） · 跨章衔接 20（复用上游编号与数据、输出可交接） · 合规与披露 15（权限边界、出处、AI 使用披露）。不及格红线见 <a href="lab-redesign.html">实验体系重构</a> 第四节。</p>
+</div>
+
     <h3 class="sec-h" id="labexp">🛠 分步操作 · 为你的智能体撰写立项与可行性分析</h3>
+<div class="callout tip">💡 <b>平台说明：</b>以下分步操作只是<b>某一种工具上的示例路径</b>，用于建立操作直觉，不是必选环境或评分依据。用其他智能体平台、框架、本地脚本，甚至纸笔流程图完成同等能力证据，均可达成同一实验目标。评分以本节上方“平台无关版任务书”为准。</div>
+
     <span class="mod mod-lab">动手 · 分步操作</span>
     <ol>
       <li>从校园或专业领域选一个真实场景（如课程答疑、图书推荐、活动助手）。</li>
@@ -498,24 +547,7 @@
       <b>数据来源与合规：</b>[来源]；[授权/版权措施]<br>
       <b>不做的事（范围边界）：</b>[明确排除]</p>
     </details>
-<h3 class="exp-h">🔬 扩展实验（选做 2–3 项，巩固本章学法）</h3>
-    <div class="expext">
-      <h4>扩展实验 1 · 竞品分析<span class="tag">决策 / 调研</span></h4>
-      <p><b>任务：</b>选一个已有的同类智能体，从功能 / 价格 / 合规三维度做对比表。</p>
-      <p><b>交付：</b>费曼式讲清「它解决了什么需求」，录屏演示对比结论。</p>
-    </div>
-    <div class="expext">
-      <h4>扩展实验 2 · 合规清单<span class="tag">法律 / 合规</span></h4>
-      <p><b>任务：</b>为你的智能体项目列一张《合规自检清单》(数据来源 / 隐私 / 版权)。</p>
-      <p><b>交付：</b>录屏讲解「为何信管专业必须重合规」，并给出 3 条整改项。</p>
-    </div>
-    <div class="expext">
-      <h4>扩展实验 3 · 成本估算<span class="tag">经济 / 运营</span></h4>
-      <p><b>任务：</b>用简易模板估算项目人力 + API 调用成本。</p>
-      <p><b>交付：</b>对比「自建工具 vs 调用平台连接器 / API」，录屏总结集成成本、数据权限与维护责任。</p>
-    </div>
-
-    <h3 class="exp-h">🏛️ 名校对标进阶实验（选做，含操作要点与范例）</h3>
+<h3 class="exp-h">🏛️ 名校对标进阶实验（选做，含操作要点与范例）</h3>
     <div class="expext">
       <h4>进阶实验 · “适度规模方案”选型与跨组可行性听证<span class="tag">CMU 67-373 · Berkeley CS169</span></h4>
       <p><b>目标：</b>避免“为用 AI 而用 AI”的过度设计（Over-engineering），学会站在真实客户/资助方视角为技术方案辩护。</p>
@@ -530,8 +562,28 @@
       </details>
     </div>
 
-<h2 class="part p4">第四部分　本章小结</h2>
-      <h3 class="sec-h" id="sum">本章小结</h3>
+<h3 class="sec-h" id="caseext">案例分析 · 临港智算中心算电协同</h3>
+      <div class="casebox">
+        <p><span class="tagx">案例 B3-26</span> <b>临港智算中心算电协同项目</b><br><span class="cunit">申报单位：上海达卯科技有限公司</span></p>
+        <p>商汤临港智算中心作为中国最大单体智算中心，年用电量超1.78 亿度，电力成本占总运营成本70% 以上。智算负载波动性高达30%，新能源发电同样存在间歇性，两者匹配难度极大。达卯科技基于全自研能源大模型，构建算电协同平台，通过每15 分钟精准预测、每5 分钟动态修正的机制，对算力任务与储能、蓄冷等灵活资源进行联合调度，实现“以电强算、以算促电”的双向闭环。项目聚合UPS、蓄冷罐及36MWh 锂电池储能，可调节能力覆盖全中心100% 负荷，在保障安全稳定运行前提下，年度PUE 优化至1.28 以内，度电成本降低9.73% 以上，年节约用电成本超千万元。</p>
+        <p><b>看点</b>：算电协同项目给出了教科书式的可行性论证：痛点可量化（年用电 1.78 亿度、电费占运营成本 70%）、方案可测量（PUE、度电成本）、收益可核算（年省千万元）。请把它当作本章可行性分析报告的范例来读。</p>
+              <p><b>🔗 与本章理论的关联：</b>① 「痛点可量化（年用电 1.78 亿度、电费占 70%）」正是 <b>2.3 可行性四维度</b>中经济可行性的规范写法——先立基线数据，才有节约测算；② 「PUE 优化至 1.28、度电成本降 9.73%」对应 <b>2.3</b> 的量化方法与敏感度分析——指标必须可复算，结论才站得住；③ 「算电协同、每 15 分钟预测 + 每 5 分钟修正」体现 <b>2.1 系统生命周期</b>的思想：规划不是一次性文档，而是随运行数据持续修正的循环；④ 「保障安全稳定前提下调度」的约束边界呼应 <b>2.4 智能体项目的特殊考量</b>——先把不可逆约束写死，再谈优化空间，这正是"结论在什么条件下会翻转"专题的现实版本。</p>
+        <h4>延伸思考题</h4>
+        <ol>
+          <li>项目给出“年度 PUE 优化至 1.28 以内”“度电成本降低 9.73% 以上”“年节约用电成本超千万元”三组数据。请分别指出它们属于技术可行性、经济可行性还是操作可行性证据，并说明还缺少哪一类可行性论证。</li>
+          <li>“每 15 分钟精准预测、每 5 分钟动态修正”意味着系统必须与既有电力监控、动力环境、电力交易系统对接。请列出至少三项接口与数据约束，并说明在可行性研究阶段应如何尽早识别它们。</li>
+          <li>若把该方案移植到本校数据中心（规模相差约三个数量级），哪些成本项会失效、哪些约束会放松？请重做一次粗略的投入产出判断并给出结论（可行／暂缓／不可行）。</li>
+        </ol>
+
+      </div>
+
+
+<div class="btnrow">
+      <button class="btn" id="exportPdf">⬇ 导出本章 PDF</button>
+      <a class="btn ghost" href="index.html">← 返回门户</a>
+    </div>
+
+<h3 class="sec-h" id="sum">本章小结</h3>
     <div class="summary">
             <h4>核心要点回顾</h4>
       <ul>
@@ -544,27 +596,8 @@
       </ul>
       <p class="progress-txt">延伸阅读：ima 知识库《AI前沿研究报告》"Agent 元年"系列；信息系统生命周期与战略规划方法相关教材章节；人民日报关于调查研究与实干精神的评论员文章。</p>
     </div>
-      <h3 class="sec-h" id="caseext">拓展案例 · 临港智算中心算电协同</h3>
-      <div class="casebox">
-        <p><span class="tagx">案例 B3-26</span> <b>临港智算中心算电协同项目</b><br><span class="cunit">申报单位：上海达卯科技有限公司</span></p>
-        <p>商汤临港智算中心作为中国最大单体智算中心，年用电量超1.78 亿度，电力成本占总运营成本70% 以上。智算负载波动性高达30%，新能源发电同样存在间歇性，两者匹配难度极大。达卯科技基于全自研能源大模型，构建算电协同平台，通过每15 分钟精准预测、每5 分钟动态修正的机制，对算力任务与储能、蓄冷等灵活资源进行联合调度，实现“以电强算、以算促电”的双向闭环。项目聚合UPS、蓄冷罐及36MWh 锂电池储能，可调节能力覆盖全中心100% 负荷，在保障安全稳定运行前提下，年度PUE 优化至1.28 以内，度电成本降低9.73% 以上，年节约用电成本超千万元。</p>
-        <p><b>看点</b>：算电协同项目给出了教科书式的可行性论证：痛点可量化（年用电 1.78 亿度、电费占运营成本 70%）、方案可测量（PUE、度电成本）、收益可核算（年省千万元）。请把它当作本章可行性分析报告的范例来读。</p>
-        <h4>延伸思考题</h4>
-        <ol>
-          <li>项目给出“年度 PUE 优化至 1.28 以内”“度电成本降低 9.73% 以上”“年节约用电成本超千万元”三组数据。请分别指出它们属于技术可行性、经济可行性还是操作可行性证据，并说明还缺少哪一类可行性论证。</li>
-          <li>“每 15 分钟精准预测、每 5 分钟动态修正”意味着系统必须与既有电力监控、动力环境、电力交易系统对接。请列出至少三项接口与数据约束，并说明在可行性研究阶段应如何尽早识别它们。</li>
-          <li>若把该方案移植到本校数据中心（规模相差约三个数量级），哪些成本项会失效、哪些约束会放松？请重做一次粗略的投入产出判断并给出结论（可行／暂缓／不可行）。</li>
-        </ol>
-        
-      </div>
 
-      
-<div class="btnrow">
-      <button class="btn" id="exportPdf">⬇ 导出本章 PDF</button>
-      <a class="btn ghost" href="index.html">← 返回门户</a>
-    </div>
-
-    <div class="readbox">
+          <div class="readbox">
       <span class="dot" id="readDot"></span>
       <button class="btn ghost" id="markRead" data-ch="2">标记为已读</button>
     </div>

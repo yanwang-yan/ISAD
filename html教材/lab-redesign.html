@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验体系重构 · 智能体开发</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">《智能体开发》· 实验体系重构 <small>平台无关 · 过程证据 · 跨章串联</small></div>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="project-packs.html">场景项目包</a>
+      <a href="lab-redesign.html">实验体系</a>
+      <a href="课程实验环境.html">实验环境</a>
+      <a href="../pages/appendix.html">附录</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">LAB REDESIGN · AI-ERA PRACTICAL WORK</span>
+    <h1>从“交出作品”到“证明学会”：九章实验的重构逻辑</h1>
+    <p>原来的实验以“某平台截图 + 文档 + 短反思”为主要证据。今天学生用 AI 可以在几分钟内生成提示词、代码、测试报告和反思文字，仅凭最终交付物已无法判断谁真的理解了系统。本页给出统一的重构框架：<b>平台无关的能力目标 + 抗代做的过程证据 + 九章串联的同一项目</b>。</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">一、现实判断：哪些证据已经被 AI 稀释</h2>
+  <p>重构不是“禁止 AI”，而是承认 AI 已经成为学生的默认工具，并把评价重心移到 AI 难以代劳的环节：个人化数据、失败与修正过程、现场解释能力。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>传统证据</th><th>AI 代做的现实</th><th>重构后的证据</th></tr></thead>
+      <tbody>
+        <tr><td>平台配置截图、对话截图</td><td>截图可伪造；同类任务答案高度雷同</td><td>配置说明 + 首次失败记录 + 现场改一个分支</td></tr>
+        <tr><td>系统提示词终稿</td><td>提示词可由 AI 一次生成，学生说不清为何这样写</td><td>提示词 v1→v2 的修改痕迹 + 每处改动的理由</td></tr>
+        <tr><td>测试报告、用例表</td><td>用例与“预期结果”可由 AI 批量编造</td><td>原始运行记录（轨迹/日志）+ 一条失败用例的修复闭环</td></tr>
+        <tr><td>100 字反思、心得体会</td><td>最容易代写，且与系统本身无关</td><td>针对本人系统的一个具体失效点的复盘与取舍说明</td></tr>
+        <tr><td>“做了什么”的清单</td><td>全员相似，无法区分理解程度</td><td>“为什么这么做、换一种做法会怎样”的现场追问</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout tip">💡 <b>原则：</b>AI 可以参与生成，但不能替代判断。所有实验都允许使用 AI，前提是<b>披露、留痕、可解释</b>。</div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">二、平台无关的能力链</h2>
+  <p>课程只考查能力，不考查“会不会点某个按钮”。下面九项能力对应九章实验；任何工具（平台型、框架型、本地脚本型、纸笔概念验证）只要能提供等价证据即可。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>章</th><th>能力目标（平台无关）</th><th>等价证据的最小集</th></tr></thead>
+      <tbody>
+        <tr><td>ch01</td><td>辨识智能体边界，选定场景</td><td>场景卡 + 能力清单 + 一句边界说明</td></tr>
+        <tr><td>ch02</td><td>立项与四维可行性判断</td><td>立项书 + 做/不做清单 + 数据来源说明</td></tr>
+        <tr><td>ch03</td><td>需求规格化与可追溯</td><td>需求 ID + 用例图 + RTM + 提示词 v1</td></tr>
+        <tr><td>ch04</td><td>架构建模与失效点分析</td><td>组件/时序图 + 接口契约 + 三条失效与恢复</td></tr>
+        <tr><td>ch05</td><td>知识建模与检索配置</td><td>字段映射表 + 出处字段 + 召回参数实验记录</td></tr>
+        <tr><td>ch06</td><td>记忆与多模态的合规使用</td><td>变量表 + 隐私边界说明 + 一次对比演示</td></tr>
+        <tr><td>ch07</td><td>流程编排与协同分工</td><td>节点图 + 分流测试（≥3 类输入）+ 失败回退</td></tr>
+        <tr><td>ch08</td><td>产品化与工程纪律</td><td>界面事件映射 + 复核清单 + 回滚与披露</td></tr>
+        <tr><td>ch09</td><td>评测、上线与交付闭环</td><td>追踪矩阵 + 四级评测 + 上线清单 + 证据包</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>关于“淡化平台”：</b>教材中的扣子/Coze 等界面图仅作为<b>某一种实现路径的示意</b>，不再作为必选环境或评分依据。学生使用 Dify、FastGPT、n8n、LangChain、本地脚本，甚至只画流程图做概念验证，均可完成全部实验。</p>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">三、抗 AI 代做的四道机制（每章都适用）</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>机制</th><th>怎么做</th><th>为什么有效</th></tr></thead>
+      <tbody>
+        <tr><td><b>① 一人一数</b></td><td>按学号末位领取个人数据包（见第五节），同一道题数据不同</td><td>直接抄同学的答案无效；AI 生成的通用答案也对不上本人数据</td></tr>
+        <tr><td><b>② 过程留痕</b></td><td>交“首次失败 + 参数实验 + 版本修改痕迹”，不只交终稿</td><td>结果可以生成，过程难以事后编造；改动理由体现真实理解</td></tr>
+        <tr><td><b>③ 现场验证</b></td><td>实验后随机抽 3 分钟：现场改一个分支、解释一条用例、回答追问</td><td>能解释才算学会；无需耗时，却能有效区分理解与代做</td></tr>
+        <tr><td><b>④ 披露与纠错</b></td><td>提交 AI 使用披露表；至少记录 1 处 AI 输出错误及人工纠正</td><td>把 AI 纳入流程而非假装不存在；纠错记录本身就是理解证据</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">⚠️ <b>学术诚信：</b>未披露的 AI 生成内容视为代做；披露不等于免责，最终交付物的正确性、合规性与引用完整性由提交人承担。</div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">四、统一评分框架（九章同口径）</h2>
+  <p>每章实验均按 100 分计，四个维度权重固定；各章只在“能力实现”下替换具体子项，其余三维口径不变。这样学期末可直接汇总成课程目标达成度证据（见 ch09 9.6）。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>维度</th><th>权重</th><th>评分要点</th><th>支撑 CO</th></tr></thead>
+      <tbody>
+        <tr><td>能力实现</td><td>40</td><td>本章能力目标是否达成、输出是否符合规格</td><td>CO1–CO5（按章）</td></tr>
+        <tr><td>过程证据</td><td>25</td><td>首次失败记录、参数/版本痕迹、原始运行记录、纠错记录</td><td>CO5、CO6</td></tr>
+        <tr><td>跨章衔接</td><td>20</td><td>是否正确复用上游的需求 ID / 数据 / 结论，输出能否被下游直接使用</td><td>CO3、CO4</td></tr>
+        <tr><td>合规与披露</td><td>15</td><td>隐私与权限边界、出处标注、AI 使用披露、学术诚信</td><td>CO2、CO6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>不及格红线：① 无 AI 使用披露；② 使用未授权数据；③ 现场验证无法解释本人提交的内容。命中任一条，本章实验成绩不高于 59 分，须补交过程证据后复评。</p>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">五、九章串联：同一项目的九次推进</h2>
+  <p>从第 1 章到第 9 章，学生只做<b>一个项目</b>，每章把它往前推一步。三套场景项目包（A 档案/政务、B 图书馆、C 企业情报）提供选题框架；学号末位决定个人数据子集。交接物必须带编号，下游直接引用。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>章</th><th>上游输入</th><th>本章交接物（带编号）</th><th>交给谁</th></tr></thead>
+      <tbody>
+        <tr><td>ch01</td><td>—</td><td>场景卡 S-学号 + 能力边界一句</td><td>ch02</td></tr>
+        <tr><td>ch02</td><td>场景卡 S-</td><td>立项书 + 范围清单 + 需求种子 R-</td><td>ch03</td></tr>
+        <tr><td>ch03</td><td>需求种子 R-</td><td>需求 ID（FR/NFR）+ 用例图 + RTM + 提示词 v1</td><td>ch04、ch05</td></tr>
+        <tr><td>ch04</td><td>RTM + 提示词 v1</td><td>组件图、时序图、接口契约 C- + 失效点清单 F-</td><td>ch05、ch07</td></tr>
+        <tr><td>ch05</td><td>字段需求 + 契约 C-</td><td>字段映射表 + 出处字段 + 召回参数实验 P-</td><td>ch06、ch07</td></tr>
+        <tr><td>ch06</td><td>知识库字段表</td><td>记忆变量表 M- + 隐私边界说明 + 对比演示</td><td>ch07</td></tr>
+        <tr><td>ch07</td><td>架构 + 知识 + 记忆</td><td>工作流节点图 W- + 分流测试记录（≥3 类）T-</td><td>ch08</td></tr>
+        <tr><td>ch08</td><td>工作流 W-、测试 T-</td><td>界面事件映射 U- + 复核清单 + 回滚记录 + 披露表</td><td>ch09</td></tr>
+        <tr><td>ch09</td><td>全部交接物</td><td>RTM 回填 + 追踪矩阵 + 四级评测 + 上线清单 + 证据包</td><td>课程收口 / 达成度</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">六、个人数据包分配规则</h2>
+  <p>教师按学号末位发放对应子集（可从公开数据自行替换，保持字段结构一致即可）。每位学生只用自己的子集完成九章实验，跨章数据保持一致；小组项目取组内末位之和 mod 10 对应的子集。</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>学号末位</th><th>A · 档案/政务（门类 / 年份）</th><th>B · 图书馆（文献类型 / 主题）</th><th>C · 企业情报（行业 / 主题）</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>文书档案 / 2019</td><td>图书 / 人工智能</td><td>信息技术 / 大模型</td></tr>
+        <tr><td>1</td><td>会计档案 / 2020</td><td>期刊 / 知识组织</td><td>新能源 / 储能</td></tr>
+        <tr><td>2</td><td>科技档案 / 2021</td><td>学位论文 / 数字人文</td><td>生物医药 / 创新药</td></tr>
+        <tr><td>3</td><td>声像档案 / 2022</td><td>地方文献 / 方志</td><td>智能制造 / 机器人</td></tr>
+        <tr><td>4</td><td>人事档案（脱敏）/ 2023</td><td>古籍 / 目录学</td><td>消费 / 国货品牌</td></tr>
+        <tr><td>5</td><td>政务公开文件 / 2019</td><td>标准 / 数据规范</td><td>金融 / 普惠金融</td></tr>
+        <tr><td>6</td><td>基建档案 / 2020</td><td>报纸 / 舆情</td><td>农业 / 智慧农业</td></tr>
+        <tr><td>7</td><td>诉讼档案（脱敏）/ 2021</td><td>专利 / 技术前沿</td><td>文旅 / 研学</td></tr>
+        <tr><td>8</td><td>实物档案 / 2022</td><td>视听资料 / 融媒体</td><td>教育 / 智慧校园</td></tr>
+        <tr><td>9</td><td>电子政务数据 / 2023</td><td>工具书 / 百科知识</td><td>物流 / 供应链</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout tip">💡 <b>最小数据集：</b>每位学生只需 5–10 条记录（含 1 条故意设置的异常/缺失记录），就足以完成检索、记忆、测试与评测全部实验。数据量小是为了把精力放在设计判断上，而不是整理数据。</div>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">七、AI 使用披露表（九章通用模板）</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>环节</th><th>使用的工具 / 模型</th><th>输入摘要（不贴全文）</th><th>人工修改与判断</th><th>责任声明</th></tr></thead>
+      <tbody>
+        <tr><td>需求 / 提示词生成</td><td></td><td></td><td></td><td>最终文本由本人负责</td></tr>
+        <tr><td>代码 / 配置生成</td><td></td><td></td><td></td><td>逐行复核后提交</td></tr>
+        <tr><td>测试用例 / 数据生成</td><td></td><td></td><td></td><td>预期结果由本人判定</td></tr>
+        <tr><td><b>AI 输出纠错（必填 1 条）</b></td><td></td><td>AI 给出的错误结论或代码</td><td>如何发现、如何纠正、依据是什么</td><td>本人完成判定</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>填写示例：</b>“让 AI 为 A 包生成开放等级判断提示词，它把‘内部’误判为‘公开’；依据第 2 章范围清单的做/不做边界，我在提示词中加了‘开放等级缺失时一律拒答’的硬约束，并用 TC-C-002 验证。”</p>
+</section>
+
+<section class="wrap">
+  <h2 class="section-title">八、给教师的执行提示</h2>
+  <ul>
+    <li><b>不必逐章全批：</b>过程证据采用抽查制，每章抽 1/3 学生做现场验证；发现雷同答案时扩大抽查范围。</li>
+    <li><b>允许不做平台：</b>纸笔流程图 + 结构化表格 + 口头解释，可以替代任何平台操作；评分看能力证据，不看工具熟练度。</li>
+    <li><b>统一交接编号：</b>S-学号 / R- / C- / F- / P- / M- / W- / T- / U- 九类编号贯穿全课程，第 9 章按编号收口。</li>
+    <li><b>达成度衔接：</b>四维评分中的“过程证据”与“合规披露”直接计入 ch09 9.6 的 CO5、CO6，无需另设评价环节。</li>
+  </ul>
+  <div class="callout tip">💡 <b>一句话总结：</b>学生仍然可以用 AI，但必须说清“哪部分是你判断的”，并且拿得出从失败到修正的过程——这就是新的实验评价标准。</div>
+</section>
+
+<footer class="wrap">
+  <p>《智能体开发》课程 · 实验体系重构 · 与 ch01–ch09 实验任务书、三套场景项目包及 ch09 9.6 达成度矩阵配套使用。</p>
+</footer>
+</body>
+</html>
