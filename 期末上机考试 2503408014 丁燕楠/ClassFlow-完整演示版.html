@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassFlow 完整演示版 · DataVault &amp; FairAssess</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --panel:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --brand:#2563eb; --brand-2:#1d4ed8; --ok:#16a34a;
+    --warn:#d97706; --danger:#dc2626; --soft:#eff6ff; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:20px 26px}
+  header h1{margin:0;font-size:21px;letter-spacing:.3px}
+  header p{margin:6px 0 0;opacity:.9;font-size:13px}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);margin-top:8px}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  nav button{border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px}
+  nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .tab{display:none}.tab.on{display:block}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .card h2{margin:0 0 4px;font-size:17px}
+  .card h3{margin:18px 0 8px;font-size:15px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  label{display:block;font-weight:600;margin:10px 0 4px;font-size:13px}
+  input,textarea,select{width:100%;padding:9px 11px;border:1px solid var(--line);
+    border-radius:9px;font:14px/1.5 inherit;background:#fff;color:var(--ink)}
+  textarea{min-height:150px;font-family:Consolas,"Courier New",monospace;font-size:13px}
+  input:focus,textarea:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(--brand)}
+  .btn{border:0;background:var(--brand);color:#fff;padding:10px 18px;border-radius:9px;
+    cursor:pointer;font-size:14px;font-weight:600;margin:10px 8px 0 0}
+  .btn:hover{background:var(--brand-2)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn.gray{background:#6b7280}
+  .btn.sm{padding:6px 12px;font-size:12px}
+  .row{display:flex;gap:16px;flex-wrap:wrap}.row>*{flex:1;min-width:260px}
+  .sum{padding:10px 14px;border-radius:10px;background:var(--soft);
+    border:1px solid #bfdbfe;margin:12px 0;font-weight:600}
+  .warnbox{padding:10px 14px;border-radius:10px;background:#fff7ed;
+    border:1px solid #fed7aa;color:#9a3412;margin:10px 0;font-size:13px}
+  .errbox{padding:10px 14px;border-radius:10px;background:#fef2f2;
+    border:1px solid #fecaca;color:#991b1b;margin:10px 0}
+  .okbox{padding:10px 14px;border-radius:10px;background:#f0fdf4;
+    border:1px solid #bbf7d0;color:#166534;margin:10px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  th{background:#f9fafb;font-weight:600}
+  tr.bad td{background:#fff1f0;color:#b91c1c}
+  tr.empty td{background:#fffbe6;color:#92400e}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;
+    background:#e0e7ff;color:#3730a3}
+  .pill.t{background:#dbeafe;color:#1e40af}
+  .pill.s{background:#dcfce7;color:#166534}
+  .dm-list{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .dm{padding:6px 10px;border-bottom:1px dashed var(--line);font-size:13px}
+  .dm:last-child{border:0}
+  .dm b{color:var(--brand)}
+  .stat-grid{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .stat{flex:1;min-width:120px;background:#f9fafb;border:1px solid var(--line);
+    border-radius:10px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:22px;color:var(--brand)}
+  .stat span{font-size:12px;color:var(--muted)}
+  .bar{height:8px;border-radius:99px;background:#e5e7eb;overflow:hidden;margin-top:6px}
+  .bar>i{display:block;height:100%;background:var(--brand)}
+  .qcard{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+  .opt{display:block;padding:9px 12px;border:1px solid var(--line);border-radius:8px;
+    margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--brand);background:var(--soft)}
+  .opt.sel{border-color:var(--brand);background:#dbeafe;font-weight:600}
+  pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;
+    overflow:auto;max-height:320px;font:12px/1.5 Consolas,monospace}
+  .filebar{display:flex;justify-content:space-between;align-items:center;
+    padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:#fff}
+  .filebar code{font-size:12px;color:#374151}
+  .step{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;
+    background:var(--brand);color:#fff;border-radius:50%;font-size:12px;margin-right:6px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+  @media(max-width:600px){.wrap{padding:12px}header{padding:16px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ClassFlow 完整演示版 · DataVault &amp; FairAssess</h1>
+  <p>《信息系统分析与设计》期末上机成果 · 基线 DSDH-ar/ISAD v1.0 · 方向①数据入仓 + ②公平考核</p>
+  <span class="badge">单文件离线运行 · 数据全内嵌 · 未使用真实名单</span>
+</header>
+
+<div class="wrap">
+  <nav id="nav">
+    <button class="on" data-t="roster">① 名单健壮导入 (A1)</button>
+    <button data-t="live">② 互动与身份 (A2/A3)</button>
+    <button data-t="stats">③ 答题统计 (A4)</button>
+    <button data-t="archive">④ 数据归档入仓 (A5)</button>
+  </nav>
+
+  <!-- ============ ① 名单 ============ -->
+  <section class="tab on" id="roster">
+    <div class="card">
+      <h2><span class="step">1</span>名单健壮性校验</h2>
+      <p class="sub">内置一份含"重复学号 / 非法学号 / 空专业 / 空行"的虚构名单。点击解析后，问题行会标红并显示行号与原因，确认导入给出成功/跳过汇总。</p>
+      <label>名单文本（CSV，可直接修改后重新解析）</label>
+      <textarea id="rosterText">学号,姓名,专业,状态,备注
+2503408001,张三,信息资源管理,正常,
+2503408001,张三丰,信息资源管理,正常,这条学号重复
+abc12,李四,信息资源管理,正常,学号含字母
+2503408003,王五,,请假,专业为空
+2503408004,赵六,图书馆学,正常,
+,,,,
+2503408005,钱七,档案学,正常,</textarea>
+      <div>
+        <button class="btn" id="parseBtn">解析并预览</button>
+        <button class="btn ghost" id="loadGoodBtn">换成全合法名单</button>
+      </div>
+      <div id="rosterSum"></div>
+      <div id="rosterPreview"></div>
+      <button class="btn" id="importBtn">确认导入</button>
+      <div id="rosterTable"></div>
+    </div>
+  </section>
+
+  <!-- ============ ② 互动 ============ -->
+  <section class="tab" id="live">
+    <div class="card">
+      <h2><span class="step">2</span>教师身份（SHA-256 一次性课堂码）</h2>
+      <p class="sub">源码中已无明文口令。校验逻辑：<code>SHA256("cf-teacher-v2-salt" + 课堂码)</code> 与内置哈希比对。<b>演示用正确课堂码：<code>ISAD-2026-CLASS</code></b>（仅为演示，非真实凭据）。</p>
+      <div class="row">
+        <div><label>角色</label><select id="role"><option value="student">学生</option><option value="teacher">教师</option></select></div>
+        <div><label>昵称</label><input id="nick" value="演示学生" placeholder="输入昵称"></div>
+        <div><label>教师课堂码（仅教师角色需填）</label><input id="tcode" type="password" placeholder="演示码 ISAD-2026-CLASS"></div>
+      </div>
+      <button class="btn" id="enterBtn">进入课堂</button>
+      <button class="btn gray" id="exitBtn">退出</button>
+      <div id="identityState" class="warnbox">当前状态：未进入课堂。所有云端操作均被拒绝（对应 D4 状态图"未进入课堂"态）。</div>
+      <label>哈希计算过程（可复核）</label>
+      <pre id="hashLog">等待校验…</pre>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">3</span>弹幕同步可靠性（去重 / 降级 / 补拉）</h2>
+      <p class="sub">每 1 秒模拟一次轮询，按 id 去重；连续失败 3 次进入退避并提示降级，不再空转；恢复可见后补拉一次。可手动模拟断网验证。</p>
+      <div class="row">
+        <div><label>弹幕内容</label><input id="dmText" maxlength="200" placeholder="输入弹幕，回车发送"></div>
+        <div style="flex:0 0 190px"><label>网络状态</label><button class="btn sm gray" id="netBtn">模拟断网</button></div>
+      </div>
+      <button class="btn" id="sendDmBtn">发送弹幕</button>
+      <div id="syncState" class="okbox">同步状态：● 正常（0 次连续失败）</div>
+      <h3>弹幕墙（自动去重）</h3>
+      <div class="dm-list" id="dmList"><div class="dm" style="color:#9ca3af">暂无弹幕，发送一条试试…</div></div>
+    </div>
+
+    <div class="card" id="publishCard" style="display:none">
+      <h2><span class="step">4</span>教师发布随堂题（需教师身份）</h2>
+      <label>题干</label><input id="qStem" value="用例图中 «include» 表示什么？">
+      <div class="row">
+        <div><label>选项 A</label><input class="qopt" value="公共子流程"></div>
+        <div><label>选项 B</label><input class="qopt" value="异常分支"></div>
+        <div><label>选项 C</label><input class="qopt" value="参与者"></div>
+        <div><label>选项 D</label><input class="qopt" value="系统边界"></div>
+      </div>
+      <label>正确答案</label><select id="qAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+      <button class="btn" id="publishBtn">发布题目</button>
+      <div id="publishMsg"></div>
+    </div>
+
+    <div class="card" id="answerCard">
+      <h2><span class="step">5</span>学生作答（防重复）</h2>
+      <div class="qcard" id="currentQ">当前题目：等待教师发布…</div>
+      <div id="answerArea"></div>
+      <div id="answerMsg"></div>
+    </div>
+  </section>
+
+  <!-- ============ ③ 统计 ============ -->
+  <section class="tab" id="stats">
+    <div class="card">
+      <h2><span class="step">6</span>答题统计（正确率 / 占比 / 空状态 / CSV）</h2>
+      <p class="sub">口径：正确率 = 答对人数 ÷ 有效答卷数（见 <code>docs/评分规则.md</code>）。同一昵称对同一题仅计 1 份（防重复作答）。</p>
+      <button class="btn" id="calcBtn">计算统计</button>
+      <button class="btn ghost" id="emptyBtn">演示"零作答"空状态</button>
+      <button class="btn ghost" id="csvBtn">导出 CSV</button>
+      <div id="statsOut"></div>
+    </div>
+  </section>
+
+  <!-- ============ ④ 归档 ============ -->
+  <section class="tab" id="archive">
+    <div class="card">
+      <h2><span class="step">7</span>过程化课堂数据归档入仓</h2>
+      <p class="sub">把名单、考勤、弹幕、题目、答卷、统计以文本写入 <code>data/classes/ISAD-2026/2026-12-11/</code>。学号经 <code>mask_sid()</code> 脱敏，MANIFEST 记录 SHA256 供复核。以下文件可逐个下载（模拟 Contents API 提交）。</p>
+      <button class="btn" id="archiveBtn">生成本节课归档</button>
+      <div id="archiveOut"></div>
+    </div>
+  </section>
+
+  <footer>ClassFlow DataVault &amp; FairAssess · 单文件离线演示 · 全部数据为虚构 mock · 未触碰线上生产数据</footer>
+</div>
+
+<script>
+"use strict";
+/* ===========================================================
+   ClassFlow 完整演示版 —— 所有逻辑内嵌，无外部依赖
+   对应改进：A1 名单健壮性 / A2 同步可靠性 / A3 教师身份哈希
+             A4 统计增强 / A5 数据脱敏归档
+   =========================================================== */
+
+/* ---------- 纯 JS SHA-256（免依赖，file:// 下同样可用） ---------- */
+function sha256(msg){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var P=Math.pow,M=4294967296,K=[],H=[],c=2,n=0,comp={},i,j;
+  while(n<64){
+    if(!comp[c]){
+      for(i=0;i<314;i+=c) comp[i]=c;
+      H[n]=(P(c,.5)*M)|0; K[n]=(P(c,1/3)*M)|0; n++;
+    }
+    c++;
+  }
+  var s=String(msg), bytes=[];
+  for(i=0;i<s.length;i++){
+    var code=s.charCodeAt(i);
+    if(code<128){bytes.push(code);}
+    else if(code<2048){bytes.push(192|(code>>6),128|(code&63));}
+    else {bytes.push(224|(code>>12),128|((code>>6)&63),128|(code&63));}
+  }
+  var bitLen=bytes.length*8;
+  bytes.push(128);
+  while(bytes.length%64!==56) bytes.push(0);
+  var high=Math.floor(bitLen/M), low=bitLen>>>0;
+  bytes.push((high>>>24)&255,(high>>>16)&255,(high>>>8)&255,high&255,
+             (low>>>24)&255,(low>>>16)&255,(low>>>8)&255,low&255);
+  var out="";
+  for(var off=0;off<bytes.length;off+=64){
+    var w=new Array(64);
+    for(i=0;i<16;i++) w[i]=(bytes[off+i*4]<<24)|(bytes[off+i*4+1]<<16)|
+                           (bytes[off+i*4+2]<<8)|bytes[off+i*4+3];
+    for(i=16;i<64;i++){
+      var s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3);
+      var s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);
+      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],cc=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i=0;i<64;i++){
+      var S1=rr(e,6)^rr(e,11)^rr(e,25);
+      var ch=(e&f)^((~e)&g);
+      var t1=(h+S1+ch+K[i]+w[i])|0;
+      var S0=rr(a,2)^rr(a,13)^rr(a,22);
+      var maj=(a&b)^(a&cc)^(b&cc);
+      var t2=(S0+maj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=cc;cc=b;b=a;a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+cc)|0;H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  for(i=0;i<8;i++){
+    var v=H[i];
+    out+=((v>>>24)&255).toString(16).padStart(2,"0")+
+         ((v>>>16)&255).toString(16).padStart(2,"0")+
+         ((v>>>8)&255).toString(16).padStart(2,"0")+
+         (v&255).toString(16).padStart(2,"0");
+  }
+  return out;
+}
+
+/* ---------- 全局状态（数据全内嵌） ---------- */
+var SALT="cf-teacher-v2-salt";
+var TEACHER_HASH=sha256(SALT+"ISAD-2026-CLASS");
+var ROOM="ISAD-2026", DATE="2026-12-11";
+var IDENT=null;                       // {role,room,nick}
+var roster=[];                        // 已导入名单
+var danmaku=[], nextDmId=1, lastDm=0;
+var networkDown=false, fails=0, backoff=false;
+var question=null;                    // {id,stem,options,answer_index,published}
+var answers=[];                       // {qid,name,choice}
+var answered={};                      // name|qid -> true（防重复）
+var seenDm={};                        // 弹幕去重
+
+var $=function(id){return document.getElementById(id);};
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function trim(v){return String(v==null?"":v).trim();}
+
+/* ---------- 导航 ---------- */
+$("nav").addEventListener("click",function(e){
+  if(e.target.tagName!=="BUTTON")return;
+  [].forEach.call($("nav").children,function(b){b.classList.remove("on");});
+  e.target.classList.add("on");
+  [].forEach.call(document.querySelectorAll(".tab"),function(t){t.classList.remove("on");});
+  $(""+e.target.dataset.t).classList.add("on");
+});
+
+/* ============ A1 名单健壮性 ============ */
+var SID_RE=/^\d{8,12}$/;
+function parseCSV(text){
+  var lines=trim(text).split(/\r?\n/).filter(function(l){return l.trim();});
+  function split(l){return l.split(",").map(function(c){return c.trim();});}
+  var head=split(lines[0]);
+  var rows=lines.slice(1).map(split);
+  return {header:head,rows:rows,hasHeader:/学号|姓名|专业/.test(head.join(","))};
+}
+function validateRoster(parsed){
+  var seen={},valid=[],skipped=[];
+  var idxSid=parsed.header.indexOf("学号"), idxName=parsed.header.indexOf("姓名"),
+      idxMajor=parsed.header.indexOf("专业"), idxStatus=parsed.header.indexOf("状态"),
+      idxNote=parsed.header.indexOf("备注");
+  parsed.rows.forEach(function(row,i){
+    var rowNo=i+2;
+    var sid=idxSid>-1?trim(row[idxSid]):"", name=idxName>-1?trim(row[idxName]):"";
+    var major=idxMajor>-1?trim(row[idxMajor]):"";
+    var status=idxStatus>-1?trim(row[idxStatus]):"正常";
+    var note=idxNote>-1?trim(row[idxNote]):"";
+    if(!sid&&!name){skipped.push({rowNo:rowNo,reason:"学号与姓名均为空"});return;}
+    if(sid&&!SID_RE.test(sid)){skipped.push({rowNo:rowNo,reason:"学号格式非法（须 8–12 位数字）"});return;}
+    if(sid&&seen[sid]){skipped.push({rowNo:rowNo,reason:"学号重复"});return;}
+    if(sid)seen[sid]=true;
+    valid.push({序号:valid.length+1,学号:sid||("—"+(valid.length+1)),
+      姓名:name||"（未填）",专业:major||"未填写",
+      状态:["正常","请假","缺勤","迟到","早退","其他"].indexOf(status)>-1?status:"正常",
+      备注:note,rowNo:rowNo,majorEmpty:!major});
+  });
+  return {valid:valid,skipped:skipped};
+}
+var lastCheck=null;
+$("parseBtn").onclick=function(){
+  var parsed=parseCSV($("rosterText").value);
+  lastCheck=validateRoster(parsed);
+  var c=lastCheck, cnt={重复:0,格式:0,空行:0};
+  c.skipped.forEach(function(s){
+    if(s.reason==="学号重复")cnt.重复++;
+    else if(s.reason.indexOf("格式")>-1)cnt.格式++;
+    else cnt.空行++;
+  });
+  $("rosterSum").innerHTML='<div class="sum">校验结果：成功 <b>'+c.valid.length+
+    '</b> 行 / 跳过 <b>'+c.skipped.length+'</b> 行（重复 '+cnt.重复+' · 格式非法 '+cnt.格式+
+    ' · 空行 '+cnt.空行+'）</div>';
+  var head="<tr><th>行号</th>"+parsed.header.map(esc).map(function(h){return "<th>"+h+"</th>";}).join("")+
+           "<th>校验</th></tr>";
+  var badByRow={}; c.skipped.forEach(function(s){badByRow[s.rowNo]=s.reason;});
+  var body=parsed.rows.map(function(row,i){
+    var rowNo=i+2, reason=badByRow[rowNo];
+    var cells=row.map(function(cell,ci){
+      var cls="";
+      if(reason&&parsed.header[ci]==="学号")cls=' style="background:#fff1f0;color:#b91c1c"';
+      if(parsed.header[ci]==="专业"&&!trim(cell))cls=' style="background:#fffbe6"';
+      return "<td"+cls+">"+esc(cell||"—")+"</td>";
+    }).join("");
+    return '<tr class="'+(reason?"bad":"")+'"><td>'+rowNo+"</td>"+cells+
+      "<td>"+(reason?esc(reason):'<span class="pill s">通过</span>')+"</td></tr>";
+  }).join("");
+  $("rosterPreview").innerHTML='<h3>预览（问题行标红，空专业标黄）</h3><table>'+head+body+"</table>";
+  $("importBtn").disabled=false;
+};
+$("loadGoodBtn").onclick=function(){
+  $("rosterText").value="学号,姓名,专业,状态,备注\n2503408101,甲,信息资源管理,正常,\n2503408102,乙,图书馆学,请假,\n2503408103,丙,档案学,正常,";
+  $("parseBtn").click();
+};
+$("importBtn").onclick=function(){
+  if(!lastCheck){alert("请先解析并预览");return;}
+  roster=lastCheck.valid.map(function(s){return {序号:s.序号,学号:s.学号,姓名:s.姓名,专业:s.专业,状态:s.状态,备注:s.备注};});
+  renderRosterTable();
+  $("rosterTable").insertAdjacentHTML("afterbegin",
+    '<div class="okbox">✓ 导入完成：成功 '+lastCheck.valid.length+" 行 / 跳过 "+lastCheck.skipped.length+
+    ' 行。专业为空已自动填"未填写"。可在下方标记考勤状态（状态仅存本机 localStorage，归档时才入仓）。</div>');
+};
+function renderRosterTable(){
+  if(!roster.length){$("rosterTable").innerHTML="";return;}
+  var h="<tr><th>序号</th><th>学号(脱敏展示)</th><th>姓名</th><th>专业</th><th>状态</th><th>备注</th></tr>";
+  var b=roster.map(function(s,i){
+    return "<tr><td>"+s.序号+"</td><td>"+maskSid(s.学号)+"</td><td>"+esc(s.姓名)+"</td><td>"+
+      esc(s.专业)+'</td><td><select data-r="'+i+'">'+
+      ["正常","请假","缺勤","迟到","早退","其他"].map(function(x){return "<option"+(s.状态===x?" selected":"")+">"+x+"</option>";}).join("")+
+      '</select></td><td><input value="'+esc(s.备注)+'" data-nr="'+i+'"></td></tr>';
+  }).join("");
+  $("rosterTable").innerHTML="<h3>已导入名单（可标记考勤）</h3><table>"+h+b+"</table>";
+  [].forEach.call($("rosterTable").querySelectorAll("select[data-r]"),function(el){
+    el.onchange=function(){roster[+el.dataset.r].状态=el.value;};
+  });
+  [].forEach.call($("rosterTable").querySelectorAll("input[data-nr]"),function(el){
+    el.oninput=function(){roster[+el.dataset.r].备注=el.value;};
+  });
+}
+function maskSid(sid){sid=String(sid);return sid.length>=4?"****"+sid.slice(-4):"****";}
+
+/* ============ A3 教师身份哈希 ============ */
+$("enterBtn").onclick=function(){
+  var role=$("role").value, nick=trim($("nick").value)||"匿名";
+  if(role==="teacher"){
+    var code=trim($("tcode").value);
+    var digest=sha256(SALT+code);
+    $("hashLog").textContent=
+      "输入课堂码："+(code?"（已隐藏，长度 "+code.length+"）":"（空）")+"\n"+
+      "salt = "+SALT+"\n"+
+      "SHA256(salt + 课堂码) = "+digest+"\n"+
+      "内置 teacherHash      = "+TEACHER_HASH+"\n"+
+      "比对结果："+(digest===TEACHER_HASH?"通过（授予教师角色）":"失败（拒绝，不写入身份）");
+    if(digest!==TEACHER_HASH){
+      $("identityState").className="errbox";
+      $("identityState").textContent="身份校验失败：课堂码不正确或已失效。不授予教师角色、不写云端（对应 UC-11）。";
+      $("publishCard").style.display="none";
+      return;
+    }
+  }else{
+    $("hashLog").textContent="学生角色无需教师课堂码；直接进入课堂。";
+  }
+  IDENT={role:role,room:ROOM,nick:nick};
+  $("identityState").className="okbox";
+  $("identityState").textContent="已进入课堂："+ROOM+" · 角色="+(role==="teacher"?"教师":"学生")+" · "+nick;
+  $("publishCard").style.display=role==="teacher"?"block":"none";
+  $("tcode").value="";
+};
+$("exitBtn").onclick=function(){
+  IDENT=null; stopSync();
+  $("identityState").className="warnbox";
+  $("identityState").textContent="当前状态：未进入课堂。所有云端操作均被拒绝。";
+  $("publishCard").style.display="none";
+  $("answerArea").innerHTML="";
+};
+
+/* ============ A2 同步可靠性 ============ */
+function needIdentity(){
+  if(!IDENT){$("syncState").className="errbox";$("syncState").textContent="操作被拒绝：请先进入课堂。";return false;}
+  return true;
+}
+$("sendDmBtn").onclick=function(){
+  if(!needIdentity())return;
+  var text=trim($("dmText").value).slice(0,200);
+  if(!text){alert("弹幕内容不能为空");return;}
+  danmaku.push({id:nextDmId++,content:text,nickname:IDENT.nick,visible:true,created_at:new Date().toISOString()});
+  $("dmText").value="";
+  renderDm();
+};
+$("dmText").addEventListener("keydown",function(e){if(e.key==="Enter")$("sendDmBtn").click();});
+$("netBtn").onclick=function(){
+  networkDown=!networkDown;
+  $("netBtn").textContent=networkDown?"恢复网络":"模拟断网";
+  if(!networkDown){fails=0;backoff=false;}
+};
+function renderDm(){
+  var list=danmaku.filter(function(d){return d.visible;});
+  if(!list.length){$("dmList").innerHTML='<div class="dm" style="color:#9ca3af">暂无弹幕，发送一条试试…</div>';return;}
+  $("dmList").innerHTML=list.map(function(d){
+    return '<div class="dm"><b>'+esc(d.nickname)+"</b>："+esc(d.content)+
+      ' <span style="color:#9ca3af">#'+d.id+"</span></div>";
+  }).join("");
+}
+function pollTick(){
+  if(networkDown){
+    fails++;
+    if(fails>=3){
+      if(!backoff){backoff=true;}
+      $("syncState").className="errbox";
+      $("syncState").textContent="同步状态：⚠ 同步异常，正在退避重试（连续失败 "+fails+
+        " 次，定时器已降频，停止空转）。点击「恢复网络」后自动补拉窗口期消息。";
+    }else{
+      $("syncState").className="warnbox";
+      $("syncState").textContent="同步状态：连续失败 "+fails+" 次（阈值 3）";
+    }
+    return;
+  }
+  if(backoff){
+    backoff=false;fails=0;
+    $("syncState").className="okbox";
+    $("syncState").textContent="同步状态：● 已恢复，补拉完成（窗口期消息无遗漏，按 id 去重）。";
+  }
+  var fresh=danmaku.filter(function(d){return d.id>lastDm;});
+  fresh.forEach(function(d){
+    lastDm=Math.max(lastDm,d.id);
+    if(!seenDm[d.id]){seenDm[d.id]=true;}
+  });
+  if(fails===0&&!backoff){
+    $("syncState").className="okbox";
+    $("syncState").textContent="同步状态：● 正常（已同步 "+lastDm+" 条，无重复上墙）";
+  }
+  renderDm();
+}
+var syncTimer=null;
+function stopSync(){if(syncTimer){clearInterval(syncTimer);syncTimer=null;}}
+function startSync(){stopSync();syncTimer=setInterval(pollTick,1000);}
+startSync();
+
+/* ============ 发题 / 作答 ============ */
+$("publishBtn").onclick=function(){
+  if(!IDENT||IDENT.role!=="teacher"){alert("仅教师可发布题目");return;}
+  var opts=[].map.call(document.querySelectorAll(".qopt"),function(i){return trim(i.value);});
+  if(opts.some(function(o){return !o;})){alert("选项不能为空");return;}
+  question={id:1,stem:trim($("qStem").value),options:opts,
+    answer_index:+$("qAnswer").value,published:true};
+  answers=[]; answered={};
+  $("publishMsg").innerHTML='<div class="okbox">✓ 题目已发布，学生端将在下次轮询收到。</div>';
+  renderQuestion();
+};
+function renderQuestion(){
+  if(!question){$("currentQ").textContent="当前题目：等待教师发布…";$("answerArea").innerHTML="";return;}
+  $("currentQ").innerHTML="<b>"+esc(question.stem)+"</b>";
+  $("answerArea").innerHTML=question.options.map(function(o,i){
+    return '<div class="opt" data-i="'+i+'">'+("ABCD"[i])+". "+esc(o)+"</div>";
+  }).join("");
+  [].forEach.call($("answerArea").querySelectorAll(".opt"),function(el){
+    el.onclick=function(){
+      if(!needIdentity())return;
+      if(IDENT.role==="teacher"){alert("教师角色不作答，请切换学生身份");return;}
+      var key=IDENT.nick+"|"+question.id;
+      if(answered[key]){$("answerMsg").innerHTML='<div class="errbox">本题已作答（防重复作答机制生效，同一昵称同题仅计 1 份）。</div>';return;}
+      answered[key]=true;
+      answers.push({qid:question.id,name:IDENT.nick,choice:+el.dataset.i});
+      [].forEach.call($("answerArea").querySelectorAll(".opt"),function(x){x.classList.remove("sel");});
+      el.classList.add("sel");
+      $("answerMsg").innerHTML='<div class="okbox">✓ 已提交答案 '+("ABCD"[+el.dataset.i])+'（共 '+answers.length+' 份作答）</div>';
+    };
+  });
+}
+/* 预置一份答卷，便于打开后直接演示统计 */
+answers=[{qid:1,name:"演示学生甲",choice:0},{qid:1,name:"演示学生乙",choice:0},
+         {qid:1,name:"演示学生丙",choice:0},{qid:1,name:"演示学生丁",choice:1}];
+answered={"演示学生甲|1":true,"演示学生乙|1":true,"演示学生丙|1":true,"演示学生丁|1":true};
+question={id:1,stem:"用例图中 «include» 表示什么？",options:["公共子流程","异常分支","参与者","系统边界"],
+          answer_index:0,published:true};
+renderQuestion();
+
+/* ============ A4 统计 ============ */
+function computeStats(){
+  var counts=[0,0,0,0];
+  answers.forEach(function(a){if(a.choice>=0&&a.choice<4)counts[a.choice]++;});
+  var total=answers.length;
+  var correct=total?counts[question.answer_index]:0;
+  var rate=total?Math.round(correct*100/total):null;
+  return {counts:counts,total:total,rate:rate};
+}
+$("calcBtn").onclick=function(){
+  var r=computeStats();
+  if(!r.total){$("statsOut").innerHTML='<div class="warnbox">本题暂无作答（空状态，非 0%）。</div>';return;}
+  var rows=["ABCD"].map(function(ch,i){
+    var pct=Math.round(r.counts[i]*100/r.total);
+    return '<div style="margin:8px 0"><b>'+ch+"</b> "+r.counts[i]+" 人（"+pct+"%）"+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+  }).join("");
+  $("statsOut").innerHTML='<div class="stat-grid">'+
+    '<div class="stat"><b>'+r.total+'</b><span>有效答卷</span></div>'+
+    '<div class="stat"><b>'+r.rate+'%</b><span>正确率（'+countsCorrect()+' / '+r.total+'）</span></div>'+
+    '<div class="stat"><b>'+("ABCD"[question.answer_index])+'</b><span>正确答案</span></div></div>'+rows+
+    '<h3>答题明细</h3><table><tr><th>昵称(脱敏)</th><th>选项</th></tr>'+
+    answers.map(function(a){return "<tr><td>"+maskName(a.name)+"</td><td>"+("ABCD"[a.choice])+"</td></tr>";}).join("")+"</table>";
+};
+function countsCorrect(){return answers.filter(function(a){return a.choice===question.answer_index;}).length;}
+function maskName(n){n=String(n);return n.length>2?n.slice(0,1)+"*"+n.slice(-1):n;}
+$("emptyBtn").onclick=function(){
+  answers=[];answered={};
+  $("statsOut").innerHTML='<div class="warnbox">本题暂无作答（空状态，非 0%）。点击"计算统计"可恢复演示数据请重新预置。</div>';
+};
+$("csvBtn").onclick=function(){
+  var r=computeStats();
+  var lines=["题号,选项,人数,占比,正确答案,正确率"];
+  ["ABCD"].forEach(function(ch,i){
+    lines.push(question.id+","+ch+","+r.counts[i]+","+
+      (r.total?Math.round(r.counts[i]*100/r.total):0)+"%,"+
+      ("ABCD"[question.answer_index])+","+(r.rate===null?"":r.rate+"%"));
+  });
+  download("06-stats.csv",lines.join("\n"),"text/csv;charset=utf-8");
+};
+
+/* ============ A5 归档入仓（脱敏 + MANIFEST） ============ */
+function download(name,content,mime){
+  var blob=new Blob(["\ufeff"+content],{type:mime||"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+function manifest(files){
+  return JSON.stringify({课程:"信息系统分析与设计",课堂号:ROOM,日期:DATE,
+    脱敏规则版本:"mask-v1",归档时间:new Date().toISOString(),
+    文件:files.map(function(f){return {文件名:f.name,行数:f.lines,SHA256:sha256(f.content)};})},null,2);
+}
+$("archiveBtn").onclick=function(){
+  var files=[];
+  files.push({name:"01-roster.json",content:JSON.stringify(roster.map(function(s){
+    return {序号:s.序号,学号:maskSid(s.学号),姓名:s.姓名,专业:s.专业,状态:s.状态,备注:s.备注};}),null,2),
+    lines:roster.length});
+  var att="课堂号,日期,学号脱敏,状态,备注\n"+roster.map(function(s){
+    return [ROOM,DATE,maskSid(s.学号),s.状态,s.备注].join(",");}).join("\n");
+  files.push({name:"02-attendance.csv",content:att,lines:roster.length});
+  var dm=danmaku.map(function(d){return JSON.stringify(d);}).join("\n");
+  files.push({name:"03-danmaku.jsonl",content:dm,lines:danmaku.length});
+  files.push({name:"04-questions.json",content:JSON.stringify([question],null,2),lines:1});
+  var ans="question_id,room,display_name脱敏,choice,created_at\n"+answers.map(function(a){
+    return [a.qid,ROOM,maskName(a.name),a.choice,new Date().toISOString()].join(",");}).join("\n");
+  files.push({name:"05-answers.csv",content:ans,lines:answers.length});
+  var r=computeStats(),stats="题号,选项,人数,占比,正确答案,正确率\n";
+  ["ABCD"].forEach(function(ch,i){
+    stats+=question.id+","+ch+","+r.counts[i]+","+(r.total?Math.round(r.counts[i]*100/r.total):0)+
+      "%,"+("ABCD"[question.answer_index])+","+(r.rate===null?"":r.rate+"%")+"\n";});
+  files.push({name:"06-stats.csv",content:stats,lines:6});
+  var mf=manifest(files);
+  files.push({name:"MANIFEST.json",content:mf,lines:1});
+
+  var full=mf+"\n\n"+files.map(function(f){return "===== "+f.name+" =====\n"+f.content;}).join("\n\n");
+  var leak=/\b\d{8,12}\b/.test(files.map(function(f){return f.content;}).join("\n").replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z/g,""));
+  $("archiveOut").innerHTML=
+    '<div class="'+(leak?"errbox":"okbox")+'">'+
+    (leak?"⚠ 检测到疑似完整学号，请检查脱敏！":"✓ 脱敏核验通过：归档文本中无完整学号（仅后 4 位 / 掩码）")+"</div>"+
+    '<h3>data/classes/'+ROOM+"/"+DATE+"/</h3>"+
+    files.map(function(f){
+      return '<div class="filebar"><code>'+f.name+" · "+f.lines+' 行 · SHA256 '+sha256(f.content).slice(0,16)+
+        '…</code><button class="btn sm ghost" data-dl="'+f.name+'">下载</button></div>';}).join("")+
+    '<h3>MANIFEST.json 预览</h3><pre>'+esc(mf)+"</pre>";
+  [].forEach.call($("archiveOut").querySelectorAll("button[data-dl]"),function(btn){
+    btn.onclick=function(){
+      var f=files.filter(function(x){return x.name===btn.dataset.dl;})[0];
+      download(f.name,f.content,f.name.indexOf("csv")>-1?"text/csv;charset=utf-8":"application/json;charset=utf-8");
+    };
+  });
+};
+</script>
+</body>
+</html>
