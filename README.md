@@ -13,6 +13,7 @@
 | [`pages/appendix.html`](pages/appendix.html) | 课程附录正文 |
 | [`pages/legacy/`](pages/legacy/) | 已归档的章节与附录旧网址跳转页 |
 | [`style.css`](style.css)、[`app.js`](app.js) | 全站样式与交互 |
+| [`classflow.js`](classflow.js)、[`classflow-cloud.js`](classflow-cloud.js)、[`vendor/xlsx.full.min.js`](vendor/xlsx.full.min.js) | ClassFlow 悬浮条逻辑、云端师生互动数据层与本地 Excel 解析库 |
 | [`images/`](images/)、[`media/`](media/) | 教材配图、操作截图与案例素材 |
 | [`media/前沿文献_候选清单.md`](media/前沿文献_候选清单.md)、[`media/AI蓝皮书.md`](media/AI蓝皮书.md) | 补充阅读资料 |
 | [`media/智能体创新实践汇编_案例提取.md`](media/智能体创新实践汇编_案例提取.md)、[`pages/智能体创新实践汇编_思维导图.html`](pages/智能体创新实践汇编_思维导图.html) | 案例库提取文本与可视化思维导图 |
@@ -26,6 +27,17 @@
 - 根目录 [`index.html`](index.html) 是 GitHub Pages 首页入口，会跳转到教材门户。
 - 章节及附录正文分别位于 [`html教材/`](html教材/) 和 [`pages/`](pages/)。旧网址跳转页收纳在 [`pages/legacy/`](pages/legacy/)；根目录保留 GitHub Pages 首页入口。
 - 环境复现与依赖问题记录见 [`项目复现的环境依赖问题.md`](项目复现的环境依赖问题.md)。
+
+## ClassFlow 课堂悬浮条
+
+课程各页右下角提供 **ClassFlow** 悬浮条，含「名单 / 互动 / 弹幕 / 练习 / 上传」五个按钮。
+
+- **名单**：首次点击（课程首页会自动弹出）可导入选课名单；支持 Excel 复制粘贴、`.xls` / `.xlsx` 工作簿、CSV / TSV / TXT / JSON 文件，导入前可确认列对应关系。名单含序号、学号、姓名、专业，可在表中逐人标记正常 / 请假 / 缺勤 / 迟到 / 早退 / 其他并填写备注。Excel 解析库已内置于 `vendor/`，无需联网。
+- **上传到线上仓库**：点「上传到线上仓库」，填入具有本仓库 Contents 写权限的 GitHub Personal Access Token，即可把 [`选课名单.json`](选课名单.json)（含上述四个字段及状态、备注）直接提交到 `main` 分支；已存在文件时会自动带上 SHA 更新提交。令牌可选择仅在本次浏览器会话记住，不写入本地文件。经典 token 勾选 `repo`，fine-grained token 授予本仓库 `Contents: write`。
+- **本地备用方式**：名单面板的「写入本地目录」可借助 File System Access API 直接写入仓库根目录（需授权），「换本地目录」可重新绑定；不支持时会自动下载 JSON。状态与备注保存在本机 `localStorage`。
+- **互动（云端师生互通）**：输入课堂号与昵称进入。学生可发弹幕、答随堂题；教师可发布题目、隐藏弹幕、查看答题统计。数据存于 WorkBuddy 云端（`cf_danmaku` / `cf_questions` / `cf_answers` 三表），约 2 秒自动同步，同一课堂号内两端互通。**教师演示口令见 `classflow-cloud.js` 的 `teacherCode`，仅用于本机切换演示角色，不是安全鉴权**；如需严格教师身份认证需另接登录。学生端通过列级权限无法读取答案列。
+- **弹幕**：本机展示的本地弹幕层，不上传、不共享，再次点击按钮关闭（与「互动」中的云端弹幕相互独立）。
+- **练习**：汇总九章练习与实验体系、场景项目包入口。
 
 教材章节位于 `html教材/`，通过相对路径引用根目录中的样式、脚本、图片、媒体和练习。请勿删除仍被页面引用的资源。
 
