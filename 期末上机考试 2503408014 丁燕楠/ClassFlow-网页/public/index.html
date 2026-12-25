@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassFlow 局域网课堂</title>
+<link rel="stylesheet" href="assets/common.css">
+</head>
+<body>
+<!-- 手绘小动物 SVG 精灵：全站零外部依赖 -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="pet-owl" viewBox="0 0 64 64">
+      <path d="M12.2 21C10 16 9.4 10.6 10.6 6.6c4.8 1.5 9.9 4.7 13.7 8.7z" fill="currentColor"/>
+      <path d="M51.8 21c2.2-5 2.8-10.4 1.6-14.4-4.8 1.5-9.9 4.7-13.7 8.7z" fill="currentColor"/>
+      <ellipse cx="32" cy="36" rx="19" ry="21" fill="currentColor"/>
+      <path d="M24.5 55.5l-2.2 5.5h6.8l-1.2-5.5zM39.5 55.5l2.2 5.5h-6.8l1.2-5.5z" fill="currentColor"/>
+      <circle cx="24.5" cy="32" r="4" fill="#8f97f5"/><circle cx="39.5" cy="32" r="4" fill="#8f97f5"/><path d="M32 36l-3 4q3 2.6 6 0z" fill="#8f97f5"/>
+    </symbol>
+    <symbol id="pet-bunny" viewBox="0 0 64 64">
+      <ellipse cx="25" cy="17" rx="4.6" ry="12" transform="rotate(-11 25 17)" fill="currentColor"/>
+      <ellipse cx="37.5" cy="15.5" rx="4.6" ry="12" transform="rotate(9 37.5 15.5)" fill="currentColor"/>
+      <circle cx="31" cy="37" r="9.8" fill="currentColor"/>
+      <ellipse cx="31" cy="51" rx="12.5" ry="11" fill="currentColor"/>
+      <circle cx="45.5" cy="48" r="4.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="pet-cat" viewBox="0 0 64 64">
+      <path d="M21.5 25l-2.8-12 10.6 5.6zM42.5 25l2.8-12-10.6 5.6z" fill="currentColor"/>
+      <circle cx="32" cy="34" r="12.5" fill="currentColor"/>
+      <ellipse cx="32" cy="50" rx="12" ry="11" fill="currentColor"/>
+      <path d="M43.5 55c6.5 1 10-3 8.6-9.6-1 4.4-3.4 6.6-8.6 6.6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-branch" viewBox="0 0 140 48">
+      <path d="M6 40C34 36 62 30 88 20c12-4.5 24-7.5 44-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M30 37c-3-9 1-16 9-19 0 9-3 15-9 19zM56 31c-1-9 4-15 12-17 1 8-4 14-12 17zM82 22c0-8 6-13 14-13-1 7-6 12-14 13z" fill="currentColor" opacity=".48"/>
+      <path d="M58 35c5-5 11-6 17-4-4 4-10 6-17 4zM92 26c5-4 11-4 16-2-4 3-10 4-16 2z" fill="currentColor" opacity=".32"/>
+    </symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24">
+      <path d="M12 2c.6 5.4 2.6 7.4 8 8-5.4.6-7.4 2.6-8 8-.6-5.4-2.6-7.4-8-8 5.4-.6 7.4-2.6 8-8z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="wrap">
+  <header class="top">
+    <div class="top-main">
+      <div class="brand-badge" aria-hidden="true">
+        <svg class="pet" viewBox="0 0 64 64"><use id="brandPetUse" href="#pet-owl"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="eyebrow" id="brandEyebrow">CLASSFLOW · LAN CLASSROOM</div>
+        <h1 id="pageTitle">ClassFlow 局域网课堂</h1>
+        <div class="meta">
+          <span id="connPill" class="pill">连接中…</span>
+          <span id="rosterPill" class="pill">名单状态读取中…</span>
+          <span>教师机即服务器 · 苏大独墅湖南区 VPN / 同一 WiFi 访问 · 零新增程序 · 数据全留本机</span>
+        </div>
+      </div>
+      <svg class="deco deco-branch" aria-hidden="true"><use href="#ic-branch"/></svg>
+      <svg class="deco deco-star1" aria-hidden="true"><use href="#ic-star"/></svg>
+      <svg class="deco deco-star2" aria-hidden="true"><use href="#ic-star"/></svg>
+      <svg class="deco deco-star3" aria-hidden="true"><use href="#ic-star"/></svg>
+    </div>
+    <div class="nav" id="teacherNav" style="display:none">
+      <a href="index.html?role=teacher" class="on">① 教师开课入口 / 名单导入</a>
+      <a href="teacher.html">② 教师课堂控制台</a>
+    </div>
+  </header>
+
+  <!-- ==================== 教师视图：教师机本机打开自动进入 ==================== -->
+  <div id="teacherView" style="display:none">
+    <div class="layout">
+      <div>
+        <div class="card">
+          <svg class="card-pet" aria-hidden="true" viewBox="0 0 64 64"><use href="#pet-cat"/></svg>
+          <h2 style="padding-right:56px"><span class="step">1</span>教师开课与身份验证</h2>
+          <p class="sub">课堂码采用加盐 SHA-256 校验，源码与控制台均不出现明文码；验证通过后获得 2 小时内存令牌。本机打开默认免码直达，<b>教师也可在本机创建自己的专属课堂码</b>（创建后需输码验证）。</p>
+          <div id="codeState" class="box info">课堂码状态读取中…</div>
+          <div class="row" style="margin-top:12px">
+            <input id="tcCode" type="password" placeholder="输入教师课堂码" autocomplete="off">
+            <button id="tcVerify" class="primary">验证身份</button>
+          </div>
+          <div id="tcStatus"></div>
+          <div id="codeCreateBox" style="margin-top:16px;border-top:2px dashed var(--line);padding-top:14px">
+            <h3>教师在本机创建 / 重置专属课堂码</h3>
+            <p class="sub">仅<b>教师机本机</b>（<code>http://127.0.0.1:8765/index.html</code>）可创建，VPN 内学生无权设置；长度 8–64 位，建议 ≥12 位。明文只用于计算哈希，<b>不落盘、不回显、不进日志</b>；创建后旧码立即失效，本机也不再免码直达。</p>
+            <div id="curCodeRow" style="display:none">
+              <label for="curCode">当前课堂码（重置时需验证）</label>
+              <input id="curCode" type="password" autocomplete="off" placeholder="输入当前正在使用的课堂码">
+            </div>
+            <label for="newCode">新课堂码（自己设定）</label>
+            <input id="newCode" type="password" autocomplete="off" placeholder="8–64 位，建议 12 位以上">
+            <label for="newCode2">确认新课堂码</label>
+            <input id="newCode2" type="password" autocomplete="off" placeholder="再输入一次以确认">
+            <div class="row" style="margin-top:12px">
+              <button id="createCodeBtn" class="primary">创建 / 重置课堂码并验证教师身份</button>
+            </div>
+            <div id="codeCreateStatus"></div>
+          </div>
+        </div>
+
+        <div class="card" id="rosterCard">
+          <h2><span class="step mint">2</span>导入学生名单（导入后跳转到教师端）<span class="h2-tail pink"><svg><use href="#ic-star"/></svg></span></h2>
+          <p class="sub">支持粘贴 CSV / 制表符 / JSON，或选择本地文件。服务端按 A1 规则校验：重复学号、非 8–12 位数字学号、空姓名拦截并给出行号；专业为空自动填「未填写」。</p>
+          <div class="row">
+            <button id="sampleBad" class="ghost">载入异常样例（演示拦截）</button>
+            <button id="sampleGood" class="ghost">载入 75 行脱敏对标样例</button>
+            <label class="btn" for="fileInput">选择 CSV / TXT 文件</label>
+            <input id="fileInput" type="file" accept=".csv,.txt,.json" class="hidden">
+          </div>
+          <label for="rosterText">名单文本（首行为表头：学号,姓名,专业,班级,状态,备注）</label>
+          <textarea id="rosterText" placeholder="学号,姓名,专业,班级,状态,备注&#10;9900000001,甲,信息资源管理,信管1班,正常,&#10;9900000002,乙,图书馆学,图情1班,正常,"></textarea>
+          <div class="row">
+            <button id="previewBtn" class="primary">解析并预览</button>
+            <select id="importMode" style="max-width:180px">
+              <option value="replace">替换当前名单</option>
+              <option value="append">追加到现有名单</option>
+            </select>
+          </div>
+          <div id="previewBox"></div>
+          <div class="row" id="importRow" style="display:none">
+            <button id="importBtn" class="primary">确认导入并进入教师端 →</button>
+            <span class="pill blue">导入成功后页面将重新加载为 teacher.html</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>学生访问地址（发到班级群）<span class="h2-tail"><svg><use href="#ic-star"/></svg></span></h2>
+          <p class="sub">学生连上<b>苏州大学独墅湖校区南区 VPN</b>（或同一 WiFi）后，用手机或电脑浏览器直接打开下面的地址，页面会显示<b>学生核验页</b>，凭学号+姓名核验后进入课堂。<b>不需要安装任何新程序</b>，浏览器即唯一客户端。</p>
+          <div id="lanAddr" class="box info">读取中…</div>
+          <div class="row"><button id="copyAddr">复制学生入口地址</button><button id="copyAllAddr" class="ghost">复制全部可用地址</button></div>
+        </div>
+
+        <div class="card">
+          <h2>课堂流程说明<span class="h2-tail blue"><svg><use href="#ic-star"/></svg></span></h2>
+          <div class="kv candy">
+            <div><div class="k">步骤 1</div><div class="v">教师导入名单</div></div>
+            <div><div class="k">步骤 2</div><div class="v">跳转 teacher.html</div></div>
+          </div>
+          <div class="kv candy">
+            <div><div class="k">步骤 3</div><div class="v">学生核验进入</div></div>
+            <div><div class="k">步骤 4</div><div class="v">跳转 student.html</div></div>
+          </div>
+          <p class="sub" style="margin-top:12px">为什么要有名单这一步？因为通信问题解决了之后，下一个真实课堂问题是「谁在答题」：名单让考勤、弹幕署名、防重复作答、随机点名都有可审计的身份依据，而不是随便填个昵称。</p>
+          <div class="box ok">教师机作服务器的局域网 VPN 版 · 全部数据保存于教师本机 <code>data/classroom.json</code> · 未触碰线上生产数据</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 学生视图：学生连 VPN 打开地址只看到这一页 ==================== -->
+  <div id="studentView" style="display:none">
+    <div class="card peek-card" style="max-width:520px;margin:18px auto">
+      <div class="peek-pet" aria-hidden="true"><svg class="pet" viewBox="0 0 64 64"><use href="#pet-bunny"/></svg></div>
+      <h2><span class="step pink">S</span>学生核验进入课堂</h2>
+      <p class="sub">须由教师先导入名单。输入名单中的学号与姓名，服务端核验通过后签发会话令牌，<b>页面跳转到 student.html</b>——随后即可收题、发弹幕、提交答案。</p>
+      <label for="stuSid">学号（8–12 位数字）</label>
+      <input id="stuSid" placeholder="例如：9900000001" maxlength="12" inputmode="numeric">
+      <label for="stuName">姓名（须与名单完全一致）</label>
+      <input id="stuName" placeholder="例如：甲" maxlength="24">
+      <div class="row" style="margin-top:14px">
+        <button id="stuEnter" class="primary">核验名单并进入课堂 →</button>
+      </div>
+      <div id="stuStatus"></div>
+    </div>
+
+    <div class="card" style="max-width:520px;margin:0 auto 18px">
+      <h2>进入说明</h2>
+      <p class="sub">本课堂使用教师机作为局域网服务器，不需要安装任何程序；用手机或电脑浏览器打开教师公布的地址即可。</p>
+      <div class="box info">为什么必须核验？弹幕署名、考勤与作答归属都由服务端按名单里的学号绑定，不能改昵称、也不能冒名代答。</div>
+    </div>
+  </div>
+
+  <footer>
+    <svg class="pet" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-star"/></svg>
+    ClassFlow · 教师端电脑作局域网服务器 · 名单驱动的多页课堂 · 演示样例均为虚构数据
+    <svg class="pet" aria-hidden="true" viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#ic-star"/></svg>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = CF.$, esc = CF.esc;
+  var previewResult = null;
+
+  /* 兜底：如果老师/同学直接双击本 HTML（file:// 协议打开），页面无法调用相对路径 /api，
+     先尝试探测本机 8765 是否已有课堂服务在跑：能连上就自动跳转过去；
+     连不上则显示清晰引导（双击 ClassFlow.cmd），避免停在“无法连接本机服务器”红条上。 */
+  if(location.protocol === 'file:'){
+    var guide = document.createElement('div');
+    guide.id = 'fileGuide';
+    guide.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#f2f1fa;display:flex;align-items:center;justify-content:center;padding:24px;font-family:inherit;';
+    guide.innerHTML = '<div style="max-width:600px;background:#fff;border-radius:22px;padding:30px 32px;box-shadow:0 20px 50px -20px rgba(70,80,160,.4);line-height:1.95;color:#3d4468">'
+      + '<div style="font-size:12px;letter-spacing:2.5px;color:#8a90c4">CLASSFLOW · LAN CLASSROOM</div>'
+      + '<h2 style="margin:8px 0 10px;font-size:21px">请先启动课堂服务，再打开页面</h2>'
+      + '<div>这个页面需要配合本机的课堂服务才能使用，不能直接双击 HTML 文件打开。请按下面两步操作：</div>'
+      + '<ol style="padding-left:22px;margin:10px 0 12px">'
+      + '<li>打开文件夹 <code>ClassFlow-网页/</code>，双击 <b>ClassFlow.cmd</b>（会弹出一个黑色窗口，请保持它开着）；</li>'
+      + '<li>稍等 1–2 秒，浏览器会自动打开 <code>http://127.0.0.1:8765/index.html</code>。若没有自动打开，可手动点这里：<a href="http://127.0.0.1:8765/index.html" style="color:#6c74e8">打开课堂页面</a></li>'
+      + '</ol>'
+      + '<div id="fileProbe" style="font-size:13px;color:#6b74a8">正在探测本机是否已有课堂服务在运行…</div>'
+      + '<div style="font-size:12px;color:#9aa0c4;margin-top:8px">说明：若 8765 端口被其他程序占用，服务会自动顺延到 8766 等空闲端口，并以窗口里打印的地址为准。</div>'
+      + '</div>';
+    document.body.appendChild(guide);
+    /* /api/config 已带 Access-Control-Allow-Origin: *，file:// 页面可直接 GET 并校验是否 ClassFlow 服务 */
+    fetch('http://127.0.0.1:8765/api/config', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+      if(d && d.ok && d.room){
+        var t = document.getElementById('fileProbe');
+        if(t) t.textContent = '已检测到本机课堂服务，正在跳转…';
+        location.replace('http://127.0.0.1:8765/index.html');
+      } else {
+        throw new Error('not classflow');
+      }
+    }).catch(function(){
+      var t = document.getElementById('fileProbe');
+      if(t) t.textContent = '未检测到本机课堂服务（8765 端口无响应）。请先双击 lan-classroom 文件夹里的 ClassFlow.cmd，再刷新本页。';
+    });
+    return;
+  }
+
+  /* ---------- 身份分流：教师机本机打开 → 教师开课页；学生设备 → 只看到学生核验页 ---------- */
+  var params = new URLSearchParams(location.search);
+  var roleParam = params.get('role');
+  var isLocalHost = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
+  var role = (roleParam === 'teacher' || roleParam === 'student') ? roleParam : (isLocalHost ? 'teacher' : 'student');
+  var isTeacherView = role === 'teacher';
+  $('teacherView').style.display = isTeacherView ? 'block' : 'none';
+  $('studentView').style.display = isTeacherView ? 'none' : 'block';
+  $('teacherNav').style.display = isTeacherView ? '' : 'none';
+  $('pageTitle').textContent = isTeacherView ? 'ClassFlow 局域网课堂 · 教师开课入口' : 'ClassFlow 局域网课堂 · 学生进入';
+  document.title = $('pageTitle').textContent;
+  if(!isTeacherView){
+    /* 学生视图换成小兔徽章，与教师端的猫头鹰老师区分 */
+    if($('brandPetUse')) $('brandPetUse').setAttribute('href', '#pet-bunny');
+    if($('brandEyebrow')) $('brandEyebrow').textContent = 'CLASSFLOW · STUDENT';
+  }
+
+  function buildBadSample(){
+    return [
+      '学号,姓名,专业,班级,状态,备注',
+      '9900000001,甲,信息资源管理,信管1班,正常,',
+      '9900000001,乙,图书馆学,图情1班,正常,重复学号示例',
+      'abc12,丙,档案学,档案1班,正常,非法学号示例',
+      '9900000004,丁,,信管1班,正常,专业为空示例',
+      '',
+      '9900000005,戊,信息资源管理,信管1班,请假,'
+    ].join('\n');
+  }
+  function buildBenchmarkSample(){
+    var majors = ['信息资源管理','图书馆学','档案学','数据科学与大数据技术'];
+    var classes = ['信管1班','图情1班','档案1班','信管2班'];
+    var surnames = '甲乙丙丁戊己庚辛壬癸';
+    var lines = ['学号,姓名,专业,班级,状态,备注'];
+    for(var i=1;i<=75;i++){
+      var sid = '99000000' + String(i).padStart(2,'0'); // 99 号段虚构，不含真实学号
+      var nm = surnames[(i-1)%10] + String(i);
+      lines.push([sid, nm, majors[i%4], classes[i%4], '正常', ''].join(','));
+    }
+    return lines.join('\n');
+  }
+
+  /* 课堂配置：失败时每 2 秒自动重试——服务重启或短暂中断后页面自愈，无需手动刷新 */
+  var cfgLoaded = false, lanLoaded = false;
+  function loadLan(){
+    if(lanLoaded || !isTeacherView) return;
+    CF.api('/api/lan', {teacher:false, student:false}).then(function(r){
+      var d = r.data;
+      if(!d || !d.ok || !d.urls || !d.urls.length) return;
+      lanLoaded = true;
+      var html = d.urls.map(function(u){
+        return '<div style="margin:6px 0"><code>' + esc(u) + '</code></div>';
+      }).join('');
+      html += '<div class="sub" style="margin-top:8px">以上为全部可用网卡地址；连上苏大独墅湖南区 VPN 或同一 WiFi 后任选其一打开即可。</div>';
+      $('lanAddr').innerHTML = html;
+      window.__cfLanUrls = d.urls;
+    }).catch(function(){});
+  }
+  function loadConfig(){
+    CF.api('/api/config', {teacher:false, student:false}).then(function(res){
+      var d = res.data;
+      if(!d || !d.ok) throw new Error('config failed');
+      CF.setConn(true, '已连接 · 课堂 ' + d.room);
+      $('rosterPill').textContent = d.rosterReady ? ('名单已导入 · ' + d.rosterCount + ' 人') : '名单未导入';
+      $('rosterPill').className = 'pill ' + (d.rosterReady ? 'ok' : 'warn');
+      if(cfgLoaded) return;
+      cfgLoaded = true;
+
+      if(isTeacherView){
+        if(d.teacherCodeCustom){
+          $('codeState').innerHTML = '<div class="box ok">当前课堂码：<b>教师已自定义</b>（仅存 SHA-256 哈希，明文不在本机文件与网页中）。重置需验证当前码。</div>';
+          $('curCodeRow').style.display = 'block';
+        }else{
+          $('codeState').innerHTML = '<div class="box ok"><b>教师机本机免码直达</b>：无需输入课堂码即可导入名单并进入教师端；如需加强保护，可在本机下方创建专属课堂码（创建后需输码验证）。</div>';
+          $('curCodeRow').style.display = 'none';
+        }
+        if(CF.token('teacher')){
+          $('tcStatus').innerHTML = '<div class="box ok">已有教师会话，可直接导入名单或 <a href="teacher.html">进入教师端</a>。</div>';
+        } else if(!d.teacherCodeCustom && isLocalHost){
+          CF.api('/api/teacher/local', {method:'POST', teacher:false, student:false}).then(function(r){
+            if(r.data && r.data.ok){
+              CF.setToken('teacher', r.data.token);
+              $('tcStatus').innerHTML = '<div class="box ok">教师机本机已自动登录，<b>直接导入名单即可进入教师端</b>，或 <a href="teacher.html">进入教师端</a>。</div>';
+            }
+          }).catch(function(){});
+        }
+      } else {
+        if(d.rosterReady) $('stuSid').placeholder = '名单已就绪，请输入名单中的学号';
+        else $('stuStatus').innerHTML = '<div class="box warn">教师尚未导入学生名单，请稍候或联系教师。</div>';
+      }
+      loadLan();
+    }).catch(function(){
+      CF.setConn(false, '连接不上服务器（当前页面地址 ' + location.origin + '）· 每 2 秒自动重试中');
+      $('rosterPill').textContent = '等待服务器…'; $('rosterPill').className = 'pill warn';
+      setTimeout(loadConfig, 2000);
+    });
+  }
+  $('lanAddr').innerHTML = '学生入口：<code>' + esc(location.origin + '/index.html') + '</code>（连上服务器后自动列出 VPN/内网地址）';
+  loadConfig();
+  function copyText(t, msg){
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ CF.toast(msg); }, function(){ CF.toast('请手动复制：' + t); });
+    else CF.toast('请手动复制：' + t);
+  }
+  $('copyAddr').onclick = function(){
+    var u = (window.__cfLanUrls && window.__cfLanUrls[0]) || (location.origin + '/index.html');
+    copyText(u, '已复制学生入口地址');
+  };
+  $('copyAllAddr').onclick = function(){
+    copyText((window.__cfLanUrls || [location.origin + '/index.html']).join('\n'), '已复制全部可用地址');
+  };
+
+  /* 教师验证 */
+  $('tcVerify').onclick = function(){
+    CF.api('/api/teacher/verify', {method:'POST', body:{code:$('tcCode').value}, teacher:false, student:false}).then(function(res){
+      var d = res.data;
+      if(d.ok){
+        CF.setToken('teacher', d.token);
+        $('tcCode').value = '';
+        $('tcStatus').innerHTML = '<div class="box ok">' + esc(d.message) + '。<a href="teacher.html">直接进入教师端</a></div>';
+        CF.toast('教师身份已确认');
+      }else{
+        $('tcStatus').innerHTML = '<div class="box bad">' + esc(d.message || '验证失败') + '</div>';
+      }
+    });
+  };
+
+  /* 教师本机创建 / 重置课堂码 */
+  $('createCodeBtn').onclick = function(){
+    var body = {
+      code: $('newCode').value,
+      confirmCode: $('newCode2').value,
+      currentCode: $('curCode').value
+    };
+    if(!body.code.trim()){ $('codeCreateStatus').innerHTML = '<div class="box warn">请先填写新课堂码。</div>'; return; }
+    CF.api('/api/teacher/code', {method:'POST', body:body, teacher:false, student:false}).then(function(res){
+      var d = res.data;
+      if(!d.ok){ $('codeCreateStatus').innerHTML = '<div class="box bad">' + esc(d.error || d.message || '创建失败') + '</div>'; return; }
+      CF.setToken('teacher', d.token);
+      $('newCode').value = ''; $('newCode2').value = ''; $('curCode').value = ''; $('tcCode').value = '';
+      $('codeState').innerHTML = '<div class="box ok">当前课堂码：<b>教师已自定义</b>（仅存 SHA-256 哈希，明文不落盘、不回显）</div>';
+      $('curCodeRow').style.display = 'block';
+      $('codeCreateStatus').innerHTML = '<div class="box ok">' + esc(d.message) + '。接下来导入名单即可 <a href="teacher.html">进入教师端</a>。</div>';
+      $('tcStatus').innerHTML = '<div class="box ok">已凭新课堂码获得教师会话，可直接导入名单。</div>';
+      CF.toast('专属课堂码已创建');
+    });
+  };
+
+  /* 样例与文件 */
+  $('sampleBad').onclick = function(){ $('rosterText').value = buildBadSample(); CF.toast('已载入异常样例，点「解析并预览」查看拦截效果'); };
+  $('sampleGood').onclick = function(){ $('rosterText').value = buildBenchmarkSample(); CF.toast('已载入 75 行脱敏对标样例（99 号段虚构）'); };
+  $('fileInput').onchange = function(e){
+    var f = e.target.files[0]; if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){ $('rosterText').value = String(rd.result || ''); CF.toast('已读取文件：' + f.name); };
+    rd.readAsText(f, 'utf-8');
+  };
+
+  /* 名单解析预览 */
+  $('previewBtn').onclick = function(){
+    if(!CF.token('teacher')){
+      $('previewBox').innerHTML = '<div class="box bad">请先在上一步完成教师身份验证。</div>';
+      return;
+    }
+    var text = $('rosterText').value;
+    if(!text.trim()){ $('previewBox').innerHTML = '<div class="box warn">名单文本为空。</div>'; return; }
+    CF.api('/api/roster/preview', {method:'POST', body:{text:text, mode:$('importMode').value}}).then(function(res){
+      var d = res.data;
+      if(!d.ok){ $('previewBox').innerHTML = '<div class="box bad">' + esc(d.error || '解析失败') + '</div>'; return; }
+      previewResult = d;
+      var html = '<div class="box ok"><b>解析完成：成功 ' + d.summary['成功'] + ' 行 / 跳过 ' + d.summary['跳过'] + ' 行</b>（下表显示前 8 行有效数据；异常行及原因见其后）</div>';
+      html += '<div class="table-scroll"><table><tr><th>学号</th><th>姓名</th><th>专业</th><th>班级</th><th>状态</th><th>标注</th></tr>';
+      d.preview.forEach(function(r){
+        html += '<tr><td>' + esc(r.sid) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.major) + '</td><td>' + esc(r.className) + '</td><td>' + esc(r.status) + '</td><td>' + (r.majorDefaulted ? '<span class="pill warn">专业缺省→未填写</span>' : '<span class="pill ok">正常</span>') + '</td></tr>';
+      });
+      html += '</table></div>';
+      if(d.skipped.length){
+        html += '<h3>跳过行明细（共 ' + d.skipped.length + ' 条）</h3><div class="table-scroll"><table><tr><th>原始行号</th><th>跳过原因</th></tr>';
+        d.skipped.forEach(function(s){ html += '<tr class="bad-row"><td>第 ' + s.line + ' 行</td><td>' + esc(s.reason) + '</td></tr>'; });
+        html += '</table></div>';
+      }
+      $('previewBox').innerHTML = html;
+      $('importRow').style.display = 'flex';
+    });
+  };
+
+  /* 确认导入 → 重新加载下一张网页 teacher.html */
+  $('importBtn').onclick = function(){
+    if(!CF.token('teacher')){ CF.toast('请先验证教师身份'); return; }
+    CF.api('/api/roster/import', {method:'POST', body:{text:$('rosterText').value, mode:$('importMode').value}}).then(function(res){
+      var d = res.data;
+      if(!d.ok){ $('previewBox').innerHTML = '<div class="box bad">' + esc(d.error || '导入失败') + '</div>'; return; }
+      CF.toast('导入成功：' + d.total + ' 人，正在进入教师端…');
+      location.href = 'teacher.html'; // 关键：名单导入后重新加载出下一张网页
+    });
+  };
+
+  /* 学生核验 → 重新加载下一张网页 student.html */
+  $('stuEnter').onclick = function(){
+    var sid = $('stuSid').value.trim(), name = $('stuName').value.trim();
+    if(!sid || !name){ $('stuStatus').innerHTML = '<div class="box warn">请填写学号与姓名。</div>'; return; }
+    CF.api('/api/student/login', {method:'POST', body:{sid:sid, name:name}, teacher:false, student:false}).then(function(res){
+      var d = res.data;
+      if(!d.ok){ $('stuStatus').innerHTML = '<div class="box bad">' + esc(d.error || '核验失败') + '</div>'; return; }
+      CF.setToken('student', d.token);
+      sessionStorage.setItem('cf_student_me', JSON.stringify(d.me));
+      CF.toast('核验通过，正在进入课堂…');
+      location.href = 'student.html'; // 关键：核验后重新加载出下一张网页
+    });
+  };
+  $('stuName').onkeydown = function(e){ if(e.key==='Enter') $('stuEnter').click(); };
+  $('stuSid').onkeydown = function(e){ if(e.key==='Enter') $('stuEnter').click(); };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassFlow 局域网课堂 · 教师控制台</title>
+<link rel="stylesheet" href="assets/common.css">
+</head>
+<body>
+<!-- 手绘小动物 SVG 精灵：全站零外部依赖 -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="pet-owl" viewBox="0 0 64 64">
+      <path d="M12.2 21C10 16 9.4 10.6 10.6 6.6c4.8 1.5 9.9 4.7 13.7 8.7z" fill="currentColor"/>
+      <path d="M51.8 21c2.2-5 2.8-10.4 1.6-14.4-4.8 1.5-9.9 4.7-13.7 8.7z" fill="currentColor"/>
+      <ellipse cx="32" cy="36" rx="19" ry="21" fill="currentColor"/>
+      <path d="M24.5 55.5l-2.2 5.5h6.8l-1.2-5.5zM39.5 55.5l2.2 5.5h-6.8l1.2-5.5z" fill="currentColor"/>
+      <circle cx="24.5" cy="32" r="4" fill="#8f97f5"/><circle cx="39.5" cy="32" r="4" fill="#8f97f5"/><path d="M32 36l-3 4q3 2.6 6 0z" fill="#8f97f5"/>
+    </symbol>
+    <symbol id="ic-branch" viewBox="0 0 140 48">
+      <path d="M6 40C34 36 62 30 88 20c12-4.5 24-7.5 44-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M30 37c-3-9 1-16 9-19 0 9-3 15-9 19zM56 31c-1-9 4-15 12-17 1 8-4 14-12 17zM82 22c0-8 6-13 14-13-1 7-6 12-14 13z" fill="currentColor" opacity=".48"/>
+      <path d="M58 35c5-5 11-6 17-4-4 4-10 6-17 4zM92 26c5-4 11-4 16-2-4 3-10 4-16 2z" fill="currentColor" opacity=".32"/>
+    </symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24">
+      <path d="M12 2c.6 5.4 2.6 7.4 8 8-5.4.6-7.4 2.6-8 8-.6-5.4-2.6-7.4-8-8 5.4-.6 7.4-2.6 8-8z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="wrap">
+  <header class="top">
+    <div class="top-main">
+      <div class="brand-badge" aria-hidden="true">
+        <svg class="pet" viewBox="0 0 64 64"><use href="#pet-owl"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="eyebrow">CLASSFLOW · TEACHER CONSOLE</div>
+        <h1>ClassFlow 局域网课堂 · 教师控制台</h1>
+        <div class="meta">
+          <span id="connPill" class="pill">连接中…</span>
+          <span id="whoPill" class="pill blue">教师身份校验中…</span>
+          <span>苏大独墅湖南区 VPN / 同一 WiFi · 零新增程序 · 数据留本机</span>
+        </div>
+      </div>
+      <svg class="deco deco-branch" aria-hidden="true"><use href="#ic-branch"/></svg>
+      <svg class="deco deco-star1" aria-hidden="true"><use href="#ic-star"/></svg>
+      <svg class="deco deco-star2" aria-hidden="true"><use href="#ic-star"/></svg>
+      <svg class="deco deco-star3" aria-hidden="true"><use href="#ic-star"/></svg>
+    </div>
+    <div class="nav">
+      <a href="index.html?role=teacher">① 教师开课入口 / 名单导入</a>
+      <a href="teacher.html" class="on">② 教师课堂控制台</a>
+      <button id="logoutBtn" style="margin-left:auto">退出教师身份</button>
+    </div>
+  </header>
+
+  <div id="noRoster" class="box warn hidden">
+    尚未导入学生名单。请返回 <a href="index.html?role=teacher">教师开课入口</a> 导入名单，导入成功后会自动跳转到此页。
+  </div>
+
+  <div class="tabs">
+    <button class="on" data-tab="overview">课堂总览</button>
+    <button data-tab="roster">名单与考勤</button>
+    <button data-tab="interact">发题 / 弹幕 / 点名</button>
+    <button data-tab="stats">统计与脱敏归档</button>
+  </div>
+
+  <!-- 课堂总览 -->
+  <div class="card tabpane" id="tab-overview">
+    <h2>课堂开课信息<span class="h2-tail"><svg><use href="#ic-star"/></svg></span></h2>
+    <p class="sub">把下面的地址发到班级群。学生连接苏大独墅湖校区南区 VPN（或同一 WiFi）后，用浏览器打开，凭名单中的学号+姓名核验进入。</p>
+    <div class="kv candy">
+      <div><div class="k">名单人数</div><div class="v" id="ovRoster">—</div></div>
+      <div><div class="k">已发布题目</div><div class="v" id="ovQuestions">—</div></div>
+      <div><div class="k">累计弹幕</div><div class="v" id="ovDanmaku">—</div></div>
+      <div><div class="k">累计答卷</div><div class="v" id="ovAnswers">—</div></div>
+    </div>
+    <div class="box info" id="lanAddr">读取中…</div>
+    <div class="row">
+      <button id="copyStu" class="primary">复制学生入口地址</button>
+      <button id="refreshOverview">刷新总览</button>
+    </div>
+    <h3>考勤分布</h3>
+    <div id="ovStatus" class="row"></div>
+  </div>
+
+  <!-- 名单与考勤 -->
+  <div class="card tabpane hidden" id="tab-roster">
+    <h2>学生名单与考勤标记<span class="h2-tail pink"><svg><use href="#ic-star"/></svg></span></h2>
+    <p class="sub">考勤状态支持 正常 / 请假 / 缺勤 / 迟到 / 早退 / 其他，附备注；每次修改都追加到 <code>attendance</code> 历史，服务端落盘可审计。</p>
+    <div class="row">
+      <input id="rosterFilter" placeholder="按学号 / 姓名 / 专业筛选" style="max-width:300px">
+      <button id="rosterReload">重新加载名单</button>
+      <button id="exportAttendance">导出考勤 CSV</button>
+      <span class="pill" id="rosterCount">0 人</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <tr><th>学号</th><th>姓名</th><th>专业</th><th>班级</th><th>考勤状态</th><th>备注</th><th>操作</th></tr>
+        <tbody id="rosterBody"></tbody>
+      </table>
+    </div>
+    <div id="rosterMsg"></div>
+  </div>
+
+  <!-- 发题 / 弹幕 / 点名 -->
+  <div class="card tabpane hidden" id="tab-interact">
+    <h2>发布随堂题<span class="h2-tail blue"><svg><use href="#ic-star"/></svg></span></h2>
+    <p class="sub">题干与选项即时写入教师机，学生端 2 秒内同步收到；正确答案仅存服务端，<code>/api/sync</code> 不下发答案索引。</p>
+    <div class="row"><input id="qStem" placeholder="题干，如：需求分析阶段的主要产出是什么？"></div>
+    <div class="row"><input id="qOpt0" placeholder="选项 A"><input id="qOpt1" placeholder="选项 B"></div>
+    <div class="row"><input id="qOpt2" placeholder="选项 C"><input id="qOpt3" placeholder="选项 D"></div>
+    <div class="row">
+      <label style="margin:0">正确答案：
+        <select id="qAns" style="width:90px;display:inline-block"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+      </label>
+      <button id="qPub" class="primary">发布题目</button>
+    </div>
+    <div id="qPubStatus"></div>
+
+    <h2 style="margin-top:22px">弹幕上墙管理</h2>
+    <p class="sub">教师可见全部弹幕；「隐藏」为逻辑删除，记录仍在本地数据文件留痕供审计。</p>
+    <div id="tcDmList"><div class="box info" id="tcDmEmpty" style="text-align:center">暂时没有弹幕，课堂很安静</div></div>
+
+    <h2 style="margin-top:22px">可复现随机点名（公平性机制）</h2>
+    <p class="sub">同一 seed + 同一名单必得同一结果（LCG 伪随机），抽取记录含 seed、人数池与结果，写入 <code>rollcalls</code> 可复核。</p>
+    <div class="row">
+      <input id="rcSeed" placeholder="随机种子，如 20261225" style="max-width:240px">
+      <button id="rcDraw" class="primary">按种子抽点一名</button>
+      <button id="rcRandom">用当前时间作种子</button>
+    </div>
+    <div id="rcResult"></div>
+    <div class="table-scroll" id="rcHistory"></div>
+  </div>
+
+  <!-- 统计与归档 -->
+  <div class="card tabpane hidden" id="tab-stats">
+    <h2>答题统计<span class="h2-tail"><svg><use href="#ic-star"/></svg></span></h2>
+    <p class="sub">按题目统计各选项人数与占比、正确率；无作答时显示空状态而非报错；支持导出 CSV。</p>
+    <div class="row">
+      <select id="statQid" style="max-width:300px"><option value="">选择题目</option></select>
+      <button id="statBtn" class="primary">查看统计</button>
+      <button id="statExport">导出统计 CSV</button>
+    </div>
+    <div id="statBox"></div>
+
+    <h2 style="margin-top:22px">过程化课堂数据脱敏归档</h2>
+    <p class="sub">将名单、考勤、弹幕、题目、答卷、点名结果以文本形式导出为 JSON + MANIFEST(SHA256)，学号掩码为「前2位+****+后4位」，可直接纳入 GitHub 仓库版本化管理。</p>
+    <div class="row"><button id="archiveBtn" class="primary">生成并下载脱敏归档 JSON</button></div>
+    <div id="archiveMsg"></div>
+  </div>
+
+  <footer>
+    <svg class="pet" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-star"/></svg>
+    ClassFlow v2.6.5 · 教师端电脑作服务器 · 名单驱动的多页课堂 · 校园 VPN 直连 · 未触碰线上生产数据
+    <svg class="pet" aria-hidden="true" viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#ic-star"/></svg>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = CF.$, esc = CF.esc;
+  if(!CF.guardTeacher()) return;
+
+  var roster = [], questions = {}, lastStat = null, lastPoll = null;
+  var seenDm = {};
+
+  $('whoPill').textContent = '教师身份已确认';
+  $('lanAddr').innerHTML = '学生入口：<code>' + esc(location.origin + '/') + '</code><br>学生连接苏大独墅湖校区南区 VPN（或同一 WiFi）后打开该地址进入学生核验页，无需安装任何程序。';
+  CF.api('/api/lan', {teacher:false, student:false}).then(function(r){
+    var d = r.data;
+    if(!d || !d.ok || !d.urls || !d.urls.length) return;
+    window.__cfStuUrls = d.urls;
+    $('lanAddr').innerHTML = '学生入口（任选其一，发到班级群）：' + d.urls.map(function(u){
+      return '<div style="margin:4px 0"><code>' + esc(u) + '</code></div>';
+    }).join('') + '<div class="sub" style="margin-top:6px">学生打开后看到的是学生核验页（不含教师界面），凭名单内学号+姓名进入课堂。</div>';
+  }).catch(function(){});
+
+  /* Tab 切换 */
+  [].forEach.call(document.querySelectorAll('.tabs button'), function(b){
+    b.onclick = function(){
+      [].forEach.call(document.querySelectorAll('.tabs button'), function(x){ x.classList.remove('on'); });
+      [].forEach.call(document.querySelectorAll('.tabpane'), function(x){ x.classList.add('hidden'); });
+      b.classList.add('on');
+      $('tab-' + b.getAttribute('data-tab')).classList.remove('hidden');
+      if(b.getAttribute('data-tab')==='roster') loadRoster();
+      if(b.getAttribute('data-tab')==='overview') loadOverview();
+    };
+  });
+
+  $('logoutBtn').onclick = function(){ CF.clearTokens(); location.replace('index.html'); };
+  $('copyStu').onclick = function(){
+    var t = (window.__cfStuUrls && window.__cfStuUrls[0]) || (location.origin + '/');
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ CF.toast('已复制学生入口地址'); });
+    else CF.toast('请手动复制：' + t);
+  };
+  $('refreshOverview').onclick = function(){ loadOverview(); loadRoster(); CF.toast('总览已刷新'); };
+
+  /* 名单与总览 */
+  function loadRoster(){
+    return CF.api('/api/roster').then(function(res){
+      var d = res.data;
+      if(!d.ok){ if(res.status===401){ CF.clearTokens(); location.replace('index.html'); } return; }
+      roster = d.roster;
+      $('rosterCount').textContent = roster.length + ' 人';
+      $('noRoster').classList.add('hidden');
+      renderRoster();
+      renderStatus(d.byStatus);
+    });
+  }
+  function renderRoster(){
+    var kw = ($('rosterFilter').value || '').trim().toLowerCase();
+    var html = '';
+    roster.forEach(function(r, i){
+      if(kw && (r.sid + r.name + r.major + r.className).toLowerCase().indexOf(kw) < 0) return;
+      html += '<tr data-i="' + i + '"><td>' + esc(r.sid) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.major) + '</td><td>' + esc(r.className) + '</td>'
+        + '<td><select class="att-status" style="min-width:96px">' + ['正常','请假','缺勤','迟到','早退','其他'].map(function(s){
+            return '<option' + (s===r.status?' selected':'') + '>' + s + '</option>';
+          }).join('') + '</select></td>'
+        + '<td><input class="att-remark" value="' + esc(r.remark || '') + '" maxlength="120" style="min-width:120px"></td>'
+        + '<td><button class="att-save" data-sid="' + esc(r.sid) + '">保存</button></td></tr>';
+    });
+    $('rosterBody').innerHTML = html || '<tr><td colspan="7">无匹配记录</td></tr>';
+    [].forEach.call($('rosterBody').querySelectorAll('.att-save'), function(btn){
+      btn.onclick = function(){
+        var tr = btn.closest('tr'), i = parseInt(tr.getAttribute('data-i'), 10);
+        var r = roster[i];
+        CF.api('/api/attendance', {method:'POST', body:{
+          sid: btn.getAttribute('data-sid'),
+          status: tr.querySelector('.att-status').value,
+          remark: tr.querySelector('.att-remark').value
+        }}).then(function(res){
+          var d = res.data;
+          $('rosterMsg').innerHTML = d.ok
+            ? '<div class="box ok">已保存 ' + esc(r.name) + ' 的考勤：' + esc(d.status) + (d.remark ? '（' + esc(d.remark) + '）' : '') + '</div>'
+            : '<div class="box bad">' + esc(d.error || '保存失败') + '</div>';
+          if(d.ok) loadRoster();
+        });
+      };
+    });
+  }
+  function renderStatus(byStatus){
+    var html = '';
+    ['正常','请假','缺勤','迟到','早退','其他'].forEach(function(s){
+      html += '<span class="pill ' + (s==='正常'?'ok':(s==='缺勤'?'bad':'warn')) + '">' + s + ' ' + (byStatus[s]||0) + ' 人</span>';
+    });
+    $('ovStatus').innerHTML = html;
+  }
+  function loadOverview(){
+    return CF.api('/api/config', {teacher:false, student:false}).then(function(res){
+      var d = res.data;
+      $('ovRoster').textContent = d.rosterCount + ' 人';
+      if(!d.rosterReady) $('noRoster').classList.remove('hidden');
+      return CF.api('/api/roster').then(function(r){
+        if(!r.data.ok) return;
+        renderStatus(r.data.byStatus);
+      });
+    });
+  }
+  $('rosterFilter').oninput = renderRoster;
+  $('rosterReload').onclick = loadRoster;
+  $('exportAttendance').onclick = function(){
+    var lines = ['学号,姓名,专业,班级,考勤状态,备注'];
+    roster.forEach(function(r){ lines.push([r.sid,r.name,r.major,r.className,r.status,r.remark||''].map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(',')); });
+    CF.download('考勤表.csv', '\ufeff' + lines.join('\n'), 'text/csv;charset=utf-8');
+  };
+
+  /* 发题 */
+  $('qPub').onclick = function(){
+    var stem = $('qStem').value.trim();
+    var opts = [$('qOpt0').value.trim(),$('qOpt1').value.trim(),$('qOpt2').value.trim(),$('qOpt3').value.trim()].filter(Boolean);
+    if(!stem || opts.length < 2){ $('qPubStatus').innerHTML = '<div class="box warn">请填写题干和至少两个选项。</div>'; return; }
+    CF.api('/api/question', {method:'POST', body:{stem:stem, options:opts, answerIndex:parseInt($('qAns').value,10)}}).then(function(res){
+      var d = res.data;
+      if(d.ok){
+        $('qPubStatus').innerHTML = '<div class="box ok">题目 #' + d.id + ' 已发布，学生端 2 秒内可见。</div>';
+        ['qStem','qOpt0','qOpt1','qOpt2','qOpt3'].forEach(function(id){ $(id).value=''; });
+        lastPoll.refresh();
+      }else $('qPubStatus').innerHTML = '<div class="box bad">' + esc(d.error || '发布失败') + '</div>';
+    });
+  };
+
+  /* 随机点名 */
+  $('rcRandom').onclick = function(){ $('rcSeed').value = String(Date.now()); $('rcDraw').click(); };
+  $('rcDraw').onclick = function(){
+    var seed = $('rcSeed').value.trim() || String(Date.now());
+    CF.api('/api/rollcall', {method:'POST', body:{seed:seed}}).then(function(res){
+      var d = res.data;
+      if(!d.ok){ $('rcResult').innerHTML = '<div class="box bad">' + esc(d.error || '抽取失败') + '</div>'; return; }
+      $('rcResult').innerHTML = '<div class="box ok"><b>抽中：' + esc(d.pick.name) + '</b>（学号 ' + esc(d.pick.sid) + '）· 种子 <code>' + esc(d.pick.seed) + '</code> · 从 ' + d.pick.poolSize + ' 人中抽取。用相同种子再抽必得同一结果。</div>';
+      lastPoll.refresh();
+    });
+  };
+
+  /* 统计与归档 */
+  $('statBtn').onclick = function(){
+    var qid = $('statQid').value;
+    if(!qid){ $('statBox').innerHTML = '<div class="box warn">请先选择题目。</div>'; return; }
+    CF.api('/api/stats?questionId=' + encodeURIComponent(qid)).then(function(res){
+      var d = res.data;
+      if(!d.ok){ $('statBox').innerHTML = '<div class="box bad">' + esc(d.error || '统计失败') + '</div>'; return; }
+      lastStat = d;
+      if(d.empty){ $('statBox').innerHTML = '<div class="box warn">本题暂无作答（空状态，非 0%）。</div>'; return; }
+      var html = '<p class="sub">' + esc(d.stem) + ' · 共 ' + d.total + ' 份作答 · 正确率 <b class="stat">' + d.correctRate + '%</b></p><div class="table-scroll"><table><tr><th>选项</th><th>人数</th><th>占比</th></tr>';
+      d.options.forEach(function(o,i){
+        html += '<tr><td>' + 'ABCD'[i] + '. ' + esc(o) + (i===d.answerIndex?' ✓':'') + '</td><td>' + d.counts[i] + '</td><td><span class="bar"><i class="' + (i===d.answerIndex?'right':'') + '" style="width:' + d.pct[i] + '%"></i></span> ' + d.pct[i] + '%</td></tr>';
+      });
+      html += '</table></div><h3>作答明细（学号脱敏）</h3><div class="table-scroll"><table><tr><th>学号</th><th>姓名</th><th>选项</th></tr>'
+        + d.details.map(function(x){ return '<tr><td>' + esc(x.sid) + '</td><td>' + esc(x.name) + '</td><td>' + 'ABCD'[x.choice] + '</td></tr>'; }).join('') + '</table></div>';
+      $('statBox').innerHTML = html;
+    });
+  };
+  $('statExport').onclick = function(){
+    if(!lastStat || lastStat.empty){ CF.toast('请先查看有作答的题目统计'); return; }
+    var lines = ['题号,选项,人数,占比,正确答案,正确率'];
+    lastStat.options.forEach(function(o,i){
+      lines.push([lastStat.questionId,'ABCD'[i],lastStat.counts[i],lastStat.pct[i]+'%',(i===lastStat.answerIndex?'是':'否'),lastStat.correctRate+'%'].join(','));
+    });
+    CF.download('stats-q' + lastStat.questionId + '.csv', '\ufeff' + lines.join('\n'), 'text/csv;charset=utf-8');
+  };
+  $('archiveBtn').onclick = function(){
+    CF.api('/api/archive').then(function(res){
+      var d = res.data;
+      if(!d.ok){ $('archiveMsg').innerHTML = '<div class="box bad">' + esc(d.error || '归档失败') + '</div>'; return; }
+      var stamp = new Date().toISOString().slice(0,10).replace(/-/g,'');
+      CF.download('classroom-archive-' + stamp + '.json', JSON.stringify({manifest:d.manifest, data:d.data}, null, 2), 'application/json;charset=utf-8');
+      $('archiveMsg').innerHTML = '<div class="box ok">已生成脱敏归档：名单 ' + d.manifest.rosterCount + ' 条 / 弹幕 ' + d.manifest.danmakuCount + ' 条 / 题目 ' + d.manifest.questionCount + ' 题 / 答卷 ' + d.manifest.answerCount + ' 份 / 点名 ' + d.manifest.rollcallCount + ' 次；SHA256 <code>' + esc(d.manifest.payloadSha256.slice(0,16)) + '…</code>；完整学号 0 落盘。</div>';
+    });
+  };
+
+  /* 启动轮询：同步弹幕、题目下拉、点名历史（增量累加统计，避免 2 秒后被空增量清零） */
+  var dmCount = 0, seenAns = {}, qMax = 0;
+  function refreshCounts(){
+    $('ovDanmaku').textContent = dmCount;
+    $('ovQuestions').textContent = qMax;
+    $('ovAnswers').textContent = Object.keys(seenAns).length;
+  }
+  lastPoll = CF.startPoll(function(d){
+    d.danmaku.forEach(function(m){
+      if(seenDm[m.seq]) return; seenDm[m.seq] = true;
+      dmCount++;
+      var empty = $('tcDmEmpty'); if(empty) empty.remove();
+      var el = document.createElement('div'); el.className = 'dm';
+      el.innerHTML = '<span class="sid">#' + m.seq + '</span><span class="n">' + esc(m.name) + '</span><span class="t">' + esc(m.content) + '</span>'
+        + '<button data-hide="' + m.id + '" style="padding:3px 9px;font-size:12px;min-height:30px">隐藏</button>';
+      var box = $('tcDmList'); box.insertBefore(el, box.firstChild);
+      el.querySelector('[data-hide]').onclick = function(){
+        CF.api('/api/danmaku/hide', {method:'POST', body:{id:parseInt(this.getAttribute('data-hide'),10)}}).then(function(r){ if(r.data.ok) el.remove(); });
+      };
+    });
+    d.questions.forEach(function(q){
+      questions[q.id] = q;
+      if(q.id > qMax) qMax = q.id;
+      var sel = $('statQid');
+      if(![].some.call(sel.options, function(o){ return String(o.value)===String(q.id); })){
+        var op = document.createElement('option'); op.value = q.id; op.textContent = '#' + q.id + ' ' + q.stem.slice(0,30);
+        sel.appendChild(op);
+      }
+    });
+    d.answers.forEach(function(a){
+      var k = (a.seq != null ? 's' + a.seq : (a.id != null ? 'i' + a.id : a.sid + '#' + a.questionId));
+      seenAns[k] = true;
+    });
+    refreshCounts();
+    if(d.rollcalls.length){
+      var html = '<table><tr><th>序号</th><th>种子</th><th>抽中学生</th><th>学号</th><th>抽取池</th></tr>';
+      d.rollcalls.forEach(function(r){
+        html += '<tr><td>#' + r.id + '</td><td><code>' + esc(r.seed) + '</code></td><td>' + esc(r.name) + '</td><td>' + esc(r.sid) + '</td><td>' + r.poolSize + ' 人</td></tr>';
+      });
+      $('rcHistory').innerHTML = html + '</table>';
+    }
+  });
+
+  loadOverview();
+  loadRoster();
+})();
+</script>
+</body>
+</html>

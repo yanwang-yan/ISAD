@@ -1,0 +1,690 @@
+{
+  "room": "ISAD-2026",
+  "teacherHash": "95fe8d318da4ca22774265ecedb803855a56b26b55ec900190dcbacd2edfb6ed",
+  "teacherCodeCustom": false,
+  "teacherCodeSetAt": null,
+  "seq": 2,
+  "roster": [
+    {
+      "sid": "9900000001",
+      "name": "甲1",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000002",
+      "name": "乙2",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000003",
+      "name": "丙3",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000004",
+      "name": "丁4",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000005",
+      "name": "戊5",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000006",
+      "name": "己6",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000007",
+      "name": "庚7",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000008",
+      "name": "辛8",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000009",
+      "name": "壬9",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000010",
+      "name": "癸10",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000011",
+      "name": "甲11",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000012",
+      "name": "乙12",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000013",
+      "name": "丙13",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000014",
+      "name": "丁14",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000015",
+      "name": "戊15",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000016",
+      "name": "己16",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000017",
+      "name": "庚17",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000018",
+      "name": "辛18",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000019",
+      "name": "壬19",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000020",
+      "name": "癸20",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000021",
+      "name": "甲21",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000022",
+      "name": "乙22",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000023",
+      "name": "丙23",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000024",
+      "name": "丁24",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000025",
+      "name": "戊25",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000026",
+      "name": "己26",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000027",
+      "name": "庚27",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000028",
+      "name": "辛28",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000029",
+      "name": "壬29",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000030",
+      "name": "癸30",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000031",
+      "name": "甲31",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000032",
+      "name": "乙32",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000033",
+      "name": "丙33",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000034",
+      "name": "丁34",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000035",
+      "name": "戊35",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000036",
+      "name": "己36",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000037",
+      "name": "庚37",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000038",
+      "name": "辛38",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000039",
+      "name": "壬39",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000040",
+      "name": "癸40",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000041",
+      "name": "甲41",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000042",
+      "name": "乙42",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000043",
+      "name": "丙43",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000044",
+      "name": "丁44",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000045",
+      "name": "戊45",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000046",
+      "name": "己46",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000047",
+      "name": "庚47",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000048",
+      "name": "辛48",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000049",
+      "name": "壬49",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000050",
+      "name": "癸50",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000051",
+      "name": "甲51",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000052",
+      "name": "乙52",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000053",
+      "name": "丙53",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000054",
+      "name": "丁54",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000055",
+      "name": "戊55",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000056",
+      "name": "己56",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000057",
+      "name": "庚57",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000058",
+      "name": "辛58",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000059",
+      "name": "壬59",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000060",
+      "name": "癸60",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000061",
+      "name": "甲61",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000062",
+      "name": "乙62",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000063",
+      "name": "丙63",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000064",
+      "name": "丁64",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000065",
+      "name": "戊65",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000066",
+      "name": "己66",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000067",
+      "name": "庚67",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000068",
+      "name": "辛68",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000069",
+      "name": "壬69",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000070",
+      "name": "癸70",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000071",
+      "name": "甲71",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000072",
+      "name": "乙72",
+      "major": "信息资源管理",
+      "majorDefaulted": false,
+      "className": "信管1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000073",
+      "name": "丙73",
+      "major": "图书馆学",
+      "majorDefaulted": false,
+      "className": "图情1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000074",
+      "name": "丁74",
+      "major": "档案学",
+      "majorDefaulted": false,
+      "className": "档案1班",
+      "status": "正常",
+      "remark": ""
+    },
+    {
+      "sid": "9900000075",
+      "name": "戊75",
+      "major": "数据科学与大数据技术",
+      "majorDefaulted": false,
+      "className": "信管2班",
+      "status": "正常",
+      "remark": ""
+    }
+  ],
+  "rosterImportedAt": 1798195326901,
+  "attendance": [],
+  "rollcalls": [],
+  "danmaku": [],
+  "questions": [],
+  "answers": []
+}

@@ -1,0 +1,65 @@
+=== ClassFlow v2.2 局域网服务器冒烟测试 ===
+  PASS  TC-L1 静态资源可访问 /  [HTTP 200]
+  PASS  TC-L2 静态资源可访问 /teacher.html  [HTTP 200]
+  PASS  TC-L3 静态资源可访问 /student.html  [HTTP 200]
+  PASS  TC-L4 静态资源可访问 /assets/common.js  [HTTP 200]
+  PASS  TC-L5 静态资源可访问 /assets/common.css  [HTTP 200]
+  PASS  TC-L6 课堂配置可读且名单初始为空
+  PASS  TC-L7 错误课堂码被拒绝
+  PASS  TC-L8 正确课堂码通过（SHA-256 校验）并发令牌
+  PASS  TC-L9 无教师令牌预览名单被拒
+  PASS  TC-L10 名单预览成功/跳过汇总正确  [{"成功":3,"跳过":3}]
+  PASS  TC-L11 异常行给出行号与原因
+  PASS  TC-L12 空专业自动填未填写
+  PASS  TC-L13 空名单导入被拒（400）
+  PASS  TC-L14 名单确认导入成功
+  PASS  TC-L15 导入后名单状态更新
+  PASS  TC-L16 不在名单的学号被拒绝进入
+  PASS  TC-L17 学号对但姓名不符被拒绝进入
+  PASS  TC-L18 名单内正确学号+姓名进入课堂并签发令牌
+  PASS  TC-L19 无学生令牌查身份被拒
+  PASS  TC-L20 学生令牌可查本人名单身份
+  PASS  TC-L21 无学生令牌发弹幕被拒
+  PASS  TC-L22 弹幕署名由服务端令牌绑定（忽略伪造 name）
+  PASS  TC-L23 教师发布题目成功
+  PASS  TC-L24 增量同步返回题目与弹幕
+  PASS  TC-L25 同步接口不泄露正确答案（DEF-V2-02 回归）
+  PASS  TC-L26 游标去重：同 seq 不再重复下发
+  PASS  TC-L27 无学生令牌交答案被拒
+  PASS  TC-L28 学生提交答案成功
+  PASS  TC-L29 同一学号重复作答被拒（409）
+  PASS  TC-L30 统计正确率与占比正确
+  PASS  TC-L31 教师隐藏弹幕成功
+  PASS  TC-L32 隐藏弹幕不再上墙
+  PASS  TC-L33 教师标记考勤成功
+  PASS  TC-L34 学生端可见本人考勤状态
+  PASS  TC-L35 随机点名按种子抽取成功
+  PASS  TC-L36 相同种子点名结果可复现（公平性）  [seed=20261225]
+  PASS  TC-L37 归档含 MANIFEST 与全量数据
+  PASS  TC-L38 归档不含完整学号（脱敏核验）
+  PASS  TC-L39 归档含掩码学号
+  PASS  TC-L40 过程数据落盘本地 JSON 且隐藏记录留痕
+  PASS  TC-L56 /api/lan 返回端口、IP 与 index.html 地址
+  PASS  TC-L57 教师机本机免码直达签发教师令牌
+  PASS  TC-L58 本机直达令牌可用于教师接口
+  PASS  TC-L60 一键启动脚本与内置运行时存在
+  PASS  TC-L61 入口页按访问来源分流（本机→教师视图 / 内网→学生视图），学生页不再暴露教师入口
+  PASS  TC-L41 初始课堂码状态为默认演示码
+  PASS  TC-L42 过短课堂码被拒绝（400）
+  PASS  TC-L43 两次输入不一致被拒绝（400）
+  PASS  TC-L44 教师本机创建专属课堂码并获令牌
+  PASS  TC-L45 创建后配置标记为自定义课堂码
+  PASS  TC-L46 旧默认课堂码立即失效
+  PASS  TC-L47 新课堂码验证通过
+  PASS  TC-L48 重置课堂码须验证当前码（缺省被拒 401）
+  PASS  TC-L49 凭当前码重置成功
+  PASS  TC-L50 数据文件仅存 SHA-256 哈希，不含课堂码明文
+  PASS  TC-L51 创建课堂码签发的令牌可用于教师接口
+  PASS  TC-L59 设置专属课堂码后本机免码直达关闭（401）
+  PASS  TC-L52 同学号再次核验签发新令牌并作废旧令牌
+  PASS  TC-L53 旧设备令牌立即失效（401）
+  PASS  TC-L54 新设备可正常发弹幕
+  PASS  TC-L55 5 秒内连续发弹幕被限流（429）
+
+=== 汇总：61 PASS / 0 FAIL ===
+测试临时数据已清理（正式 data/classroom.json 未触碰）

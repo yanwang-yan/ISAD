@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassFlow 局域网课堂 · 学生课堂</title>
+<link rel="stylesheet" href="assets/common.css">
+</head>
+<body>
+<!-- 手绘小动物 SVG 精灵：全站零外部依赖 -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="pet-bunny" viewBox="0 0 64 64">
+      <ellipse cx="25" cy="17" rx="4.6" ry="12" transform="rotate(-11 25 17)" fill="currentColor"/>
+      <ellipse cx="37.5" cy="15.5" rx="4.6" ry="12" transform="rotate(9 37.5 15.5)" fill="currentColor"/>
+      <circle cx="31" cy="37" r="9.8" fill="currentColor"/>
+      <ellipse cx="31" cy="51" rx="12.5" ry="11" fill="currentColor"/>
+      <circle cx="45.5" cy="48" r="4.8" fill="currentColor"/>
+    </symbol>
+    <symbol id="pet-cat-sleep" viewBox="0 0 64 64">
+      <ellipse cx="33" cy="41" rx="19" ry="12" fill="currentColor"/>
+      <circle cx="20" cy="33.5" r="8.6" fill="currentColor"/>
+      <path d="M13.4 29l-1.6-7.4 6.2 3.6zM21 25.6l2.6-6.8 3.6 6.2z" fill="currentColor"/>
+      <path d="M49 42.5c4.8 1.8 7-2 4.8-6.8" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="ic-branch" viewBox="0 0 140 48">
+      <path d="M6 40C34 36 62 30 88 20c12-4.5 24-7.5 44-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M30 37c-3-9 1-16 9-19 0 9-3 15-9 19zM56 31c-1-9 4-15 12-17 1 8-4 14-12 17zM82 22c0-8 6-13 14-13-1 7-6 12-14 13z" fill="currentColor" opacity=".48"/>
+      <path d="M58 35c5-5 11-6 17-4-4 4-10 6-17 4zM92 26c5-4 11-4 16-2-4 3-10 4-16 2z" fill="currentColor" opacity=".32"/>
+    </symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24">
+      <path d="M12 2c.6 5.4 2.6 7.4 8 8-5.4.6-7.4 2.6-8 8-.6-5.4-2.6-7.4-8-8 5.4-.6 7.4-2.6 8-8z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="wrap">
+  <header class="top">
+    <div class="top-main">
+      <div class="brand-badge" aria-hidden="true">
+        <svg class="pet" viewBox="0 0 64 64"><use href="#pet-bunny"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="eyebrow">CLASSFLOW · STUDENT</div>
+        <h1>ClassFlow 局域网课堂 · 学生课堂</h1>
+        <div class="meta">
+          <span id="connPill" class="pill">连接中…</span>
+          <span id="mePill" class="pill ok">身份核验中…</span>
+          <span>苏大独墅湖南区 VPN / 同一 WiFi · 浏览器即客户端</span>
+        </div>
+      </div>
+      <svg class="deco deco-branch" aria-hidden="true"><use href="#ic-branch"/></svg>
+      <svg class="deco deco-star1" aria-hidden="true"><use href="#ic-star"/></svg>
+      <svg class="deco deco-star2" aria-hidden="true"><use href="#ic-star"/></svg>
+      <svg class="deco deco-star3" aria-hidden="true"><use href="#ic-star"/></svg>
+    </div>
+    <div class="nav">
+      <a href="student.html" class="on">学生课堂</a>
+      <button id="logoutBtn" style="margin-left:auto">退出课堂</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>我的课堂身份（由教师名单核验签发）<span class="h2-tail pink"><svg><use href="#ic-star"/></svg></span></h2>
+    <div class="kv candy" id="meBox">
+      <div><div class="k">学号</div><div class="v" id="meSid">—</div></div>
+      <div><div class="k">姓名</div><div class="v" id="meName">—</div></div>
+      <div><div class="k">专业</div><div class="v" id="meMajor">—</div></div>
+      <div><div class="k">班级</div><div class="v" id="meClass">—</div></div>
+      <div><div class="k">我的考勤</div><div class="v" id="meStatus">—</div></div>
+    </div>
+    <p class="sub" style="margin-bottom:0">本页不提供修改昵称入口：弹幕署名与答卷归属均由服务端按名单学号绑定，保障课堂考核公平可追溯。</p>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="card">
+        <h2>随堂题目<span class="h2-tail blue"><svg><use href="#ic-star"/></svg></span></h2>
+        <p class="sub">教师发布后 2 秒内自动出现；每题仅可提交一次，提交后不可修改。</p>
+        <div id="questionBox">
+          <div class="box info" id="qEmpty" style="text-align:center">
+            <div class="wait-pet">
+              <svg class="pet" viewBox="0 0 64 64" aria-hidden="true"><use href="#pet-cat-sleep"/></svg>
+              <div class="ztxt"><b>z</b> <b>z</b> <b>Z</b></div>
+            </div>
+            静候老师发布题目…（每 2 秒自动同步）
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>课堂弹幕<span class="h2-tail"><svg><use href="#ic-star"/></svg></span></h2>
+        <p class="sub">以名单身份发言；教师可隐藏不当弹幕，隐藏后不再上墙但保留审计记录。</p>
+        <div class="row">
+          <input id="dmText" placeholder="写下你的想法…（回车发送）" maxlength="200">
+          <button id="dmSend" class="primary">发送</button>
+        </div>
+        <div id="dmList"><div class="sub">还没有弹幕，来说第一句吧</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <svg class="pet" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-star"/></svg>
+    ClassFlow v2.6.5 · 名单核验进入 · 服务端学号绑定 · 校园 VPN 直连 · 未触碰线上生产数据
+    <svg class="pet" aria-hidden="true" viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#ic-star"/></svg>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = CF.$, esc = CF.esc;
+  if(!CF.guardStudent()) return;
+
+  var shownQ = {}, seenDm = {};
+  $('logoutBtn').onclick = function(){ CF.clearTokens(); location.replace('index.html'); };
+
+  /* 从服务端读取本人身份与考勤，不信任前端缓存 */
+  CF.api('/api/student/me', {teacher:false}).then(function(res){
+    var d = res.data;
+    if(!d.ok){ CF.clearTokens(); location.replace('index.html'); return; }
+    var me = d.me;
+    $('meSid').textContent = me.sid;
+    $('meName').textContent = me.name;
+    $('meMajor').textContent = me.major;
+    $('meClass').textContent = me.className;
+    $('meStatus').innerHTML = '<span class="pill ' + (me.status==='正常'?'ok':'warn') + '">' + esc(me.status) + '</span>';
+    $('mePill').textContent = esc(me.name) + ' · ' + esc(me.sid);
+  });
+
+  function renderQuestion(q){
+    if(shownQ[q.id]) return;
+    shownQ[q.id] = true;
+    var key = 'cf_v2_answered_' + q.id + '_' + CF.token('student');
+    var answered = localStorage.getItem(key) === '1';
+    var picked = localStorage.getItem(key + '_c');
+    var html = '<div class="qcard"><b>#' + q.id + ' ' + esc(q.stem) + '</b><div style="margin-top:10px">';
+    q.options.forEach(function(o,i){
+      html += '<button class="opt' + (answered && picked===String(i) ? ' picked' : '') + '" data-q="' + q.id + '" data-ch="' + i + '"' + (answered?' disabled':'') + '>' + 'ABCD'[i] + '. ' + esc(o) + '</button>';
+    });
+    html += '</div><div style="margin-top:8px"><span class="pill ' + (answered?'ok':'warn') + '">' + (answered?'已提交答案，等待下一题':'请选择一项提交（不可重复作答）') + '</span></div></div>';
+    var box = $('questionBox');
+    var empty = $('qEmpty'); if(empty) empty.remove();
+    box.insertAdjacentHTML('afterbegin', html);
+    [].forEach.call(box.querySelectorAll('[data-ch]:not(:disabled)'), function(btn){
+      btn.onclick = function(){
+        var qid = parseInt(btn.getAttribute('data-q'),10), ch = parseInt(btn.getAttribute('data-ch'),10);
+        CF.api('/api/answer', {method:'POST', body:{questionId:qid, choice:ch}, teacher:false}).then(function(res){
+          var d = res.data;
+          if(d.ok){ localStorage.setItem(key,'1'); localStorage.setItem(key+'_c',String(ch)); renderQuestionLocal(ch); CF.toast('答案已提交'); }
+          else CF.toast(d.error || '提交失败');
+        });
+      };
+    });
+    function renderQuestionLocal(chosen){
+      var answers = box.querySelectorAll('[data-q="' + q.id + '"][data-ch]');
+      [].forEach.call(answers, function(b){ b.disabled = true; if(parseInt(b.getAttribute('data-ch'),10)===chosen) b.classList.add('picked'); });
+      var tip = box.querySelector('.pill'); if(tip){ tip.className='pill ok'; tip.textContent='已提交答案，等待下一题'; }
+    }
+  }
+
+  /* 弹幕发送 */
+  $('dmSend').onclick = function(){
+    var text = $('dmText').value.trim();
+    if(!text){ CF.toast('请输入弹幕内容'); return; }
+    CF.api('/api/danmaku', {method:'POST', body:{content:text}, teacher:false}).then(function(res){
+      var d = res.data;
+      if(d.ok){ $('dmText').value=''; poll.refresh(); }
+      else CF.toast(d.error || '发送失败');
+    });
+  };
+  $('dmText').onkeydown = function(e){ if(e.key==='Enter') $('dmSend').click(); };
+
+  /* 2 秒增量同步 + seq 去重 */
+  var poll = CF.startPoll(function(d){
+    d.questions.forEach(renderQuestion);
+    if(d.attendance.length){
+      var last = d.attendance[d.attendance.length-1];
+      if(CF.$('meStatus')) $('meStatus').innerHTML = '<span class="pill ok">考勤已更新</span>';
+    }
+    if(d.rollcalls.length){
+      var rc = d.rollcalls[d.rollcalls.length-1];
+      CF.$('mePill').title = '最近点名种子：' + rc.seed;
+    }
+    d.danmaku.forEach(function(m){
+      if(seenDm[m.seq]) return; seenDm[m.seq] = true;
+      var list = $('dmList');
+      if(list.querySelector('.sub')) list.innerHTML = '';
+      var el = document.createElement('div'); el.className = 'dm';
+      el.innerHTML = '<span class="sid">#' + m.seq + '</span><span class="n">' + esc(m.name) + '</span><span class="t">' + esc(m.content) + '</span>';
+      list.insertBefore(el, list.firstChild);
+    });
+  });
+})();
+</script>
+</body>
+</html>
