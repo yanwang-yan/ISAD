@@ -1,12 +1,23 @@
 'use strict';
 /*
- * ClassFlow 局域网课堂服务器 v2.6.5（教师机作服务器的局域网 VPN 方案，唯一交付版本）
+ * ClassFlow 局域网课堂服务器 v2.7.0（教师机作服务器的局域网 VPN 方案，唯一交付版本）
  * ------------------------------------------------------------------
  * 老师课上讲的核心：把教师端电脑模拟成一台服务器；实际课堂依托
  * 苏州大学独墅湖校区南区 VPN（学生连上 VPN 后与教师机同网段，也可同一 WiFi），
  * 学生用浏览器打开一个局域网地址（http://<教师机IP>:<端口>），即可收题 / 发弹幕 / 交答案。
  * 零新增客户端程序：浏览器即唯一客户端，不需要公网服务器或第三方云服务。
  * 解决的不是"页面从哪来"（GitHub 静态站已解决），而是"互动数据怎么实时通信"。
+ *
+ * v2.7 新增：课堂签到 / 签退（教师发起 → 学生端弹出按钮 → 学生自助签到）
+ *   - POST /api/signin/open（教师）：发起「签到」或「签退」场次，同一时刻仅保留一个进行中场次，
+ *     新场次开启时自动结束仍处于 open 的旧场次（closedPrevious 回传）；
+ *   - POST /api/signin/check（学生令牌）：对当前进行中场次签到/签退，同一学号同一场次幂等；
+ *     场次已结束返回 409；「签到」时若该生考勤原为「缺勤」则自动更正为「正常」并追加考勤历史
+ *     （请假 / 迟到 / 早退等教师标记不被覆盖）；
+ *   - POST /api/signin/close（教师）：结束当前（或指定）场次；
+ *   - GET /api/signin/list（教师）：历史场次与已签明细；
+ *   - GET /api/sync 增加 openSignin / lastSignin：教师令牌可见已签名单 signed[]，
+ *     学生令牌只返回本人 meSigned / meAt 与已签人数 count（不向学生泄露同学名单）。
  *
  * v2.2 新增：教师自助创建 / 重置课堂码（POST /api/teacher/code）
  *   - 仅允许教师机本机（loopback 127.0.0.1 / ::1）调用，VPN 内学生无权设置；
@@ -60,6 +71,7 @@ const TEACHER_SALT = 'cf-teacher-v2-salt';
 const DEFAULT_TEACHER_HASH = '95fe8d318da4ca22774265ecedb803855a56b26b55ec900190dcbacd2edfb6ed';
 const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 教师/学生令牌 2 小时有效
 const ATTENDANCE_STATUS = ['正常', '请假', '缺勤', '迟到', '早退', '其他'];
+const SIGNIN_KINDS = ['签到', '签退'];
 const SID_RE = /^\d{8,12}$/;
 
 function sha256(s) { return crypto.createHash('sha256').update(String(s)).digest('hex'); }
@@ -90,6 +102,8 @@ function emptyState() {
     roster: [],
     rosterImportedAt: null,
     attendance: [],
+    signins: [],
+    signinRecords: [],
     rollcalls: [],
     danmaku: [],
     questions: [],
@@ -461,6 +475,89 @@ function api(req, res, url) {
     }).catch(function (e) { return send(res, 400, { ok: false, error: e.message }); });
   }
 
+  // 教师发起签到 / 签退：同一时刻仅保留一个进行中的场次，旧场次自动结束
+  if (p === '/api/signin/open' && req.method === 'POST') {
+    return readBody(req).then(function (b) {
+      if (!requireTeacher(req, b)) return send(res, 401, { ok: false, error: '教师身份未确认' });
+      const kind = trim(b.kind);
+      if (SIGNIN_KINDS.indexOf(kind) < 0) return send(res, 400, { ok: false, error: '仅支持发起「签到」或「签退」' });
+      if (!state.roster.length) return send(res, 400, { ok: false, error: '请先导入学生名单，再发起签到' });
+      const now = Date.now();
+      const closedPrevious = [];
+      state.signins.forEach(function (s) {
+        if (s.status === 'open') { s.status = 'closed'; s.closedAt = now; closedPrevious.push(s.id); }
+      });
+      const row = { id: newId(state.signins), seq: nextSeq(), kind: kind, status: 'open', openedAt: now, closedAt: null };
+      state.signins.push(row); saveState();
+      return send(res, 200, { ok: true, signin: row, closedPrevious: closedPrevious });
+    }).catch(function (e) { return send(res, 400, { ok: false, error: e.message }); });
+  }
+
+  // 教师结束当前（或指定）签到 / 签退场次
+  if (p === '/api/signin/close' && req.method === 'POST') {
+    return readBody(req).then(function (b) {
+      if (!requireTeacher(req, b)) return send(res, 401, { ok: false, error: '教师身份未确认' });
+      const id = parseInt(b.id, 10);
+      const row = id ? state.signins.filter(function (s) { return s.id === id; })[0]
+        : state.signins.filter(function (s) { return s.status === 'open'; }).slice(-1)[0];
+      if (!row) return send(res, 404, { ok: false, error: '当前没有进行中的签到 / 签退' });
+      if (row.status !== 'open') return send(res, 200, { ok: true, already: true, signin: row });
+      row.status = 'closed'; row.closedAt = Date.now(); saveState();
+      return send(res, 200, { ok: true, signin: row });
+    }).catch(function (e) { return send(res, 400, { ok: false, error: e.message }); });
+  }
+
+  // 学生自助签到 / 签退：只认服务端令牌绑定的学号，只能对当前进行中的场次操作
+  if (p === '/api/signin/check' && req.method === 'POST') {
+    return readBody(req).then(function (b) {
+      const sess = requireStudent(req, b);
+      if (!sess) return send(res, 401, { ok: false, error: '请先凭学号姓名进入课堂' });
+      const id = parseInt(b.signinId, 10);
+      const s = state.signins.filter(function (x) { return x.id === id; })[0];
+      if (!s) return send(res, 404, { ok: false, error: '签到场次不存在' });
+      if (s.status !== 'open') return send(res, 409, { ok: false, error: '本次' + s.kind + '已结束，未能记录' });
+      const dup = state.signinRecords.filter(function (r) { return r.signinId === s.id && r.sid === sess.sid; })[0];
+      if (dup) return send(res, 200, { ok: true, already: true, at: dup.at, kind: s.kind, signinId: s.id });
+      const at = Date.now();
+      const rec = {
+        id: newId(state.signinRecords), seq: nextSeq(), signinId: s.id, kind: s.kind,
+        sid: sess.sid, name: sess.name, at: at
+      };
+      state.signinRecords.push(rec);
+      // 签到成功后：仅当考勤原为「缺勤」时自动更正为「正常」并写入考勤历史（不覆盖请假/迟到/早退等教师标记）
+      let statusChanged = false;
+      if (s.kind === '签到') {
+        const row = state.roster.filter(function (r) { return r.sid === sess.sid; })[0];
+        if (row && row.status === '缺勤') {
+          row.status = '正常'; statusChanged = true;
+          state.attendance.push({
+            id: newId(state.attendance), seq: nextSeq(), sid: row.sid, name: row.name,
+            status: '正常', remark: '学生自助签到 · 场次 #' + s.id, createdAt: at
+          });
+        }
+      }
+      saveState();
+      return send(res, 200, { ok: true, already: false, at: at, kind: s.kind, signinId: s.id, statusChanged: statusChanged });
+    }).catch(function (e) { return send(res, 400, { ok: false, error: e.message }); });
+  }
+
+  // 教师查看全部签到 / 签退场次与已签明细
+  if (p === '/api/signin/list' && req.method === 'GET') {
+    const token = req.headers['x-teacher-token'] || url.searchParams.get('token');
+    if (!validSession(teacherSessions, token)) return send(res, 401, { ok: false, error: '教师身份未确认' });
+    return send(res, 200, {
+      ok: true,
+      signins: state.signins.map(function (s) {
+        const recs = state.signinRecords.filter(function (r) { return r.signinId === s.id; });
+        return {
+          id: s.id, seq: s.seq, kind: s.kind, status: s.status, openedAt: s.openedAt, closedAt: s.closedAt,
+          count: recs.length,
+          signed: recs.map(function (r) { return { sid: r.sid, name: r.name, at: r.at }; })
+        };
+      })
+    });
+  }
+
   // 增量同步：核心去重机制 + 答案隔离（不向客户端下发 answerIndex）
   if (p === '/api/sync' && req.method === 'GET') {
     const since = parseInt(url.searchParams.get('since') || '0', 10) || 0;
@@ -475,7 +572,27 @@ function api(req, res, url) {
     const maxSeq = [danmaku, state.questions, answers, attendance, rollcalls].reduce(function (m, arr) {
       return arr.reduce(function (x, r) { return Math.max(x, r.seq); }, m);
     }, state.seq);
-    return send(res, 200, { ok: true, maxSeq: maxSeq, danmaku: danmaku, questions: questions, answers: answers, attendance: attendance, rollcalls: rollcalls });
+    // 签到 / 签退：openSignin 为当前进行中场次，lastSignin 为最近一个已结束场次（每次全量下发，便于客户端感知开启 / 结束状态变化）
+    const syncTeacher = validSession(teacherSessions, req.headers['x-teacher-token'] || url.searchParams.get('token'));
+    const syncStudent = validSession(studentSessions, req.headers['x-student-token']);
+    function signinView(s) {
+      if (!s) return null;
+      const recs = state.signinRecords.filter(function (r) { return r.signinId === s.id; });
+      const v = { id: s.id, seq: s.seq, kind: s.kind, status: s.status, openedAt: s.openedAt, closedAt: s.closedAt, count: recs.length };
+      if (syncTeacher) {
+        v.signed = recs.map(function (r) { return { sid: r.sid, name: r.name, at: r.at }; });
+      } else if (syncStudent) {
+        const mine = recs.filter(function (r) { return r.sid === syncStudent.sid; })[0];
+        v.meSigned = !!mine; v.meAt = mine ? mine.at : null;
+      }
+      return v;
+    }
+    const openSignin = signinView(state.signins.filter(function (s) { return s.status === 'open'; }).slice(-1)[0] || null);
+    const lastSignin = signinView(state.signins.filter(function (s) { return s.status === 'closed'; }).slice(-1)[0] || null);
+    return send(res, 200, {
+      ok: true, maxSeq: maxSeq, danmaku: danmaku, questions: questions, answers: answers,
+      attendance: attendance, rollcalls: rollcalls, openSignin: openSignin, lastSignin: lastSignin
+    });
   }
 
   // 发弹幕：必须有学生会话令牌，身份由服务端按 sid 绑定，防冒充
@@ -589,6 +706,12 @@ function api(req, res, url) {
       }),
       rollcalls: state.rollcalls.map(function (r) {
         return { id: r.id, seq: r.seq, seed: r.seed, sidMasked: maskSid(r.sid), name: r.name, poolSize: r.poolSize, createdAt: r.createdAt };
+      }),
+      signins: state.signins.map(function (s) {
+        return { id: s.id, seq: s.seq, kind: s.kind, status: s.status, openedAt: s.openedAt, closedAt: s.closedAt };
+      }),
+      signinRecords: state.signinRecords.map(function (r) {
+        return { id: r.id, signinId: r.signinId, kind: r.kind, sidMasked: maskSid(r.sid), name: r.name, at: r.at };
       })
     };
     const manifest = {
@@ -596,6 +719,7 @@ function api(req, res, url) {
       rosterCount: payload.roster.length, danmakuCount: payload.danmaku.length,
       questionCount: payload.questions.length, answerCount: payload.answers.length,
       rollcallCount: payload.rollcalls.length,
+      signinCount: payload.signins.length, signinRecordCount: payload.signinRecords.length,
       privacy: '学号经 maskSid 掩码（前2位+****+后4位），不含完整学号',
       payloadSha256: sha256(JSON.stringify(payload))
     };
@@ -667,7 +791,7 @@ function tryListen(port, tries) {
     server.removeListener('error', onErr);
     PORT = port;
     const localUrl = 'http://127.0.0.1:' + PORT + '/index.html';
-    console.log('=== ClassFlow 局域网课堂服务器 v2.6.5 已启动 ===');
+    console.log('=== ClassFlow 局域网课堂服务器 v2.7.0 已启动 ===');
     console.log('教师本机:  ' + localUrl + '   <- 双击 ClassFlow.cmd 后自动打开，免码直达，立即导入名单');
     lanAddresses().forEach(function (ip) {
       console.log('VPN/内网访问: http://' + ip + ':' + PORT + '/index.html   <- 把这个地址发给学生（苏大独墅湖南区 VPN 或同一 WiFi）');

@@ -84,6 +84,20 @@
     <div id="ovStatus" class="row"></div>
   </div>
 
+  <!-- 课堂签到 / 签退（常驻卡片：不随标签页隐藏，方便课中随时发起） -->
+  <div class="card" id="signinCard">
+    <h2>课堂签到 / 签退<span class="h2-tail pink"><svg><use href="#ic-star"/></svg></span></h2>
+    <p class="sub">教师点「发起签到 / 发起签退」后，学生端 2 秒内弹出对应的「立即签到 / 立即签退」按钮；学生点击即记为已签，本页实时显示已签 / 未签名单。同一时刻只保留一个进行中的场次，再次发起会自动结束旧场次。</p>
+    <div class="row">
+      <button id="signinOpen" class="primary" style="font-size:15px;padding:10px 24px">发起签到</button>
+      <button id="signoutOpen" style="font-size:15px;padding:10px 24px">发起签退</button>
+      <span class="pill" id="signinState">当前无进行中的签到 / 签退</span>
+    </div>
+    <div id="signinLive"></div>
+    <h3 style="margin-top:16px">历史场次</h3>
+    <div id="signinHistory"><div class="sub">还没有发起过签到或签退</div></div>
+  </div>
+
   <!-- 名单与考勤 -->
   <div class="card tabpane hidden" id="tab-roster">
     <h2>学生名单与考勤标记<span class="h2-tail pink"><svg><use href="#ic-star"/></svg></span></h2>
@@ -152,7 +166,7 @@
 
   <footer>
     <svg class="pet" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-star"/></svg>
-    ClassFlow v2.6.5 · 教师端电脑作服务器 · 名单驱动的多页课堂 · 校园 VPN 直连 · 未触碰线上生产数据
+    ClassFlow v2.7.0 · 教师端电脑作服务器 · 名单驱动的多页课堂 · 校园 VPN 直连 · 未触碰线上生产数据
     <svg class="pet" aria-hidden="true" viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#ic-star"/></svg>
   </footer>
 </div>
@@ -247,6 +261,90 @@
     });
     $('ovStatus').innerHTML = html;
   }
+
+  /* 课堂签到 / 签退 */
+  var openSignin = null, signinKey = '';
+  function fmtClock(ts){
+    var d = new Date(ts); function p(n){ return (n<10?'0':'')+n; }
+    return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  }
+  function csvCell(x){ return '"' + String(x==null?'':x).replace(/"/g,'""') + '"'; }
+  function downloadSigninCsv(s){
+    var map = {}; (s.signed || []).forEach(function(x){ map[x.sid] = x.at; });
+    var lines = ['学号,姓名,专业,班级,' + s.kind + '状态,' + s.kind + '时间'];
+    roster.forEach(function(r){
+      lines.push([r.sid, r.name, r.major, r.className, map[r.sid] ? '已' + s.kind : '未' + s.kind, map[r.sid] ? new Date(map[r.sid]).toLocaleString() : ''].map(csvCell).join(','));
+    });
+    CF.download(s.kind + '名单-场次' + s.id + '.csv', '\ufeff' + lines.join('\n'), 'text/csv;charset=utf-8');
+  }
+  function renderSignin(open, last){
+    openSignin = open || null;
+    var box = $('signinLive');
+    if(open){
+      var signed = open.signed || [];
+      var map = {}; signed.forEach(function(s){ map[s.sid] = s.at; });
+      var unsigned = roster.filter(function(r){ return !map[r.sid]; });
+      $('signinState').className = 'pill ok';
+      $('signinState').textContent = open.kind + '进行中 · 场次 #' + open.id + ' · 已' + open.kind + ' ' + signed.length + ' / ' + roster.length + ' 人';
+      var html = '<div class="box ok"><b>' + esc(open.kind) + '进行中</b> · 发起于 ' + fmtClock(open.openedAt) + ' · 已' + esc(open.kind) + ' <b>' + signed.length + '</b> 人，未' + esc(open.kind) + ' <b>' + unsigned.length + '</b> 人。学生端每 2 秒自动同步并弹出「立即' + esc(open.kind) + '」按钮。</div>';
+      html += '<div class="row"><button id="signinClose" class="primary">结束本次' + esc(open.kind) + '</button><button id="signinCsv">导出本次名单 CSV</button></div>';
+      html += '<h3>已' + esc(open.kind) + '（' + signed.length + ' 人）</h3><div class="row">'
+        + (signed.length ? signed.map(function(s){ return '<span class="pill ok">' + esc(s.name) + ' · ' + fmtClock(s.at) + '</span>'; }).join('')
+                         : '<span class="sub">还没有人' + esc(open.kind) + '，学生端稍后刷新即可见</span>') + '</div>';
+      html += '<h3>未' + esc(open.kind) + '（' + unsigned.length + ' 人）</h3><div class="row">'
+        + (unsigned.length ? unsigned.map(function(r){ return '<span class="pill warn">' + esc(r.name) + '</span>'; }).join('')
+                           : '<span class="sub">全员已' + esc(open.kind) + '</span>') + '</div>';
+      box.innerHTML = html;
+      $('signinClose').onclick = function(){
+        CF.api('/api/signin/close', {method:'POST', body:{id: open.id}}).then(function(res){
+          if(res.data.ok){ CF.toast('已结束本次' + open.kind); loadSigninHistory(); lastPoll.refresh(); }
+          else CF.toast(res.data.error || '操作失败');
+        });
+      };
+      $('signinCsv').onclick = function(){ downloadSigninCsv(open); };
+    } else {
+      $('signinState').className = 'pill';
+      $('signinState').textContent = '当前无进行中的签到 / 签退';
+      box.innerHTML = last
+        ? '<div class="box info">上一次场次 #' + last.id + '（' + esc(last.kind) + '）已结束 · 已' + esc(last.kind) + ' ' + last.count + ' / ' + roster.length + ' 人 · 结束于 ' + fmtClock(last.closedAt || Date.now()) + '。需要再来一次可点上方按钮。</div>'
+        : '<div class="box info">还没有发起过签到或签退。点击「发起签到」，学生端会立刻弹出签到按钮。</div>';
+    }
+  }
+  function loadSigninHistory(){
+    return CF.api('/api/signin/list', {teacher:true, student:false}).then(function(res){
+      var d = res.data;
+      if(!d || !d.ok) return;
+      var list = d.signins || [];
+      if(!list.length){ $('signinHistory').innerHTML = '<div class="sub">还没有发起过签到或签退</div>'; return; }
+      var html = '<div class="table-scroll"><table><tr><th>场次</th><th>类型</th><th>发起时间</th><th>结束时间</th><th>已签人数</th><th>状态</th><th>操作</th></tr>';
+      list.slice().reverse().forEach(function(s){
+        html += '<tr><td>#' + s.id + '</td><td>' + esc(s.kind) + '</td><td>' + fmtClock(s.openedAt) + '</td><td>' + (s.closedAt ? fmtClock(s.closedAt) : '—') + '</td><td>' + s.count + ' / ' + roster.length + '</td>'
+          + '<td><span class="pill ' + (s.status==='open'?'ok':'') + '">' + (s.status==='open' ? '进行中' : '已结束') + '</span></td>'
+          + '<td><button data-signin-csv="' + s.id + '">导出 CSV</button></td></tr>';
+      });
+      html += '</table></div>';
+      $('signinHistory').innerHTML = html;
+      [].forEach.call($('signinHistory').querySelectorAll('[data-signin-csv]'), function(btn){
+        btn.onclick = function(){
+          var id = parseInt(btn.getAttribute('data-signin-csv'), 10);
+          var s = list.filter(function(x){ return x.id === id; })[0];
+          if(s) downloadSigninCsv(s);
+        };
+      });
+    });
+  }
+  function startSignin(kind){
+    CF.api('/api/signin/open', {method:'POST', body:{kind: kind}}).then(function(res){
+      var d = res.data;
+      if(d.ok){
+        CF.toast('已发起' + kind + '，学生端 2 秒内弹出「立即' + kind + '」按钮');
+        if(d.closedPrevious && d.closedPrevious.length) CF.toast('上一场进行中的场次已自动结束');
+        loadSigninHistory(); lastPoll.refresh();
+      } else CF.toast(d.error || '发起失败');
+    });
+  }
+  $('signinOpen').onclick = function(){ startSignin('签到'); };
+  $('signoutOpen').onclick = function(){ startSignin('签退'); };
   function loadOverview(){
     return CF.api('/api/config', {teacher:false, student:false}).then(function(res){
       var d = res.data;
@@ -370,10 +468,15 @@
       });
       $('rcHistory').innerHTML = html + '</table>';
     }
-  });
+    /* 签到 / 签退：渲染实时面板；场次开启、结束或已签人数变化时刷新历史表 */
+    renderSignin(d.openSignin, d.lastSignin);
+    var sKey = d.openSignin ? ('o' + d.openSignin.id + ':' + (d.openSignin.signed || []).length) : ('n' + (d.lastSignin ? d.lastSignin.id : 0));
+    if(sKey !== signinKey){ signinKey = sKey; loadSigninHistory(); }
+  }, {teacher:true});
 
   loadOverview();
   loadRoster();
+  loadSigninHistory();
 })();
 </script>
 </body>

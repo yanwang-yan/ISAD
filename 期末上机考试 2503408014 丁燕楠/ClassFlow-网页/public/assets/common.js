@@ -39,11 +39,13 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
   };
-  /* 2 秒轮询 + 全局 seq 游标去重 + 连续失败降级 + 窗口重新可见补拉 */
-  CF.startPoll = function(onTick){
+  /* 2 秒轮询 + 全局 seq 游标去重 + 连续失败降级 + 窗口重新可见补拉
+   * opts.teacher / opts.student：同步请求是否携带对应令牌（用于签到/签退视图：教师看已签名单，学生看本人是否已签） */
+  CF.startPoll = function(onTick, opts){
+    opts = opts || {};
     var lastSeq = 0, failCount = 0, timer = null;
     function tick(){
-      return CF.api('/api/sync?since=' + lastSeq, {teacher:false, student:false}).then(function(res){
+      return CF.api('/api/sync?since=' + lastSeq, {teacher: !!opts.teacher, student: !!opts.student}).then(function(res){
         var d = res.data;
         if(!d.ok) throw new Error('sync failed');
         failCount = 0;

@@ -5,7 +5,7 @@
  * 说明：独立端口启动 server.js，测试结束后恢复 data/classroom.json，不污染正式课堂数据。
  * 覆盖：三页静态资源、教师码哈希、教师本机自助创建/重置课堂码（哈希落盘、明文不落盘）、
  *       名单校验/导入、学生名单核验登录、服务端身份绑定、考勤、可复现随机点名、
- *       发题/同步去重、答案隔离、防重复作答、统计、脱敏归档。
+ *       发题/同步去重、答案隔离、防重复作答、统计、脱敏归档、课堂签到/签退（v2.7）。
  */
 const http = require('http');
 const fs = require('fs');
@@ -219,6 +219,51 @@ const BAD_SAMPLE = [
     ok('TC-L54', '新设备可正常发弹幕', r.data.ok === true);
     r = await req('POST', '/api/danmaku', { content: '连发第二条' }, { 'x-student-token': st2 });
     ok('TC-L55', '5 秒内连续发弹幕被限流（429）', r.status === 429);
+
+    /* v2.7 课堂签到 / 签退：教师发起 → 学生端弹出按钮 → 学生自助签到 → 教师端实时名单 */
+    r = await req('POST', '/api/signin/open', { kind: '签到' });
+    ok('TC-L62', '无教师令牌发起签到被拒（401）', r.status === 401);
+    r = await req('POST', '/api/signin/open', { kind: '签到' }, { 'x-teacher-token': customToken });
+    const sg1 = r.data.signin && r.data.signin.id;
+    ok('TC-L63', '教师发起签到成功，生成进行中场次', r.data.ok === true && r.data.signin.kind === '签到' && r.data.signin.status === 'open' && typeof sg1 === 'number');
+    r = await req('GET', '/api/sync?since=0', null, { 'x-student-token': st2 });
+    ok('TC-L64', '学生端同步可见进行中场次且仅含本人签到状态（不含同学名单）',
+      r.data.openSignin && r.data.openSignin.kind === '签到' && r.data.openSignin.meSigned === false && r.data.openSignin.signed === undefined && r.data.openSignin.count === 0);
+    r = await req('POST', '/api/signin/check', { signinId: sg1 });
+    ok('TC-L65', '无学生令牌签到被拒（401）', r.status === 401);
+    r = await req('POST', '/api/signin/check', { signinId: sg1 }, { 'x-student-token': st2 });
+    ok('TC-L66', '学生点击签到成功，记入本人场次', r.data.ok === true && r.data.already === false && r.data.kind === '签到');
+    r = await req('GET', '/api/sync?since=0', null, { 'x-teacher-token': customToken });
+    ok('TC-L67', '教师端同步实时可见已签名单', r.data.openSignin && r.data.openSignin.count === 1 && r.data.openSignin.signed && r.data.openSignin.signed.length === 1 && r.data.openSignin.signed[0].name === '甲');
+    r = await req('POST', '/api/signin/check', { signinId: sg1 }, { 'x-student-token': st2 });
+    ok('TC-L68', '同一场次重复签到幂等（already=true）', r.data.ok === true && r.data.already === true);
+    r = await req('GET', '/api/student/me', null, { 'x-student-token': st2 });
+    ok('TC-L69', '教师已标「请假」的考勤不被自助签到覆盖', r.data.me.status === '请假' && r.data.me.remark === '病假');
+    r = await req('POST', '/api/signin/open', { kind: '签退' }, { 'x-teacher-token': customToken });
+    const sg2 = r.data.signin && r.data.signin.id;
+    ok('TC-L70', '再次发起签退时自动结束旧场次（同一时刻仅一个进行中）',
+      r.data.ok === true && r.data.signin.kind === '签退' && Array.isArray(r.data.closedPrevious) && r.data.closedPrevious.indexOf(sg1) > -1);
+    r = await req('POST', '/api/signin/check', { signinId: sg1 }, { 'x-student-token': st2 });
+    ok('TC-L71', '已结束场次不可补签（409）', r.status === 409);
+    r = await req('POST', '/api/signin/check', { signinId: sg2 }, { 'x-student-token': st2 });
+    ok('TC-L72', '学生签退成功', r.data.ok === true && r.data.kind === '签退' && r.data.already === false);
+    r = await req('POST', '/api/signin/close', { id: sg2 }, { 'x-teacher-token': customToken });
+    ok('TC-L73', '教师结束签退场次', r.data.ok === true && r.data.signin.status === 'closed' && typeof r.data.signin.closedAt === 'number');
+    r = await req('POST', '/api/signin/check', { signinId: sg2 }, { 'x-student-token': st2 });
+    ok('TC-L74', '教师结束后学生再签被拒（409）', r.status === 409);
+    r = await req('GET', '/api/signin/list', null, { 'x-teacher-token': customToken });
+    ok('TC-L75', '教师历史场次列表含 2 场与已签明细', r.data.ok === true && r.data.signins.length === 2 && r.data.signins[0].count === 1 && r.data.signins[1].count === 1 && r.data.signins[0].signed[0].name === '甲');
+    r = await req('POST', '/api/attendance', { sid: '9900000001', status: '缺勤', remark: '未到' }, { 'x-teacher-token': customToken });
+    r = await req('POST', '/api/signin/open', { kind: '签到' }, { 'x-teacher-token': customToken });
+    const sg3 = r.data.signin && r.data.signin.id;
+    r = await req('POST', '/api/signin/check', { signinId: sg3 }, { 'x-student-token': st2 });
+    ok('TC-L76', '考勤原为「缺勤」的学生自助签到后自动更正为「正常」', r.data.ok === true && r.data.statusChanged === true);
+    r = await req('GET', '/api/student/me', null, { 'x-student-token': st2 });
+    ok('TC-L77', '学生端「我的考勤」同步显示为正常', r.data.me.status === '正常');
+    r = await req('GET', '/api/archive', null, { 'x-teacher-token': customToken });
+    const arc = JSON.stringify(r.data);
+    ok('TC-L78', '脱敏归档包含签到场次与签到记录且学号已掩码',
+      r.data.ok === true && r.data.manifest.signinCount === 3 && r.data.manifest.signinRecordCount === 3 && arc.indexOf('9900000001') < 0 && JSON.stringify(r.data.data.signinRecords).indexOf('99****0001') > -1);
 
     console.log('\n=== 汇总：' + pass + ' PASS / ' + fail + ' FAIL ===');
     if (fail > 0) process.exitCode = 1;

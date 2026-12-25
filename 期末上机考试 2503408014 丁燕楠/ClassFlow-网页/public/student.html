@@ -71,6 +71,12 @@
     <p class="sub" style="margin-bottom:0">本页不提供修改昵称入口：弹幕署名与答卷归属均由服务端按名单学号绑定，保障课堂考核公平可追溯。</p>
   </div>
 
+  <div class="card" id="signinCard">
+    <h2>课堂签到 / 签退<span class="h2-tail pink"><svg><use href="#ic-star"/></svg></span></h2>
+    <p class="sub">老师发起后会在这里弹出「立即签到 / 立即签退」按钮，点击即完成，同一场次只需点一次；本页每 2 秒自动同步。</p>
+    <div id="signinBox"><div class="box info">老师尚未发起签到 / 签退，请留意本页提示。</div></div>
+  </div>
+
   <div class="layout">
     <div>
       <div class="card">
@@ -103,7 +109,7 @@
 
   <footer>
     <svg class="pet" aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-star"/></svg>
-    ClassFlow v2.6.5 · 名单核验进入 · 服务端学号绑定 · 校园 VPN 直连 · 未触碰线上生产数据
+    ClassFlow v2.7.0 · 名单核验进入 · 服务端学号绑定 · 校园 VPN 直连 · 未触碰线上生产数据
     <svg class="pet" aria-hidden="true" viewBox="0 0 24 24" style="transform:scaleX(-1)"><use href="#ic-star"/></svg>
   </footer>
 </div>
@@ -118,17 +124,63 @@
   $('logoutBtn').onclick = function(){ CF.clearTokens(); location.replace('index.html'); };
 
   /* 从服务端读取本人身份与考勤，不信任前端缓存 */
-  CF.api('/api/student/me', {teacher:false}).then(function(res){
-    var d = res.data;
-    if(!d.ok){ CF.clearTokens(); location.replace('index.html'); return; }
-    var me = d.me;
-    $('meSid').textContent = me.sid;
-    $('meName').textContent = me.name;
-    $('meMajor').textContent = me.major;
-    $('meClass').textContent = me.className;
-    $('meStatus').innerHTML = '<span class="pill ' + (me.status==='正常'?'ok':'warn') + '">' + esc(me.status) + '</span>';
-    $('mePill').textContent = esc(me.name) + ' · ' + esc(me.sid);
-  });
+  function loadMe(){
+    return CF.api('/api/student/me', {teacher:false}).then(function(res){
+      var d = res.data;
+      if(!d.ok){ CF.clearTokens(); location.replace('index.html'); return; }
+      var me = d.me;
+      $('meSid').textContent = me.sid;
+      $('meName').textContent = me.name;
+      $('meMajor').textContent = me.major;
+      $('meClass').textContent = me.className;
+      $('meStatus').innerHTML = '<span class="pill ' + (me.status==='正常'?'ok':'warn') + '">' + esc(me.status) + '</span>';
+      $('mePill').textContent = esc(me.name) + ' · ' + esc(me.sid);
+    });
+  }
+  loadMe();
+
+  /* 课堂签到 / 签退：由 /api/sync 的 openSignin / lastSignin 驱动（携带学生令牌，仅含本人是否已签） */
+  function fmtClock(ts){
+    var d = new Date(ts); function p(n){ return (n<10?'0':'')+n; }
+    return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  }
+  function doSignin(signinId, kind){
+    CF.api('/api/signin/check', {method:'POST', body:{signinId: signinId}, teacher:false}).then(function(res){
+      var d = res.data;
+      if(d.ok){
+        CF.toast(d.already ? '本场已' + kind + '过，无需重复' : kind + '成功');
+        CF.$('signinBox').innerHTML = '<div class="box ok">' + esc(kind) + '成功，记录时间 ' + fmtClock(d.at) + '。</div>';
+        poll.refresh();
+        loadMe();
+      } else {
+        CF.toast(d.error || (kind + '失败'));
+        poll.refresh();
+      }
+    });
+  }
+  function renderSignin(open, last){
+    var box = $('signinBox');
+    if(open){
+      var kind = open.kind;
+      if(open.meSigned === true){
+        box.innerHTML = '<div class="box ok">已完成本次<b>' + esc(kind) + '</b>（' + fmtClock(open.meAt) + '），等待老师结束本次' + esc(kind) + '。当前已' + esc(kind) + ' ' + open.count + ' 人。</div>';
+      } else {
+        box.innerHTML = '<div class="box warn"><b>老师发起了' + esc(kind) + '！</b>（' + fmtClock(open.openedAt) + ' 发起）请在老师结束前点击下方按钮，逾期场次关闭后将无法补记。</div>'
+          + '<div class="row"><button id="signinGo" class="primary" style="font-size:17px;padding:12px 34px">立即' + esc(kind) + '</button></div>';
+        $('signinGo').onclick = function(){ doSignin(open.id, kind); };
+      }
+    } else if(last){
+      if(last.meSigned === true){
+        box.innerHTML = '<div class="box ok">上一次「' + esc(last.kind) + '」场次 #' + last.id + ' 已结束：你已' + esc(last.kind) + '（' + fmtClock(last.meAt) + '）。等待老师发起下一次。</div>';
+      } else if(last.meSigned === false){
+        box.innerHTML = '<div class="box bad">上一次「' + esc(last.kind) + '」场次 #' + last.id + ' 已结束：你没有' + esc(last.kind) + '。等待老师发起下一次。</div>';
+      } else {
+        box.innerHTML = '<div class="box info">上一次「' + esc(last.kind) + '」场次 #' + last.id + ' 已结束 · 已' + esc(last.kind) + ' ' + last.count + ' 人。等待老师发起下一次。</div>';
+      }
+    } else {
+      box.innerHTML = '<div class="box info">老师尚未发起签到 / 签退，请留意本页提示。</div>';
+    }
+  }
 
   function renderQuestion(q){
     if(shownQ[q.id]) return;
@@ -177,13 +229,13 @@
   var poll = CF.startPoll(function(d){
     d.questions.forEach(renderQuestion);
     if(d.attendance.length){
-      var last = d.attendance[d.attendance.length-1];
-      if(CF.$('meStatus')) $('meStatus').innerHTML = '<span class="pill ok">考勤已更新</span>';
+      loadMe(); // 考勤有变更时重新拉取本人状态
     }
     if(d.rollcalls.length){
       var rc = d.rollcalls[d.rollcalls.length-1];
       CF.$('mePill').title = '最近点名种子：' + rc.seed;
     }
+    renderSignin(d.openSignin, d.lastSignin);
     d.danmaku.forEach(function(m){
       if(seenDm[m.seq]) return; seenDm[m.seq] = true;
       var list = $('dmList');
@@ -192,7 +244,7 @@
       el.innerHTML = '<span class="sid">#' + m.seq + '</span><span class="n">' + esc(m.name) + '</span><span class="t">' + esc(m.content) + '</span>';
       list.insertBefore(el, list.firstChild);
     });
-  });
+  }, {student:true});
 })();
 </script>
 </body>
