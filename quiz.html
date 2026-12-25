@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信息系统分析与设计 · 单选题自测（100 题）</title>
+<style>
+  :root{--blue:#1a56a8;--blue-soft:#eaf1fb;--green:#0f8a5f;--green-soft:#e6f6ef;--red:#c62828;--red-soft:#fdeaea;--ink:#1b2430;--muted:#667085;--line:#d9e2ec;--bg:#f5f8fc;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  header{background:var(--blue);color:#fff;padding:22px 16px 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(26,86,168,.2)}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 10px}
+  .stats{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}
+  .stats b{font-size:17px}
+  .bar{height:8px;background:rgba(255,255,255,.28);border-radius:9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#7ee2b8;transition:width .25s}
+  .toolbar{margin-top:10px;display:flex;gap:10px;align-items:center}
+  button.reset{background:#fff;color:var(--blue);border:0;border-radius:6px;padding:6px 14px;font-size:13px;cursor:pointer}
+  button.reset:hover{background:var(--blue-soft)}
+  main{max-width:900px;margin:18px auto 60px;padding:0 16px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(16,24,40,.04)}
+  .qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+  .qnum{flex:none;background:var(--blue-soft);color:var(--blue);font-weight:700;border-radius:6px;padding:2px 9px;font-size:14px}
+  .qtext{flex:1;font-weight:600}
+  .redo{margin-left:auto;flex:none;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:5px;font-size:12px;padding:2px 8px;cursor:pointer}
+  .opts{display:grid;gap:7px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;cursor:pointer;font:inherit;color:var(--ink);transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+  .opt:disabled{cursor:default;opacity:.92}
+  .badge{flex:none;width:24px;height:24px;border-radius:50%;background:#eef2f7;color:var(--muted);display:grid;place-items:center;font-weight:700;font-size:13px}
+  .opt.correct{background:var(--green-soft);border-color:var(--green)}
+  .opt.correct .badge{background:var(--green);color:#fff}
+  .opt.wrong{background:var(--red-soft);border-color:var(--red)}
+  .opt.wrong .badge{background:var(--red);color:#fff}
+  .result{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--green-soft);border-left:4px solid var(--green);font-size:14px}
+  .result.bad{background:var(--red-soft);border-left-color:var(--red)}
+  .result b{color:var(--ink)}
+  .foot{text-align:center;color:var(--muted);font-size:13px;padding:20px 0}
+  @media(max-width:600px){.q{padding:13px}.stats{gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>信息系统分析与设计 · 单选题自测（100 题）</h1>
+  <div class="stats"><span>已答 <b id="done">0</b>/100</span><span>答对 <b id="right">0</b></span><span>正确率 <b id="rate">—</b></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="toolbar"><button class="reset" onclick="resetAll()">清空全部作答</button><span style="font-size:12px;opacity:.85">选择答案后自动显示正确答案与解析</span></div>
+</div></header>
+<main>
+    <article class="q" id="q1">
+      <div class="qhead"><span class="qnum">1</span><span class="qtext">系统最本质的定义特征是？</span><button class="redo" onclick="redo(1)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="1" data-ch="A" onclick="answer(1,'A')"><span class="badge">A</span><span>由若干独立要素简单叠加而成的集合</span></button><button class="opt" data-no="1" data-ch="B" onclick="answer(1,'B')"><span class="badge">B</span><span>具有可测量物理边界的封闭实体</span></button><button class="opt" data-no="1" data-ch="C" onclick="answer(1,'C')"><span class="badge">C</span><span>由相互联系和相互制约的若干组成部分结合成的、具有特定功能的有机整体</span></button><button class="opt" data-no="1" data-ch="D" onclick="answer(1,'D')"><span class="badge">D</span><span>能通过数学公式精确描述其输入输出关系的黑箱</span></button></div>
+      <div class="result" id="r1" hidden></div>
+    </article>
+    <article class="q" id="q2">
+      <div class="qhead"><span class="qnum">2</span><span class="qtext">按复杂程度分类，系统的九个等级由低到高可归纳为三个层次，正确的是？</span><button class="redo" onclick="redo(2)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="2" data-ch="A" onclick="answer(2,'A')"><span class="badge">A</span><span>生物—物理—人类社会及宇宙</span></button><button class="opt" data-no="2" data-ch="B" onclick="answer(2,'B')"><span class="badge">B</span><span>物理—生物—人类社会及宇宙</span></button><button class="opt" data-no="2" data-ch="C" onclick="answer(2,'C')"><span class="badge">C</span><span>化学—生物—人类社会及宇宙</span></button><button class="opt" data-no="2" data-ch="D" onclick="answer(2,'D')"><span class="badge">D</span><span>生物—化学—人类社会及宇宙</span></button></div>
+      <div class="result" id="r2" hidden></div>
+    </article>
+    <article class="q" id="q3">
+      <div class="qhead"><span class="qnum">3</span><span class="qtext">WSR 方法论依次确立的实践准则是？</span><button class="redo" onclick="redo(3)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="3" data-ch="A" onclick="answer(3,'A')"><span class="badge">A</span><span>通人理—明事理—懂物理</span></button><button class="opt" data-no="3" data-ch="B" onclick="answer(3,'B')"><span class="badge">B</span><span>明事理—懂物理—通人理</span></button><button class="opt" data-no="3" data-ch="C" onclick="answer(3,'C')"><span class="badge">C</span><span>懂物理—明事理—通人理</span></button><button class="opt" data-no="3" data-ch="D" onclick="answer(3,'D')"><span class="badge">D</span><span>懂物理—通人理—明事理</span></button></div>
+      <div class="result" id="r3" hidden></div>
+    </article>
+    <article class="q" id="q4">
+      <div class="qhead"><span class="qnum">4</span><span class="qtext">最能体现数据与信息、知识、智慧之间增值关系的是？</span><button class="redo" onclick="redo(4)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="4" data-ch="A" onclick="answer(4,'A')"><span class="badge">A</span><span>数据经过处理成为信息，信息经过分析成为知识，知识指导行动形成智慧</span></button><button class="opt" data-no="4" data-ch="B" onclick="answer(4,'B')"><span class="badge">B</span><span>数据就是智慧</span></button><button class="opt" data-no="4" data-ch="C" onclick="answer(4,'C')"><span class="badge">C</span><span>信息和知识之间没有联系</span></button><button class="opt" data-no="4" data-ch="D" onclick="answer(4,'D')"><span class="badge">D</span><span>智慧是数据的简单集合</span></button></div>
+      <div class="result" id="r4" hidden></div>
+    </article>
+    <article class="q" id="q5">
+      <div class="qhead"><span class="qnum">5</span><span class="qtext">以客户为中心，为企业销售、客户服务和决策支持提供管理平台的系统是？</span><button class="redo" onclick="redo(5)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="5" data-ch="A" onclick="answer(5,'A')"><span class="badge">A</span><span>ERP 系统</span></button><button class="opt" data-no="5" data-ch="B" onclick="answer(5,'B')"><span class="badge">B</span><span>CRM 系统</span></button><button class="opt" data-no="5" data-ch="C" onclick="answer(5,'C')"><span class="badge">C</span><span>SCM 系统</span></button><button class="opt" data-no="5" data-ch="D" onclick="answer(5,'D')"><span class="badge">D</span><span>OA 系统</span></button></div>
+      <div class="result" id="r5" hidden></div>
+    </article>
+    <article class="q" id="q6">
+      <div class="qhead"><span class="qnum">6</span><span class="qtext">关于信息、管理和信息系统三者关系，正确的是？</span><button class="redo" onclick="redo(6)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="6" data-ch="A" onclick="answer(6,'A')"><span class="badge">A</span><span>信息是手段，管理是目的，信息系统是主体</span></button><button class="opt" data-no="6" data-ch="B" onclick="answer(6,'B')"><span class="badge">B</span><span>信息是主体，管理是手段，信息系统是目的</span></button><button class="opt" data-no="6" data-ch="C" onclick="answer(6,'C')"><span class="badge">C</span><span>信息是目的，管理是主体，信息系统是手段</span></button><button class="opt" data-no="6" data-ch="D" onclick="answer(6,'D')"><span class="badge">D</span><span>信息是主体，管理是目的，信息系统是手段</span></button></div>
+      <div class="result" id="r6" hidden></div>
+    </article>
+    <article class="q" id="q7">
+      <div class="qhead"><span class="qnum">7</span><span class="qtext">下列哪一项不属于信息系统建设的&quot;技术复杂性&quot;范畴？</span><button class="redo" onclick="redo(7)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="7" data-ch="A" onclick="answer(7,'A')"><span class="badge">A</span><span>计算机硬件与软件技术快速演进与兼容性挑战</span></button><button class="opt" data-no="7" data-ch="B" onclick="answer(7,'B')"><span class="badge">B</span><span>组织内不同部门间管理思想与制度惯例的差异性</span></button><button class="opt" data-no="7" data-ch="C" onclick="answer(7,'C')"><span class="badge">C</span><span>人工智能算法在决策支持中的可解释性与可靠性问题</span></button><button class="opt" data-no="7" data-ch="D" onclick="answer(7,'D')"><span class="badge">D</span><span>多源异构数据采集、清洗与实时存储的技术集成难度</span></button></div>
+      <div class="result" id="r7" hidden></div>
+    </article>
+    <article class="q" id="q8">
+      <div class="qhead"><span class="qnum">8</span><span class="qtext">系统方法在信息系统建设中的应用不包括？</span><button class="redo" onclick="redo(8)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="8" data-ch="A" onclick="answer(8,'A')"><span class="badge">A</span><span>自由生命周期阶段与反复迭代相结合</span></button><button class="opt" data-no="8" data-ch="B" onclick="answer(8,'B')"><span class="badge">B</span><span>还原论与整体论相结合</span></button><button class="opt" data-no="8" data-ch="C" onclick="answer(8,'C')"><span class="badge">C</span><span>微观分析与宏观综合相结合</span></button><button class="opt" data-no="8" data-ch="D" onclick="answer(8,'D')"><span class="badge">D</span><span>定性判断与定量计算相结合</span></button></div>
+      <div class="result" id="r8" hidden></div>
+    </article>
+    <article class="q" id="q9">
+      <div class="qhead"><span class="qnum">9</span><span class="qtext">描述一个职位从&quot;发布&quot;到&quot;关闭&quot;所经历的多种状态及其触发事件的 UML 图是？</span><button class="redo" onclick="redo(9)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="9" data-ch="A" onclick="answer(9,'A')"><span class="badge">A</span><span>用例图</span></button><button class="opt" data-no="9" data-ch="B" onclick="answer(9,'B')"><span class="badge">B</span><span>顺序图</span></button><button class="opt" data-no="9" data-ch="C" onclick="answer(9,'C')"><span class="badge">C</span><span>状态图</span></button><button class="opt" data-no="9" data-ch="D" onclick="answer(9,'D')"><span class="badge">D</span><span>类图</span></button></div>
+      <div class="result" id="r9" hidden></div>
+    </article>
+    <article class="q" id="q10">
+      <div class="qhead"><span class="qnum">10</span><span class="qtext">SOA 强调服务具有&quot;对外定义良好的接口和契约&quot;，这一特性主要体现的原则是？</span><button class="redo" onclick="redo(10)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="10" data-ch="A" onclick="answer(10,'A')"><span class="badge">A</span><span>松耦合</span></button><button class="opt" data-no="10" data-ch="B" onclick="answer(10,'B')"><span class="badge">B</span><span>平台无关性</span></button><button class="opt" data-no="10" data-ch="C" onclick="answer(10,'C')"><span class="badge">C</span><span>服务重用</span></button><button class="opt" data-no="10" data-ch="D" onclick="answer(10,'D')"><span class="badge">D</span><span>接口契约化</span></button></div>
+      <div class="result" id="r10" hidden></div>
+    </article>
+    <article class="q" id="q11">
+      <div class="qhead"><span class="qnum">11</span><span class="qtext">系统规划质量与开发质量共同决定系统成效。最可能导致&quot;混乱的系统&quot;的组合是？</span><button class="redo" onclick="redo(11)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="11" data-ch="A" onclick="answer(11,'A')"><span class="badge">A</span><span>好的规划 + 好的开发</span></button><button class="opt" data-no="11" data-ch="B" onclick="answer(11,'B')"><span class="badge">B</span><span>好的规划 + 差的开发</span></button><button class="opt" data-no="11" data-ch="C" onclick="answer(11,'C')"><span class="badge">C</span><span>差的规划 + 好的开发</span></button><button class="opt" data-no="11" data-ch="D" onclick="answer(11,'D')"><span class="badge">D</span><span>差的规划 + 差的开发</span></button></div>
+      <div class="result" id="r11" hidden></div>
+    </article>
+    <article class="q" id="q12">
+      <div class="qhead"><span class="qnum">12</span><span class="qtext">信息系统规划的技术与方法不包括？</span><button class="redo" onclick="redo(12)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="12" data-ch="A" onclick="answer(12,'A')"><span class="badge">A</span><span>战略目标集转移法（SST）</span></button><button class="opt" data-no="12" data-ch="B" onclick="answer(12,'B')"><span class="badge">B</span><span>企业系统规划法（BSP）</span></button><button class="opt" data-no="12" data-ch="C" onclick="answer(12,'C')"><span class="badge">C</span><span>价值生命周期分析法</span></button><button class="opt" data-no="12" data-ch="D" onclick="answer(12,'D')"><span class="badge">D</span><span>关键成功因素法（CSF）</span></button></div>
+      <div class="result" id="r12" hidden></div>
+    </article>
+    <article class="q" id="q13">
+      <div class="qhead"><span class="qnum">13</span><span class="qtext">IT 治理的根本目的是？</span><button class="redo" onclick="redo(13)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="13" data-ch="A" onclick="answer(13,'A')"><span class="badge">A</span><span>提升 IT 部门的技术研发能力</span></button><button class="opt" data-no="13" data-ch="B" onclick="answer(13,'B')"><span class="badge">B</span><span>实现信息技术的商业价值，并支撑组织业务战略</span></button><button class="opt" data-no="13" data-ch="C" onclick="answer(13,'C')"><span class="badge">C</span><span>降低信息化建设的硬件采购成本</span></button><button class="opt" data-no="13" data-ch="D" onclick="answer(13,'D')"><span class="badge">D</span><span>确保 CIO 拥有最高行政决策权</span></button></div>
+      <div class="result" id="r13" hidden></div>
+    </article>
+    <article class="q" id="q14">
+      <div class="qhead"><span class="qnum">14</span><span class="qtext">系统分析师在系统分析阶段的主要任务是？</span><button class="redo" onclick="redo(14)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="14" data-ch="A" onclick="answer(14,'A')"><span class="badge">A</span><span>编写系统设计说明书</span></button><button class="opt" data-no="14" data-ch="B" onclick="answer(14,'B')"><span class="badge">B</span><span>充分理解用户需求并用系统分析说明书表达</span></button><button class="opt" data-no="14" data-ch="C" onclick="answer(14,'C')"><span class="badge">C</span><span>进行系统实施</span></button><button class="opt" data-no="14" data-ch="D" onclick="answer(14,'D')"><span class="badge">D</span><span>负责系统维护</span></button></div>
+      <div class="result" id="r14" hidden></div>
+    </article>
+    <article class="q" id="q15">
+      <div class="qhead"><span class="qnum">15</span><span class="qtext">关于系统需求，描述正确的是？</span><button class="redo" onclick="redo(15)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="15" data-ch="A" onclick="answer(15,'A')"><span class="badge">A</span><span>功能性需求主要涉及性能、可靠性和安全性等质量特性</span></button><button class="opt" data-no="15" data-ch="B" onclick="answer(15,'B')"><span class="badge">B</span><span>技术性需求是系统必须完成的活动或过程</span></button><button class="opt" data-no="15" data-ch="C" onclick="answer(15,'C')"><span class="badge">C</span><span>功能性需求是根据业务过程和业务规则确定的</span></button><button class="opt" data-no="15" data-ch="D" onclick="answer(15,'D')"><span class="badge">D</span><span>技术性需求与业务流程无关</span></button></div>
+      <div class="result" id="r15" hidden></div>
+    </article>
+    <article class="q" id="q16">
+      <div class="qhead"><span class="qnum">16</span><span class="qtext">用例建模中，参与者（Actor）指的是？</span><button class="redo" onclick="redo(16)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="16" data-ch="A" onclick="answer(16,'A')"><span class="badge">A</span><span>系统内部的模块</span></button><button class="opt" data-no="16" data-ch="B" onclick="answer(16,'B')"><span class="badge">B</span><span>系统之外与系统进行交互的任何事物</span></button><button class="opt" data-no="16" data-ch="C" onclick="answer(16,'C')"><span class="badge">C</span><span>仅指系统管理员</span></button><button class="opt" data-no="16" data-ch="D" onclick="answer(16,'D')"><span class="badge">D</span><span>仅指数据库</span></button></div>
+      <div class="result" id="r16" hidden></div>
+    </article>
+    <article class="q" id="q17">
+      <div class="qhead"><span class="qnum">17</span><span class="qtext">关于用例的前置条件和后置条件，正确的是？</span><button class="redo" onclick="redo(17)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="17" data-ch="A" onclick="answer(17,'A')"><span class="badge">A</span><span>前置条件是用例结束后系统需要保证成立的条件</span></button><button class="opt" data-no="17" data-ch="B" onclick="answer(17,'B')"><span class="badge">B</span><span>后置条件是用例开始前系统需要保证为真的条件</span></button><button class="opt" data-no="17" data-ch="C" onclick="answer(17,'C')"><span class="badge">C</span><span>前置条件不满足时，用例无法被启动</span></button><button class="opt" data-no="17" data-ch="D" onclick="answer(17,'D')"><span class="badge">D</span><span>所有用例都必须同时具备前置和后置条件</span></button></div>
+      <div class="result" id="r17" hidden></div>
+    </article>
+    <article class="q" id="q18">
+      <div class="qhead"><span class="qnum">18</span><span class="qtext">代码片段 int add(int a,int b) 与 double add(double a,double b) 体现的是？</span><button class="redo" onclick="redo(18)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="18" data-ch="A" onclick="answer(18,'A')"><span class="badge">A</span><span>动态多态（运行时多态）</span></button><button class="opt" data-no="18" data-ch="B" onclick="answer(18,'B')"><span class="badge">B</span><span>静态多态（编译时多态）</span></button><button class="opt" data-no="18" data-ch="C" onclick="answer(18,'C')"><span class="badge">C</span><span>既不是动态也不是静态多态</span></button><button class="opt" data-no="18" data-ch="D" onclick="answer(18,'D')"><span class="badge">D</span><span>混合多态</span></button></div>
+      <div class="result" id="r18" hidden></div>
+    </article>
+    <article class="q" id="q19">
+      <div class="qhead"><span class="qnum">19</span><span class="qtext">最适合采用&quot;规格说明（Specification）&quot;而非建立多个子类建模的场景是？</span><button class="redo" onclick="redo(19)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="19" data-ch="A" onclick="answer(19,'A')"><span class="badge">A</span><span>不同出版社的图书有不同封面设计规范</span></button><button class="opt" data-no="19" data-ch="B" onclick="answer(19,'B')"><span class="badge">B</span><span>医生职称分住院、主治、副主任、主任医师且随年限晋升</span></button><button class="opt" data-no="19" data-ch="C" onclick="answer(19,'C')"><span class="badge">C</span><span>商品分电子产品、服装、食品且各有专属属性</span></button><button class="opt" data-no="19" data-ch="D" onclick="answer(19,'D')"><span class="badge">D</span><span>课程类型分必修、选修、实践且一经设定不可更改</span></button></div>
+      <div class="result" id="r19" hidden></div>
+    </article>
+    <article class="q" id="q20">
+      <div class="qhead"><span class="qnum">20</span><span class="qtext">关于 UML 状态图中的初态（initial state），正确的是？</span><button class="redo" onclick="redo(20)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="20" data-ch="A" onclick="answer(20,'A')"><span class="badge">A</span><span>可以有多个初态，表示对象可能从多种方式被创建</span></button><button class="opt" data-no="20" data-ch="B" onclick="answer(20,'B')"><span class="badge">B</span><span>初态用空心圆表示</span></button><button class="opt" data-no="20" data-ch="C" onclick="answer(20,'C')"><span class="badge">C</span><span>初态是复合状态的一种特例</span></button><button class="opt" data-no="20" data-ch="D" onclick="answer(20,'D')"><span class="badge">D</span><span>初态有且仅有一个，用实心圆表示</span></button></div>
+      <div class="result" id="r20" hidden></div>
+    </article>
+    <article class="q" id="q21">
+      <div class="qhead"><span class="qnum">21</span><span class="qtext">系统设计的目标包括？</span><button class="redo" onclick="redo(21)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="21" data-ch="A" onclick="answer(21,'A')"><span class="badge">A</span><span>功能、效率、可靠性、工作质量、可变更性、经济性</span></button><button class="opt" data-no="21" data-ch="B" onclick="answer(21,'B')"><span class="badge">B</span><span>硬件配置、网络速度、用户数量</span></button><button class="opt" data-no="21" data-ch="C" onclick="answer(21,'C')"><span class="badge">C</span><span>界面美观、用户反馈、市场占有率</span></button><button class="opt" data-no="21" data-ch="D" onclick="answer(21,'D')"><span class="badge">D</span><span>开发人员数量、开发周期、测试用例数量</span></button></div>
+      <div class="result" id="r21" hidden></div>
+    </article>
+    <article class="q" id="q22">
+      <div class="qhead"><span class="qnum">22</span><span class="qtext">信息系统设计内容通常包括的五大部分是？</span><button class="redo" onclick="redo(22)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="22" data-ch="A" onclick="answer(22,'A')"><span class="badge">A</span><span>应用架构、接口层、业务逻辑层、数据层、技术架构设计</span></button><button class="opt" data-no="22" data-ch="B" onclick="answer(22,'B')"><span class="badge">B</span><span>应用架构、用户体验、业务逻辑层、数据层、技术架构设计</span></button><button class="opt" data-no="22" data-ch="C" onclick="answer(22,'C')"><span class="badge">C</span><span>应用架构、接口层、业务逻辑层、数据层、测试架构设计</span></button><button class="opt" data-no="22" data-ch="D" onclick="answer(22,'D')"><span class="badge">D</span><span>应用架构、接口层、业务逻辑层、数据层、网络架构设计</span></button></div>
+      <div class="result" id="r22" hidden></div>
+    </article>
+    <article class="q" id="q23">
+      <div class="qhead"><span class="qnum">23</span><span class="qtext">被认为是最高级别的内聚类型是？</span><button class="redo" onclick="redo(23)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="23" data-ch="A" onclick="answer(23,'A')"><span class="badge">A</span><span>偶然内聚</span></button><button class="opt" data-no="23" data-ch="B" onclick="answer(23,'B')"><span class="badge">B</span><span>通信内聚</span></button><button class="opt" data-no="23" data-ch="C" onclick="answer(23,'C')"><span class="badge">C</span><span>功能内聚</span></button><button class="opt" data-no="23" data-ch="D" onclick="answer(23,'D')"><span class="badge">D</span><span>逻辑内聚</span></button></div>
+      <div class="result" id="r23" hidden></div>
+    </article>
+    <article class="q" id="q24">
+      <div class="qhead"><span class="qnum">24</span><span class="qtext">关于&quot;架构&quot;与&quot;结构&quot;的关系，正确的是？</span><button class="redo" onclick="redo(24)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="24" data-ch="A" onclick="answer(24,'A')"><span class="badge">A</span><span>架构是结构的具体实现，结构是架构的抽象表达</span></button><button class="opt" data-no="24" data-ch="B" onclick="answer(24,'B')"><span class="badge">B</span><span>架构与结构完全等价，可互换使用</span></button><button class="opt" data-no="24" data-ch="C" onclick="answer(24,'C')"><span class="badge">C</span><span>架构是高层抽象的设计决策，相同架构下允许存在多种具体结构</span></button><button class="opt" data-no="24" data-ch="D" onclick="answer(24,'D')"><span class="badge">D</span><span>结构决定架构，架构必须严格遵循结构的物理约束</span></button></div>
+      <div class="result" id="r24" hidden></div>
+    </article>
+    <article class="q" id="q25">
+      <div class="qhead"><span class="qnum">25</span><span class="qtext">下列框架中，不属于微服务架构支持框架的是？</span><button class="redo" onclick="redo(25)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="25" data-ch="A" onclick="answer(25,'A')"><span class="badge">A</span><span>Spring Cloud</span></button><button class="opt" data-no="25" data-ch="B" onclick="answer(25,'B')"><span class="badge">B</span><span>Dubbo</span></button><button class="opt" data-no="25" data-ch="C" onclick="answer(25,'C')"><span class="badge">C</span><span>Django</span></button><button class="opt" data-no="25" data-ch="D" onclick="answer(25,'D')"><span class="badge">D</span><span>Istio</span></button></div>
+      <div class="result" id="r25" hidden></div>
+    </article>
+    <article class="q" id="q26">
+      <div class="qhead"><span class="qnum">26</span><span class="qtext">信息系统接口层设计主要涵盖的两类接口是？</span><button class="redo" onclick="redo(26)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="26" data-ch="A" onclick="answer(26,'A')"><span class="badge">A</span><span>硬件接口与软件接口</span></button><button class="opt" data-no="26" data-ch="B" onclick="answer(26,'B')"><span class="badge">B</span><span>内部接口与外部接口</span></button><button class="opt" data-no="26" data-ch="C" onclick="answer(26,'C')"><span class="badge">C</span><span>软件系统与人的接口、软件系统与软件系统之间的接口</span></button><button class="opt" data-no="26" data-ch="D" onclick="answer(26,'D')"><span class="badge">D</span><span>同步接口与异步接口</span></button></div>
+      <div class="result" id="r26" hidden></div>
+    </article>
+    <article class="q" id="q27">
+      <div class="qhead"><span class="qnum">27</span><span class="qtext">UML 顺序图中，表示对象实例化（如调用 new 操作符）的消息类型是？</span><button class="redo" onclick="redo(27)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="27" data-ch="A" onclick="answer(27,'A')"><span class="badge">A</span><span>返回消息</span></button><button class="opt" data-no="27" data-ch="B" onclick="answer(27,'B')"><span class="badge">B</span><span>自身消息</span></button><button class="opt" data-no="27" data-ch="C" onclick="answer(27,'C')"><span class="badge">C</span><span>create 消息</span></button><button class="opt" data-no="27" data-ch="D" onclick="answer(27,'D')"><span class="badge">D</span><span>嵌套消息</span></button></div>
+      <div class="result" id="r27" hidden></div>
+    </article>
+    <article class="q" id="q28">
+      <div class="qhead"><span class="qnum">28</span><span class="qtext">Christopher Alexander 对&quot;模式&quot;的经典定义强调其由哪三部分构成？</span><button class="redo" onclick="redo(28)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="28" data-ch="A" onclick="answer(28,'A')"><span class="badge">A</span><span>目标、路径、结果</span></button><button class="opt" data-no="28" data-ch="B" onclick="answer(28,'B')"><span class="badge">B</span><span>环境、问题、解决方案</span></button><button class="opt" data-no="28" data-ch="C" onclick="answer(28,'C')"><span class="badge">C</span><span>上下文、动机、实现</span></button><button class="opt" data-no="28" data-ch="D" onclick="answer(28,'D')"><span class="badge">D</span><span>抽象、封装、继承</span></button></div>
+      <div class="result" id="r28" hidden></div>
+    </article>
+    <article class="q" id="q29">
+      <div class="qhead"><span class="qnum">29</span><span class="qtext">面向服务设计中，关于&quot;系统操作&quot;最准确的定义是？</span><button class="redo" onclick="redo(29)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="29" data-ch="A" onclick="answer(29,'A')"><span class="badge">A</span><span>系统内部模块间调用函数接口，与外部用户无关</span></button><button class="opt" data-no="29" data-ch="B" onclick="answer(29,'B')"><span class="badge">B</span><span>代表一个外部请求，是系统为完成某项任务而执行的一组动作</span></button><button class="opt" data-no="29" data-ch="C" onclick="answer(29,'C')"><span class="badge">C</span><span>等同于数据库中的一条 SQL 语句</span></button><button class="opt" data-no="29" data-ch="D" onclick="answer(29,'D')"><span class="badge">D</span><span>指微服务容器的启动与销毁，属于运维行为</span></button></div>
+      <div class="result" id="r29" hidden></div>
+    </article>
+    <article class="q" id="q30">
+      <div class="qhead"><span class="qnum">30</span><span class="qtext">服务设计应遵循的原则不包括？</span><button class="redo" onclick="redo(30)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="30" data-ch="A" onclick="answer(30,'A')"><span class="badge">A</span><span>领域驱动和独立数据存储原则</span></button><button class="opt" data-no="30" data-ch="B" onclick="answer(30,'B')"><span class="badge">B</span><span>单一职责和开源原则</span></button><button class="opt" data-no="30" data-ch="C" onclick="answer(30,'C')"><span class="badge">C</span><span>单一职责和闭包原则</span></button><button class="opt" data-no="30" data-ch="D" onclick="answer(30,'D')"><span class="badge">D</span><span>两张披萨和轻量级通信原则</span></button></div>
+      <div class="result" id="r30" hidden></div>
+    </article>
+    <article class="q" id="q31">
+      <div class="qhead"><span class="qnum">31</span><span class="qtext">关系数据模型的主要特点是？</span><button class="redo" onclick="redo(31)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="31" data-ch="A" onclick="answer(31,'A')"><span class="badge">A</span><span>用二维表格表示实体和实体之间的联系</span></button><button class="opt" data-no="31" data-ch="B" onclick="answer(31,'B')"><span class="badge">B</span><span>用树形结构表示实体关系</span></button><button class="opt" data-no="31" data-ch="C" onclick="answer(31,'C')"><span class="badge">C</span><span>用图结构表示实体关系</span></button><button class="opt" data-no="31" data-ch="D" onclick="answer(31,'D')"><span class="badge">D</span><span>用文档结构表示实体关系</span></button></div>
+      <div class="result" id="r31" hidden></div>
+    </article>
+    <article class="q" id="q32">
+      <div class="qhead"><span class="qnum">32</span><span class="qtext">关于 Hibernate 框架，正确的是？</span><button class="redo" onclick="redo(32)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="32" data-ch="A" onclick="answer(32,'A')"><span class="badge">A</span><span>Java 语言下解决对象关系映射（ORM）的开源框架</span></button><button class="opt" data-no="32" data-ch="B" onclick="answer(32,'B')"><span class="badge">B</span><span>只能用于 NoSQL 数据库</span></button><button class="opt" data-no="32" data-ch="C" onclick="answer(32,'C')"><span class="badge">C</span><span>不支持 XML 文件配置映射关系</span></button><button class="opt" data-no="32" data-ch="D" onclick="answer(32,'D')"><span class="badge">D</span><span>不支持持久化操作</span></button></div>
+      <div class="result" id="r32" hidden></div>
+    </article>
+    <article class="q" id="q33">
+      <div class="qhead"><span class="qnum">33</span><span class="qtext">关于测试和调试，正确的是？</span><button class="redo" onclick="redo(33)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="33" data-ch="A" onclick="answer(33,'A')"><span class="badge">A</span><span>测试是发现缺陷，调试是定位并排除缺陷</span></button><button class="opt" data-no="33" data-ch="B" onclick="answer(33,'B')"><span class="badge">B</span><span>测试和调试都只能由程序员完成</span></button><button class="opt" data-no="33" data-ch="C" onclick="answer(33,'C')"><span class="badge">C</span><span>调试主要由测试工程师完成</span></button><button class="opt" data-no="33" data-ch="D" onclick="answer(33,'D')"><span class="badge">D</span><span>测试是定位缺陷，调试是发现缺陷</span></button></div>
+      <div class="result" id="r33" hidden></div>
+    </article>
+    <article class="q" id="q34">
+      <div class="qhead"><span class="qnum">34</span><span class="qtext">自动化测试的主要效益不包括？</span><button class="redo" onclick="redo(34)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="34" data-ch="A" onclick="answer(34,'A')"><span class="badge">A</span><span>测试具有一致性和可重复性</span></button><button class="opt" data-no="34" data-ch="B" onclick="answer(34,'B')"><span class="badge">B</span><span>节约人力，提高测试效率</span></button><button class="opt" data-no="34" data-ch="C" onclick="answer(34,'C')"><span class="badge">C</span><span>让产品更快交付</span></button><button class="opt" data-no="34" data-ch="D" onclick="answer(34,'D')"><span class="badge">D</span><span>增加人工测试的复杂度</span></button></div>
+      <div class="result" id="r34" hidden></div>
+    </article>
+    <article class="q" id="q35">
+      <div class="qhead"><span class="qnum">35</span><span class="qtext">信息系统运维从服务视角出发，其核心依据是供方与需方之间达成的？</span><button class="redo" onclick="redo(35)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="35" data-ch="A" onclick="answer(35,'A')"><span class="badge">A</span><span>服务水平协议（SLA）</span></button><button class="opt" data-no="35" data-ch="B" onclick="answer(35,'B')"><span class="badge">B</span><span>软件许可协议（EULA）</span></button><button class="opt" data-no="35" data-ch="C" onclick="answer(35,'C')"><span class="badge">C</span><span>数据安全责任书</span></button><button class="opt" data-no="35" data-ch="D" onclick="answer(35,'D')"><span class="badge">D</span><span>系统验收备忘录</span></button></div>
+      <div class="result" id="r35" hidden></div>
+    </article>
+    <article class="q" id="q36">
+      <div class="qhead"><span class="qnum">36</span><span class="qtext">属于大数据技术数据存储层的是？</span><button class="redo" onclick="redo(36)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="36" data-ch="A" onclick="answer(36,'A')"><span class="badge">A</span><span>HDFS</span></button><button class="opt" data-no="36" data-ch="B" onclick="answer(36,'B')"><span class="badge">B</span><span>Kafka</span></button><button class="opt" data-no="36" data-ch="C" onclick="answer(36,'C')"><span class="badge">C</span><span>Storm</span></button><button class="opt" data-no="36" data-ch="D" onclick="answer(36,'D')"><span class="badge">D</span><span>Logstash</span></button></div>
+      <div class="result" id="r36" hidden></div>
+    </article>
+    <article class="q" id="q37">
+      <div class="qhead"><span class="qnum">37</span><span class="qtext">信息系统生命周期的正确阶段顺序是？</span><button class="redo" onclick="redo(37)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="37" data-ch="A" onclick="answer(37,'A')"><span class="badge">A</span><span>规划→需求→设计→实施→维护</span></button><button class="opt" data-no="37" data-ch="B" onclick="answer(37,'B')"><span class="badge">B</span><span>设计→规划→需求→实施→维护</span></button><button class="opt" data-no="37" data-ch="C" onclick="answer(37,'C')"><span class="badge">C</span><span>需求→实施→设计→规划→维护</span></button><button class="opt" data-no="37" data-ch="D" onclick="answer(37,'D')"><span class="badge">D</span><span>维护→规划→需求→设计→实施</span></button></div>
+      <div class="result" id="r37" hidden></div>
+    </article>
+    <article class="q" id="q38">
+      <div class="qhead"><span class="qnum">38</span><span class="qtext">战略规划方法中，&quot;关键成功因素法&quot;对应的英文缩写是？</span><button class="redo" onclick="redo(38)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="38" data-ch="A" onclick="answer(38,'A')"><span class="badge">A</span><span>SST</span></button><button class="opt" data-no="38" data-ch="B" onclick="answer(38,'B')"><span class="badge">B</span><span>BSP</span></button><button class="opt" data-no="38" data-ch="C" onclick="answer(38,'C')"><span class="badge">C</span><span>CSF</span></button><button class="opt" data-no="38" data-ch="D" onclick="answer(38,'D')"><span class="badge">D</span><span>MIS</span></button></div>
+      <div class="result" id="r38" hidden></div>
+    </article>
+    <article class="q" id="q39">
+      <div class="qhead"><span class="qnum">39</span><span class="qtext">可行性分析的&quot;核心四维&quot;通常不包括？</span><button class="redo" onclick="redo(39)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="39" data-ch="A" onclick="answer(39,'A')"><span class="badge">A</span><span>技术可行性</span></button><button class="opt" data-no="39" data-ch="B" onclick="answer(39,'B')"><span class="badge">B</span><span>经济可行性</span></button><button class="opt" data-no="39" data-ch="C" onclick="answer(39,'C')"><span class="badge">C</span><span>操作可行性</span></button><button class="opt" data-no="39" data-ch="D" onclick="answer(39,'D')"><span class="badge">D</span><span>文化可行性</span></button></div>
+      <div class="result" id="r39" hidden></div>
+    </article>
+    <article class="q" id="q40">
+      <div class="qhead"><span class="qnum">40</span><span class="qtext">新旧系统并行运行以降低风险的系统转换策略是？</span><button class="redo" onclick="redo(40)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="40" data-ch="A" onclick="answer(40,'A')"><span class="badge">A</span><span>直接切换</span></button><button class="opt" data-no="40" data-ch="B" onclick="answer(40,'B')"><span class="badge">B</span><span>并行转换</span></button><button class="opt" data-no="40" data-ch="C" onclick="answer(40,'C')"><span class="badge">C</span><span>试点转换</span></button><button class="opt" data-no="40" data-ch="D" onclick="answer(40,'D')"><span class="badge">D</span><span>分段转换</span></button></div>
+      <div class="result" id="r40" hidden></div>
+    </article>
+    <article class="q" id="q41">
+      <div class="qhead"><span class="qnum">41</span><span class="qtext">项目范围无控制地扩大称为？</span><button class="redo" onclick="redo(41)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="41" data-ch="A" onclick="answer(41,'A')"><span class="badge">A</span><span>范围蔓延（Scope Creep）</span></button><button class="opt" data-no="41" data-ch="B" onclick="answer(41,'B')"><span class="badge">B</span><span>范围基准</span></button><button class="opt" data-no="41" data-ch="C" onclick="answer(41,'C')"><span class="badge">C</span><span>里程碑</span></button><button class="opt" data-no="41" data-ch="D" onclick="answer(41,'D')"><span class="badge">D</span><span>关键路径</span></button></div>
+      <div class="result" id="r41" hidden></div>
+    </article>
+    <article class="q" id="q42">
+      <div class="qhead"><span class="qnum">42</span><span class="qtext">不属于常用需求获取方法的是？</span><button class="redo" onclick="redo(42)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="42" data-ch="A" onclick="answer(42,'A')"><span class="badge">A</span><span>访谈与问卷</span></button><button class="opt" data-no="42" data-ch="B" onclick="answer(42,'B')"><span class="badge">B</span><span>观察与文档分析</span></button><button class="opt" data-no="42" data-ch="C" onclick="answer(42,'C')"><span class="badge">C</span><span>直接凭空猜测</span></button><button class="opt" data-no="42" data-ch="D" onclick="answer(42,'D')"><span class="badge">D</span><span>原型与对话式探索</span></button></div>
+      <div class="result" id="r42" hidden></div>
+    </article>
+    <article class="q" id="q43">
+      <div class="qhead"><span class="qnum">43</span><span class="qtext">功能需求主要回答的问题是？</span><button class="redo" onclick="redo(43)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="43" data-ch="A" onclick="answer(43,'A')"><span class="badge">A</span><span>系统必须做什么</span></button><button class="opt" data-no="43" data-ch="B" onclick="answer(43,'B')"><span class="badge">B</span><span>系统做得有多好</span></button><button class="opt" data-no="43" data-ch="C" onclick="answer(43,'C')"><span class="badge">C</span><span>系统用什么语言写</span></button><button class="opt" data-no="43" data-ch="D" onclick="answer(43,'D')"><span class="badge">D</span><span>系统卖多少钱</span></button></div>
+      <div class="result" id="r43" hidden></div>
+    </article>
+    <article class="q" id="q44">
+      <div class="qhead"><span class="qnum">44</span><span class="qtext">用户故事“作为学生，我想查询课程大纲，以便提前预习”中，“作为学生”部分是？</span><button class="redo" onclick="redo(44)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="44" data-ch="A" onclick="answer(44,'A')"><span class="badge">A</span><span>角色</span></button><button class="opt" data-no="44" data-ch="B" onclick="answer(44,'B')"><span class="badge">B</span><span>目标</span></button><button class="opt" data-no="44" data-ch="C" onclick="answer(44,'C')"><span class="badge">C</span><span>价值</span></button><button class="opt" data-no="44" data-ch="D" onclick="answer(44,'D')"><span class="badge">D</span><span>系统</span></button></div>
+      <div class="result" id="r44" hidden></div>
+    </article>
+    <article class="q" id="q45">
+      <div class="qhead"><span class="qnum">45</span><span class="qtext">下列工具中，属于结构化需求分析而非面向对象方法的是？</span><button class="redo" onclick="redo(45)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="45" data-ch="A" onclick="answer(45,'A')"><span class="badge">A</span><span>数据流图 DFD</span></button><button class="opt" data-no="45" data-ch="B" onclick="answer(45,'B')"><span class="badge">B</span><span>用例图</span></button><button class="opt" data-no="45" data-ch="C" onclick="answer(45,'C')"><span class="badge">C</span><span>UML 类图</span></button><button class="opt" data-no="45" data-ch="D" onclick="answer(45,'D')"><span class="badge">D</span><span>状态图</span></button></div>
+      <div class="result" id="r45" hidden></div>
+    </article>
+    <article class="q" id="q46">
+      <div class="qhead"><span class="qnum">46</span><span class="qtext">需求规格说明书 SRS 常用的标准模板是？</span><button class="redo" onclick="redo(46)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="46" data-ch="A" onclick="answer(46,'A')"><span class="badge">A</span><span>IEEE 830</span></button><button class="opt" data-no="46" data-ch="B" onclick="answer(46,'B')"><span class="badge">B</span><span>ISO 9001</span></button><button class="opt" data-no="46" data-ch="C" onclick="answer(46,'C')"><span class="badge">C</span><span>HTTP 1.1</span></button><button class="opt" data-no="46" data-ch="D" onclick="answer(46,'D')"><span class="badge">D</span><span>SQL 92</span></button></div>
+      <div class="result" id="r46" hidden></div>
+    </article>
+    <article class="q" id="q47">
+      <div class="qhead"><span class="qnum">47</span><span class="qtext">用例（Use Case）的要素通常不包括？</span><button class="redo" onclick="redo(47)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="47" data-ch="A" onclick="answer(47,'A')"><span class="badge">A</span><span>参与者</span></button><button class="opt" data-no="47" data-ch="B" onclick="answer(47,'B')"><span class="badge">B</span><span>目标与主成功场景</span></button><button class="opt" data-no="47" data-ch="C" onclick="answer(47,'C')"><span class="badge">C</span><span>扩展（异常分支）</span></button><button class="opt" data-no="47" data-ch="D" onclick="answer(47,'D')"><span class="badge">D</span><span>代码实现细节</span></button></div>
+      <div class="result" id="r47" hidden></div>
+    </article>
+    <article class="q" id="q48">
+      <div class="qhead"><span class="qnum">48</span><span class="qtext">“模块内紧密相关、模块间依赖尽量少”描述的是？</span><button class="redo" onclick="redo(48)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="48" data-ch="A" onclick="answer(48,'A')"><span class="badge">A</span><span>高内聚低耦合</span></button><button class="opt" data-no="48" data-ch="B" onclick="answer(48,'B')"><span class="badge">B</span><span>高耦合低内聚</span></button><button class="opt" data-no="48" data-ch="C" onclick="answer(48,'C')"><span class="badge">C</span><span>紧耦合</span></button><button class="opt" data-no="48" data-ch="D" onclick="answer(48,'D')"><span class="badge">D</span><span>单体架构</span></button></div>
+      <div class="result" id="r48" hidden></div>
+    </article>
+    <article class="q" id="q49">
+      <div class="qhead"><span class="qnum">49</span><span class="qtext">结构化设计中，耦合越低、内聚越高意味着？</span><button class="redo" onclick="redo(49)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="49" data-ch="A" onclick="answer(49,'A')"><span class="badge">A</span><span>模块独立性越好</span></button><button class="opt" data-no="49" data-ch="B" onclick="answer(49,'B')"><span class="badge">B</span><span>运行速度越快</span></button><button class="opt" data-no="49" data-ch="C" onclick="answer(49,'C')"><span class="badge">C</span><span>界面越漂亮</span></button><button class="opt" data-no="49" data-ch="D" onclick="answer(49,'D')"><span class="badge">D</span><span>代码行数越多</span></button></div>
+      <div class="result" id="r49" hidden></div>
+    </article>
+    <article class="q" id="q50">
+      <div class="qhead"><span class="qnum">50</span><span class="qtext">软件架构风格中，B/S 指的是？</span><button class="redo" onclick="redo(50)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="50" data-ch="A" onclick="answer(50,'A')"><span class="badge">A</span><span>浏览器/服务器</span></button><button class="opt" data-no="50" data-ch="B" onclick="answer(50,'B')"><span class="badge">B</span><span>后端/前端</span></button><button class="opt" data-no="50" data-ch="C" onclick="answer(50,'C')"><span class="badge">C</span><span>业务/系统</span></button><button class="opt" data-no="50" data-ch="D" onclick="answer(50,'D')"><span class="badge">D</span><span>备份/存储</span></button></div>
+      <div class="result" id="r50" hidden></div>
+    </article>
+    <article class="q" id="q51">
+      <div class="qhead"><span class="qnum">51</span><span class="qtext">IPO 图主要描述的是？</span><button class="redo" onclick="redo(51)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="51" data-ch="A" onclick="answer(51,'A')"><span class="badge">A</span><span>模块的输入—处理—输出逻辑</span></button><button class="opt" data-no="51" data-ch="B" onclick="answer(51,'B')"><span class="badge">B</span><span>公司组织架构</span></button><button class="opt" data-no="51" data-ch="C" onclick="answer(51,'C')"><span class="badge">C</span><span>网络拓扑</span></button><button class="opt" data-no="51" data-ch="D" onclick="answer(51,'D')"><span class="badge">D</span><span>用户画像</span></button></div>
+      <div class="result" id="r51" hidden></div>
+    </article>
+    <article class="q" id="q52">
+      <div class="qhead"><span class="qnum">52</span><span class="qtext">面向对象设计的 SOLID 原则不包含？</span><button class="redo" onclick="redo(52)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="52" data-ch="A" onclick="answer(52,'A')"><span class="badge">A</span><span>单一职责</span></button><button class="opt" data-no="52" data-ch="B" onclick="answer(52,'B')"><span class="badge">B</span><span>开闭原则</span></button><button class="opt" data-no="52" data-ch="C" onclick="answer(52,'C')"><span class="badge">C</span><span>依赖倒置</span></button><button class="opt" data-no="52" data-ch="D" onclick="answer(52,'D')"><span class="badge">D</span><span>数据库第三范式</span></button></div>
+      <div class="result" id="r52" hidden></div>
+    </article>
+    <article class="q" id="q53">
+      <div class="qhead"><span class="qnum">53</span><span class="qtext">瀑布式开发方法属于哪一类？</span><button class="redo" onclick="redo(53)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="53" data-ch="A" onclick="answer(53,'A')"><span class="badge">A</span><span>结构化（生命周期法）</span></button><button class="opt" data-no="53" data-ch="B" onclick="answer(53,'B')"><span class="badge">B</span><span>敏捷</span></button><button class="opt" data-no="53" data-ch="C" onclick="answer(53,'C')"><span class="badge">C</span><span>DevOps</span></button><button class="opt" data-no="53" data-ch="D" onclick="answer(53,'D')"><span class="badge">D</span><span>低代码</span></button></div>
+      <div class="result" id="r53" hidden></div>
+    </article>
+    <article class="q" id="q54">
+      <div class="qhead"><span class="qnum">54</span><span class="qtext">敏捷 / Scrum 强调？</span><button class="redo" onclick="redo(54)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="54" data-ch="A" onclick="answer(54,'A')"><span class="badge">A</span><span>迭代增量、用户故事、看板</span></button><button class="opt" data-no="54" data-ch="B" onclick="answer(54,'B')"><span class="badge">B</span><span>一次性交付全部</span></button><button class="opt" data-no="54" data-ch="C" onclick="answer(54,'C')"><span class="badge">C</span><span>无版本控制</span></button><button class="opt" data-no="54" data-ch="D" onclick="answer(54,'D')"><span class="badge">D</span><span>拒绝沟通</span></button></div>
+      <div class="result" id="r54" hidden></div>
+    </article>
+    <article class="q" id="q55">
+      <div class="qhead"><span class="qnum">55</span><span class="qtext">架构模式 MVC 主要强调？</span><button class="redo" onclick="redo(55)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="55" data-ch="A" onclick="answer(55,'A')"><span class="badge">A</span><span>关注点分离（视图/控制器/模型）</span></button><button class="opt" data-no="55" data-ch="B" onclick="answer(55,'B')"><span class="badge">B</span><span>把所有代码写一起</span></button><button class="opt" data-no="55" data-ch="C" onclick="answer(55,'C')"><span class="badge">C</span><span>只用数据库</span></button><button class="opt" data-no="55" data-ch="D" onclick="answer(55,'D')"><span class="badge">D</span><span>取消界面</span></button></div>
+      <div class="result" id="r55" hidden></div>
+    </article>
+    <article class="q" id="q56">
+      <div class="qhead"><span class="qnum">56</span><span class="qtext">原型法中，“抛弃型原型”主要用于？</span><button class="redo" onclick="redo(56)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="56" data-ch="A" onclick="answer(56,'A')"><span class="badge">A</span><span>验证需求</span></button><button class="opt" data-no="56" data-ch="B" onclick="answer(56,'B')"><span class="badge">B</span><span>作为最终系统</span></button><button class="opt" data-no="56" data-ch="C" onclick="answer(56,'C')"><span class="badge">C</span><span>替代测试</span></button><button class="opt" data-no="56" data-ch="D" onclick="answer(56,'D')"><span class="badge">D</span><span>压缩代码</span></button></div>
+      <div class="result" id="r56" hidden></div>
+    </article>
+    <article class="q" id="q57">
+      <div class="qhead"><span class="qnum">57</span><span class="qtext">低代码的理论基础 MDD 是指？</span><button class="redo" onclick="redo(57)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="57" data-ch="A" onclick="answer(57,'A')"><span class="badge">A</span><span>模型驱动开发</span></button><button class="opt" data-no="57" data-ch="B" onclick="answer(57,'B')"><span class="badge">B</span><span>手动部署</span></button><button class="opt" data-no="57" data-ch="C" onclick="answer(57,'C')"><span class="badge">C</span><span>内存数据库</span></button><button class="opt" data-no="57" data-ch="D" onclick="answer(57,'D')"><span class="badge">D</span><span>多端分发</span></button></div>
+      <div class="result" id="r57" hidden></div>
+    </article>
+    <article class="q" id="q58">
+      <div class="qhead"><span class="qnum">58</span><span class="qtext">项目需要复杂图形界面与多步骤业务流程时，应优先选？</span><button class="redo" onclick="redo(58)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="58" data-ch="A" onclick="answer(58,'A')"><span class="badge">A</span><span>智能体</span></button><button class="opt" data-no="58" data-ch="B" onclick="answer(58,'B')"><span class="badge">B</span><span>低代码应用</span></button><button class="opt" data-no="58" data-ch="C" onclick="answer(58,'C')"><span class="badge">C</span><span>纯大模型对话</span></button><button class="opt" data-no="58" data-ch="D" onclick="answer(58,'D')"><span class="badge">D</span><span>知识库</span></button></div>
+      <div class="result" id="r58" hidden></div>
+    </article>
+    <article class="q" id="q59">
+      <div class="qhead"><span class="qnum">59</span><span class="qtext">下列通常不属于软件测试级别的是？</span><button class="redo" onclick="redo(59)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="59" data-ch="A" onclick="answer(59,'A')"><span class="badge">A</span><span>单元测试</span></button><button class="opt" data-no="59" data-ch="B" onclick="answer(59,'B')"><span class="badge">B</span><span>集成测试</span></button><button class="opt" data-no="59" data-ch="C" onclick="answer(59,'C')"><span class="badge">C</span><span>验收测试</span></button><button class="opt" data-no="59" data-ch="D" onclick="answer(59,'D')"><span class="badge">D</span><span>界面美化测试</span></button></div>
+      <div class="result" id="r59" hidden></div>
+    </article>
+    <article class="q" id="q60">
+      <div class="qhead"><span class="qnum">60</span><span class="qtext">黑盒测试常用技术是？</span><button class="redo" onclick="redo(60)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="60" data-ch="A" onclick="answer(60,'A')"><span class="badge">A</span><span>等价类划分与边界值分析</span></button><button class="opt" data-no="60" data-ch="B" onclick="answer(60,'B')"><span class="badge">B</span><span>语句覆盖</span></button><button class="opt" data-no="60" data-ch="C" onclick="answer(60,'C')"><span class="badge">C</span><span>分支覆盖</span></button><button class="opt" data-no="60" data-ch="D" onclick="answer(60,'D')"><span class="badge">D</span><span>代码审查</span></button></div>
+      <div class="result" id="r60" hidden></div>
+    </article>
+    <article class="q" id="q61">
+      <div class="qhead"><span class="qnum">61</span><span class="qtext">PMBOK 十大知识领域不包括？</span><button class="redo" onclick="redo(61)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="61" data-ch="A" onclick="answer(61,'A')"><span class="badge">A</span><span>范围管理</span></button><button class="opt" data-no="61" data-ch="B" onclick="answer(61,'B')"><span class="badge">B</span><span>进度管理</span></button><button class="opt" data-no="61" data-ch="C" onclick="answer(61,'C')"><span class="badge">C</span><span>质量管理</span></button><button class="opt" data-no="61" data-ch="D" onclick="answer(61,'D')"><span class="badge">D</span><span>烹饪管理</span></button></div>
+      <div class="result" id="r61" hidden></div>
+    </article>
+    <article class="q" id="q62">
+      <div class="qhead"><span class="qnum">62</span><span class="qtext">V 模型的核心思想是？</span><button class="redo" onclick="redo(62)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="62" data-ch="A" onclick="answer(62,'A')"><span class="badge">A</span><span>每个开发阶段对应一级测试，测试左移</span></button><button class="opt" data-no="62" data-ch="B" onclick="answer(62,'B')"><span class="badge">B</span><span>只写代码不测试</span></button><button class="opt" data-no="62" data-ch="C" onclick="answer(62,'C')"><span class="badge">C</span><span>测试放在最后</span></button><button class="opt" data-no="62" data-ch="D" onclick="answer(62,'D')"><span class="badge">D</span><span>取消设计</span></button></div>
+      <div class="result" id="r62" hidden></div>
+    </article>
+    <article class="q" id="q63">
+      <div class="qhead"><span class="qnum">63</span><span class="qtext">综合项目（Capstone）的定位是？</span><button class="redo" onclick="redo(63)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="63" data-ch="A" onclick="answer(63,'A')"><span class="badge">A</span><span>需求→设计→实现→测试的全流程闭环</span></button><button class="opt" data-no="63" data-ch="B" onclick="answer(63,'B')"><span class="badge">B</span><span>只写一份文档</span></button><button class="opt" data-no="63" data-ch="C" onclick="answer(63,'C')"><span class="badge">C</span><span>仅做演示 PPT</span></button><button class="opt" data-no="63" data-ch="D" onclick="answer(63,'D')"><span class="badge">D</span><span>无需测试</span></button></div>
+      <div class="result" id="r63" hidden></div>
+    </article>
+    <article class="q" id="q64">
+      <div class="qhead"><span class="qnum">64</span><span class="qtext">按层级与目标分类，下列系统中决策支持能力最强的是？</span><button class="redo" onclick="redo(64)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="64" data-ch="A" onclick="answer(64,'A')"><span class="badge">A</span><span>事务处理系统 TPS</span></button><button class="opt" data-no="64" data-ch="B" onclick="answer(64,'B')"><span class="badge">B</span><span>管理信息系统 MIS</span></button><button class="opt" data-no="64" data-ch="C" onclick="answer(64,'C')"><span class="badge">C</span><span>决策支持系统 DSS</span></button><button class="opt" data-no="64" data-ch="D" onclick="answer(64,'D')"><span class="badge">D</span><span>三者相同</span></button></div>
+      <div class="result" id="r64" hidden></div>
+    </article>
+    <article class="q" id="q65">
+      <div class="qhead"><span class="qnum">65</span><span class="qtext">在“输入—处理—输出”一般模型中，反馈的主要作用是？</span><button class="redo" onclick="redo(65)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="65" data-ch="A" onclick="answer(65,'A')"><span class="badge">A</span><span>增加冗余输出</span></button><button class="opt" data-no="65" data-ch="B" onclick="answer(65,'B')"><span class="badge">B</span><span>将输出回送为输入，用于自我修正与控制</span></button><button class="opt" data-no="65" data-ch="C" onclick="answer(65,'C')"><span class="badge">C</span><span>替代输入环节</span></button><button class="opt" data-no="65" data-ch="D" onclick="answer(65,'D')"><span class="badge">D</span><span>删除历史数据</span></button></div>
+      <div class="result" id="r65" hidden></div>
+    </article>
+    <article class="q" id="q66">
+      <div class="qhead"><span class="qnum">66</span><span class="qtext">数据字典对数据流程图中的“处理过程”应如何处理？</span><button class="redo" onclick="redo(66)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="66" data-ch="A" onclick="answer(66,'A')"><span class="badge">A</span><span>给出详细补充描述</span></button><button class="opt" data-no="66" data-ch="B" onclick="answer(66,'B')"><span class="badge">B</span><span>直接忽略</span></button><button class="opt" data-no="66" data-ch="C" onclick="answer(66,'C')"><span class="badge">C</span><span>合并到外部实体</span></button><button class="opt" data-no="66" data-ch="D" onclick="answer(66,'D')"><span class="badge">D</span><span>作为数据存储</span></button></div>
+      <div class="result" id="r66" hidden></div>
+    </article>
+    <article class="q" id="q67">
+      <div class="qhead"><span class="qnum">67</span><span class="qtext">系统运行中因外部环境变化而进行的修改属于？</span><button class="redo" onclick="redo(67)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="67" data-ch="A" onclick="answer(67,'A')"><span class="badge">A</span><span>纠错性维护</span></button><button class="opt" data-no="67" data-ch="B" onclick="answer(67,'B')"><span class="badge">B</span><span>适应性维护</span></button><button class="opt" data-no="67" data-ch="C" onclick="answer(67,'C')"><span class="badge">C</span><span>完善性维护</span></button><button class="opt" data-no="67" data-ch="D" onclick="answer(67,'D')"><span class="badge">D</span><span>预防性维护</span></button></div>
+      <div class="result" id="r67" hidden></div>
+    </article>
+    <article class="q" id="q68">
+      <div class="qhead"><span class="qnum">68</span><span class="qtext">信息系统审计的主要目标是？</span><button class="redo" onclick="redo(68)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="68" data-ch="A" onclick="answer(68,'A')"><span class="badge">A</span><span>评价系统的安全性与合规性</span></button><button class="opt" data-no="68" data-ch="B" onclick="answer(68,'B')"><span class="badge">B</span><span>编写业务代码</span></button><button class="opt" data-no="68" data-ch="C" onclick="answer(68,'C')"><span class="badge">C</span><span>设计用户界面</span></button><button class="opt" data-no="68" data-ch="D" onclick="answer(68,'D')"><span class="badge">D</span><span>采购硬件</span></button></div>
+      <div class="result" id="r68" hidden></div>
+    </article>
+    <article class="q" id="q69">
+      <div class="qhead"><span class="qnum">69</span><span class="qtext">信息系统监理“三控两管一协调”中的“三控”指？</span><button class="redo" onclick="redo(69)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="69" data-ch="A" onclick="answer(69,'A')"><span class="badge">A</span><span>质量、进度、投资控制</span></button><button class="opt" data-no="69" data-ch="B" onclick="answer(69,'B')"><span class="badge">B</span><span>人员、设备、场地控制</span></button><button class="opt" data-no="69" data-ch="C" onclick="answer(69,'C')"><span class="badge">C</span><span>需求、设计、测试控制</span></button><button class="opt" data-no="69" data-ch="D" onclick="answer(69,'D')"><span class="badge">D</span><span>风险、成本、合同控制</span></button></div>
+      <div class="result" id="r69" hidden></div>
+    </article>
+    <article class="q" id="q70">
+      <div class="qhead"><span class="qnum">70</span><span class="qtext">诺兰阶段模型中，信息系统发展走向成熟的标志是？</span><button class="redo" onclick="redo(70)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="70" data-ch="A" onclick="answer(70,'A')"><span class="badge">A</span><span>数据管理成为核心</span></button><button class="opt" data-no="70" data-ch="B" onclick="answer(70,'B')"><span class="badge">B</span><span>停止投资</span></button><button class="opt" data-no="70" data-ch="C" onclick="answer(70,'C')"><span class="badge">C</span><span>取消 IT 部门</span></button><button class="opt" data-no="70" data-ch="D" onclick="answer(70,'D')"><span class="badge">D</span><span>仅保留单机应用</span></button></div>
+      <div class="result" id="r70" hidden></div>
+    </article>
+    <article class="q" id="q71">
+      <div class="qhead"><span class="qnum">71</span><span class="qtext">对&quot;智能体&quot;最恰当的描述是？</span><button class="redo" onclick="redo(71)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="71" data-ch="A" onclick="answer(71,'A')"><span class="badge">A</span><span>只能按固定脚本执行的程序</span></button><button class="opt" data-no="71" data-ch="B" onclick="answer(71,'B')"><span class="badge">B</span><span>以大语言模型为认知核心，能感知、决策并采取行动的软件系统</span></button><button class="opt" data-no="71" data-ch="C" onclick="answer(71,'C')"><span class="badge">C</span><span>不需要任何数据的程序</span></button><button class="opt" data-no="71" data-ch="D" onclick="answer(71,'D')"><span class="badge">D</span><span>等同于传统数据库</span></button></div>
+      <div class="result" id="r71" hidden></div>
+    </article>
+    <article class="q" id="q72">
+      <div class="qhead"><span class="qnum">72</span><span class="qtext">智能体的&quot;记忆&quot;能力最接近信息系统中的哪类职能？</span><button class="redo" onclick="redo(72)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="72" data-ch="A" onclick="answer(72,'A')"><span class="badge">A</span><span>数据采集</span></button><button class="opt" data-no="72" data-ch="B" onclick="answer(72,'B')"><span class="badge">B</span><span>信息处理</span></button><button class="opt" data-no="72" data-ch="C" onclick="answer(72,'C')"><span class="badge">C</span><span>数据存储与知识管理</span></button><button class="opt" data-no="72" data-ch="D" onclick="answer(72,'D')"><span class="badge">D</span><span>结果输出</span></button></div>
+      <div class="result" id="r72" hidden></div>
+    </article>
+    <article class="q" id="q73">
+      <div class="qhead"><span class="qnum">73</span><span class="qtext">智能体&quot;感知—决策—行动&quot;循环与瀑布式开发的根本区别是？</span><button class="redo" onclick="redo(73)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="73" data-ch="A" onclick="answer(73,'A')"><span class="badge">A</span><span>无需需求分析</span></button><button class="opt" data-no="73" data-ch="B" onclick="answer(73,'B')"><span class="badge">B</span><span>它是带反馈的自适应闭环，可据环境变化调整</span></button><button class="opt" data-no="73" data-ch="C" onclick="answer(73,'C')"><span class="badge">C</span><span>瀑布式也能自动修正计划</span></button><button class="opt" data-no="73" data-ch="D" onclick="answer(73,'D')"><span class="badge">D</span><span>二者没有区别</span></button></div>
+      <div class="result" id="r73" hidden></div>
+    </article>
+    <article class="q" id="q74">
+      <div class="qhead"><span class="qnum">74</span><span class="qtext">&quot;提示词即策略（prompt as policy）&quot;意指？</span><button class="redo" onclick="redo(74)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="74" data-ch="A" onclick="answer(74,'A')"><span class="badge">A</span><span>提示词决定大模型的行为策略</span></button><button class="opt" data-no="74" data-ch="B" onclick="answer(74,'B')"><span class="badge">B</span><span>提示词是登录密码</span></button><button class="opt" data-no="74" data-ch="C" onclick="answer(74,'C')"><span class="badge">C</span><span>策略与提示词无关</span></button><button class="opt" data-no="74" data-ch="D" onclick="answer(74,'D')"><span class="badge">D</span><span>提示词仅用于排版</span></button></div>
+      <div class="result" id="r74" hidden></div>
+    </article>
+    <article class="q" id="q75">
+      <div class="qhead"><span class="qnum">75</span><span class="qtext">学界刻画智能体行为属性的&quot;四要素&quot;通常不包括？</span><button class="redo" onclick="redo(75)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="75" data-ch="A" onclick="answer(75,'A')"><span class="badge">A</span><span>自主性</span></button><button class="opt" data-no="75" data-ch="B" onclick="answer(75,'B')"><span class="badge">B</span><span>反应性</span></button><button class="opt" data-no="75" data-ch="C" onclick="answer(75,'C')"><span class="badge">C</span><span>社会性</span></button><button class="opt" data-no="75" data-ch="D" onclick="answer(75,'D')"><span class="badge">D</span><span>盈利性</span></button></div>
+      <div class="result" id="r75" hidden></div>
+    </article>
+    <article class="q" id="q76">
+      <div class="qhead"><span class="qnum">76</span><span class="qtext">本课程统一选用扣子（Coze）作为实践平台，主要原因是？</span><button class="redo" onclick="redo(76)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="76" data-ch="A" onclick="answer(76,'A')"><span class="badge">A</span><span>需要大量编程基础</span></button><button class="opt" data-no="76" data-ch="B" onclick="answer(76,'B')"><span class="badge">B</span><span>零代码友好、知识库能力强、国内合规可落地</span></button><button class="opt" data-no="76" data-ch="C" onclick="answer(76,'C')"><span class="badge">C</span><span>仅支持英文</span></button><button class="opt" data-no="76" data-ch="D" onclick="answer(76,'D')"><span class="badge">D</span><span>没有发布渠道</span></button></div>
+      <div class="result" id="r76" hidden></div>
+    </article>
+    <article class="q" id="q77">
+      <div class="qhead"><span class="qnum">77</span><span class="qtext">智能体项目立项时，数据合规问题主要属于哪类可行性？</span><button class="redo" onclick="redo(77)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="77" data-ch="A" onclick="answer(77,'A')"><span class="badge">A</span><span>技术可行性</span></button><button class="opt" data-no="77" data-ch="B" onclick="answer(77,'B')"><span class="badge">B</span><span>经济可行性</span></button><button class="opt" data-no="77" data-ch="C" onclick="answer(77,'C')"><span class="badge">C</span><span>法律可行性</span></button><button class="opt" data-no="77" data-ch="D" onclick="answer(77,'D')"><span class="badge">D</span><span>操作可行性</span></button></div>
+      <div class="result" id="r77" hidden></div>
+    </article>
+    <article class="q" id="q78">
+      <div class="qhead"><span class="qnum">78</span><span class="qtext">最小可行智能体（MVP）的核心目的是？</span><button class="redo" onclick="redo(78)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="78" data-ch="A" onclick="answer(78,'A')"><span class="badge">A</span><span>一次性做全所有功能</span></button><button class="opt" data-no="78" data-ch="B" onclick="answer(78,'B')"><span class="badge">B</span><span>先验证核心假设，再逐步扩展</span></button><button class="opt" data-no="78" data-ch="C" onclick="answer(78,'C')"><span class="badge">C</span><span>省去测试环节</span></button><button class="opt" data-no="78" data-ch="D" onclick="answer(78,'D')"><span class="badge">D</span><span>直接上线收费</span></button></div>
+      <div class="result" id="r78" hidden></div>
+    </article>
+    <article class="q" id="q79">
+      <div class="qhead"><span class="qnum">79</span><span class="qtext">调用大模型或插件时，通常消耗的是？</span><button class="redo" onclick="redo(79)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="79" data-ch="A" onclick="answer(79,'A')"><span class="badge">A</span><span>电竞积分</span></button><button class="opt" data-no="79" data-ch="B" onclick="answer(79,'B')"><span class="badge">B</span><span>平台积分（调用额度）</span></button><button class="opt" data-no="79" data-ch="C" onclick="answer(79,'C')"><span class="badge">C</span><span>人民币现金直接扣除</span></button><button class="opt" data-no="79" data-ch="D" onclick="answer(79,'D')"><span class="badge">D</span><span>不消耗任何资源</span></button></div>
+      <div class="result" id="r79" hidden></div>
+    </article>
+    <article class="q" id="q80">
+      <div class="qhead"><span class="qnum">80</span><span class="qtext">智能体项目立项书通常应明确&quot;做什么&quot;与？</span><button class="redo" onclick="redo(80)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="80" data-ch="A" onclick="answer(80,'A')"><span class="badge">A</span><span>&quot;不做什么&quot;（范围边界）</span></button><button class="opt" data-no="80" data-ch="B" onclick="answer(80,'B')"><span class="badge">B</span><span>用户生日</span></button><button class="opt" data-no="80" data-ch="C" onclick="answer(80,'C')"><span class="badge">C</span><span>公司股价</span></button><button class="opt" data-no="80" data-ch="D" onclick="answer(80,'D')"><span class="badge">D</span><span>天气情况</span></button></div>
+      <div class="result" id="r80" hidden></div>
+    </article>
+    <article class="q" id="q81">
+      <div class="qhead"><span class="qnum">81</span><span class="qtext">在 Coze 中，智能体的系统提示词最适合比作？</span><button class="redo" onclick="redo(81)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="81" data-ch="A" onclick="answer(81,'A')"><span class="badge">A</span><span>一份可运行的需求规格说明书</span></button><button class="opt" data-no="81" data-ch="B" onclick="answer(81,'B')"><span class="badge">B</span><span>数据库备份</span></button><button class="opt" data-no="81" data-ch="C" onclick="answer(81,'C')"><span class="badge">C</span><span>服务器 IP</span></button><button class="opt" data-no="81" data-ch="D" onclick="answer(81,'D')"><span class="badge">D</span><span>用户密码</span></button></div>
+      <div class="result" id="r81" hidden></div>
+    </article>
+    <article class="q" id="q82">
+      <div class="qhead"><span class="qnum">82</span><span class="qtext">下列更适合做成固定&quot;工作流&quot;而非&quot;智能体&quot;的是？</span><button class="redo" onclick="redo(82)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="82" data-ch="A" onclick="answer(82,'A')"><span class="badge">A</span><span>费用报销审批（&lt;500 元由部门经理批准）</span></button><button class="opt" data-no="82" data-ch="B" onclick="answer(82,'B')"><span class="badge">B</span><span>规划一次厦门之旅</span></button><button class="opt" data-no="82" data-ch="C" onclick="answer(82,'C')"><span class="badge">C</span><span>撰写调研报告</span></button><button class="opt" data-no="82" data-ch="D" onclick="answer(82,'D')"><span class="badge">D</span><span>开放闲聊助手</span></button></div>
+      <div class="result" id="r82" hidden></div>
+    </article>
+    <article class="q" id="q83">
+      <div class="qhead"><span class="qnum">83</span><span class="qtext">对话式需求获取的本质是？</span><button class="redo" onclick="redo(83)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="83" data-ch="A" onclick="answer(83,'A')"><span class="badge">A</span><span>自然语言提示即一种轻量级需求获取方式</span></button><button class="opt" data-no="83" data-ch="B" onclick="answer(83,'B')"><span class="badge">B</span><span>完全不需要分析</span></button><button class="opt" data-no="83" data-ch="C" onclick="answer(83,'C')"><span class="badge">C</span><span>只问用户要什么颜色</span></button><button class="opt" data-no="83" data-ch="D" onclick="answer(83,'D')"><span class="badge">D</span><span>直接写代码</span></button></div>
+      <div class="result" id="r83" hidden></div>
+    </article>
+    <article class="q" id="q84">
+      <div class="qhead"><span class="qnum">84</span><span class="qtext">知识库《AI 辅助下的需求探索》提示词的主要用途是？</span><button class="redo" onclick="redo(84)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="84" data-ch="A" onclick="answer(84,'A')"><span class="badge">A</span><span>把一句话需求补全为完整需求文档</span></button><button class="opt" data-no="84" data-ch="B" onclick="answer(84,'B')"><span class="badge">B</span><span>生成图片</span></button><button class="opt" data-no="84" data-ch="C" onclick="answer(84,'C')"><span class="badge">C</span><span>训练大模型</span></button><button class="opt" data-no="84" data-ch="D" onclick="answer(84,'D')"><span class="badge">D</span><span>部署服务器</span></button></div>
+      <div class="result" id="r84" hidden></div>
+    </article>
+    <article class="q" id="q85">
+      <div class="qhead"><span class="qnum">85</span><span class="qtext">希望智能体&quot;自动获取实时天气&quot;，应优先使用哪类组件？</span><button class="redo" onclick="redo(85)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="85" data-ch="A" onclick="answer(85,'A')"><span class="badge">A</span><span>卡片</span></button><button class="opt" data-no="85" data-ch="B" onclick="answer(85,'B')"><span class="badge">B</span><span>插件（天气 API）</span></button><button class="opt" data-no="85" data-ch="C" onclick="answer(85,'C')"><span class="badge">C</span><span>变量</span></button><button class="opt" data-no="85" data-ch="D" onclick="answer(85,'D')"><span class="badge">D</span><span>记忆库</span></button></div>
+      <div class="result" id="r85" hidden></div>
+    </article>
+    <article class="q" id="q86">
+      <div class="qhead"><span class="qnum">86</span><span class="qtext">关于工作流与对话流，正确的是？</span><button class="redo" onclick="redo(86)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="86" data-ch="A" onclick="answer(86,'A')"><span class="badge">A</span><span>工作流适合步骤明确、结果可控；对话流能维持上下文，适合长时间连续交互</span></button><button class="opt" data-no="86" data-ch="B" onclick="answer(86,'B')"><span class="badge">B</span><span>对话流不支持读取历史对话</span></button><button class="opt" data-no="86" data-ch="C" onclick="answer(86,'C')"><span class="badge">C</span><span>工作流不支持插件节点</span></button><button class="opt" data-no="86" data-ch="D" onclick="answer(86,'D')"><span class="badge">D</span><span>两者完全相同</span></button></div>
+      <div class="result" id="r86" hidden></div>
+    </article>
+    <article class="q" id="q87">
+      <div class="qhead"><span class="qnum">87</span><span class="qtext">Coze 中&quot;人设与回复逻辑&quot;面板相当于智能体的？</span><button class="redo" onclick="redo(87)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="87" data-ch="A" onclick="answer(87,'A')"><span class="badge">A</span><span>数据库备份</span></button><button class="opt" data-no="87" data-ch="B" onclick="answer(87,'B')"><span class="badge">B</span><span>大脑 / 需求规格（定义角色与规则）</span></button><button class="opt" data-no="87" data-ch="C" onclick="answer(87,'C')"><span class="badge">C</span><span>服务器 IP</span></button><button class="opt" data-no="87" data-ch="D" onclick="answer(87,'D')"><span class="badge">D</span><span>用户密码</span></button></div>
+      <div class="result" id="r87" hidden></div>
+    </article>
+    <article class="q" id="q88">
+      <div class="qhead"><span class="qnum">88</span><span class="qtext">防御性设计强调为工作流增加？</span><button class="redo" onclick="redo(88)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="88" data-ch="A" onclick="answer(88,'A')"><span class="badge">A</span><span>更多动画</span></button><button class="opt" data-no="88" data-ch="B" onclick="answer(88,'B')"><span class="badge">B</span><span>异常 / 兜底分支（如选择器&quot;否则&quot;）</span></button><button class="opt" data-no="88" data-ch="C" onclick="answer(88,'C')"><span class="badge">C</span><span>广告弹窗</span></button><button class="opt" data-no="88" data-ch="D" onclick="answer(88,'D')"><span class="badge">D</span><span>隐藏按钮</span></button></div>
+      <div class="result" id="r88" hidden></div>
+    </article>
+    <article class="q" id="q89">
+      <div class="qhead"><span class="qnum">89</span><span class="qtext">RAG 的正确流程顺序是？</span><button class="redo" onclick="redo(89)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="89" data-ch="A" onclick="answer(89,'A')"><span class="badge">A</span><span>生成→检索→增强</span></button><button class="opt" data-no="89" data-ch="B" onclick="answer(89,'B')"><span class="badge">B</span><span>检索→增强→生成</span></button><button class="opt" data-no="89" data-ch="C" onclick="answer(89,'C')"><span class="badge">C</span><span>增强→生成→检索</span></button><button class="opt" data-no="89" data-ch="D" onclick="answer(89,'D')"><span class="badge">D</span><span>生成→增强→检索</span></button></div>
+      <div class="result" id="r89" hidden></div>
+    </article>
+    <article class="q" id="q90">
+      <div class="qhead"><span class="qnum">90</span><span class="qtext">&quot;校园专业代码查询&quot;助手的专业表存于 Excel，应选用哪类知识库？</span><button class="redo" onclick="redo(90)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="90" data-ch="A" onclick="answer(90,'A')"><span class="badge">A</span><span>文本类型</span></button><button class="opt" data-no="90" data-ch="B" onclick="answer(90,'B')"><span class="badge">B</span><span>表格类型</span></button><button class="opt" data-no="90" data-ch="C" onclick="answer(90,'C')"><span class="badge">C</span><span>图片类型</span></button><button class="opt" data-no="90" data-ch="D" onclick="answer(90,'D')"><span class="badge">D</span><span>任意均可</span></button></div>
+      <div class="result" id="r90" hidden></div>
+    </article>
+    <article class="q" id="q91">
+      <div class="qhead"><span class="qnum">91</span><span class="qtext">关于知识库召回与排序，正确的是？</span><button class="redo" onclick="redo(91)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="91" data-ch="A" onclick="answer(91,'A')"><span class="badge">A</span><span>召回负责查全，排序负责查准</span></button><button class="opt" data-no="91" data-ch="B" onclick="answer(91,'B')"><span class="badge">B</span><span>召回负责查准</span></button><button class="opt" data-no="91" data-ch="C" onclick="answer(91,'C')"><span class="badge">C</span><span>排序负责查全</span></button><button class="opt" data-no="91" data-ch="D" onclick="answer(91,'D')"><span class="badge">D</span><span>二者无关</span></button></div>
+      <div class="result" id="r91" hidden></div>
+    </article>
+    <article class="q" id="q92">
+      <div class="qhead"><span class="qnum">92</span><span class="qtext">从&quot;提示工程&quot;升级到&quot;上下文工程&quot;，关键是？</span><button class="redo" onclick="redo(92)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="92" data-ch="A" onclick="answer(92,'A')"><span class="badge">A</span><span>系统化组织进入模型的全部上下文（指令 / 知识 / 工具 / 记忆 / 历史）</span></button><button class="opt" data-no="92" data-ch="B" onclick="answer(92,'B')"><span class="badge">B</span><span>只写更长的提示词</span></button><button class="opt" data-no="92" data-ch="C" onclick="answer(92,'C')"><span class="badge">C</span><span>关闭记忆</span></button><button class="opt" data-no="92" data-ch="D" onclick="answer(92,'D')"><span class="badge">D</span><span>删除知识库</span></button></div>
+      <div class="result" id="r92" hidden></div>
+    </article>
+    <article class="q" id="q93">
+      <div class="qhead"><span class="qnum">93</span><span class="qtext">希望智能体&quot;记住每位用户的昵称与学习进度&quot;并沉淀长期偏好画像，应优先使用？</span><button class="redo" onclick="redo(93)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="93" data-ch="A" onclick="answer(93,'A')"><span class="badge">A</span><span>变量</span></button><button class="opt" data-no="93" data-ch="B" onclick="answer(93,'B')"><span class="badge">B</span><span>官方插件</span></button><button class="opt" data-no="93" data-ch="C" onclick="answer(93,'C')"><span class="badge">C</span><span>图片知识库</span></button><button class="opt" data-no="93" data-ch="D" onclick="answer(93,'D')"><span class="badge">D</span><span>记忆库</span></button></div>
+      <div class="result" id="r93" hidden></div>
+    </article>
+    <article class="q" id="q94">
+      <div class="qhead"><span class="qnum">94</span><span class="qtext">关于知识组织与多模态，下列说法错误的是？</span><button class="redo" onclick="redo(94)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="94" data-ch="A" onclick="answer(94,'A')"><span class="badge">A</span><span>叙词表包含&quot;用 / 代 / 属 / 分 / 参&quot;规范关系</span></button><button class="opt" data-no="94" data-ch="B" onclick="answer(94,'B')"><span class="badge">B</span><span>本体（Ontology）常用 OWL 等形式化语言描述</span></button><button class="opt" data-no="94" data-ch="C" onclick="answer(94,'C')"><span class="badge">C</span><span>知识图谱本质上是实体—关系网络，支持推理与链接</span></button><button class="opt" data-no="94" data-ch="D" onclick="answer(94,'D')"><span class="badge">D</span><span>多模态智能体只能处理图像，不能同时处理文本与音频</span></button></div>
+      <div class="result" id="r94" hidden></div>
+    </article>
+    <article class="q" id="q95">
+      <div class="qhead"><span class="qnum">95</span><span class="qtext">BPMN 是指？</span><button class="redo" onclick="redo(95)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="95" data-ch="A" onclick="answer(95,'A')"><span class="badge">A</span><span>业务流程建模与标注（统一流程图形语言）</span></button><button class="opt" data-no="95" data-ch="B" onclick="answer(95,'B')"><span class="badge">B</span><span>一种数据库</span></button><button class="opt" data-no="95" data-ch="C" onclick="answer(95,'C')"><span class="badge">C</span><span>前端框架</span></button><button class="opt" data-no="95" data-ch="D" onclick="answer(95,'D')"><span class="badge">D</span><span>操作系统</span></button></div>
+      <div class="result" id="r95" hidden></div>
+    </article>
+    <article class="q" id="q96">
+      <div class="qhead"><span class="qnum">96</span><span class="qtext">多智能体系统（MAS）中，一个 Agent 通常刻画为？</span><button class="redo" onclick="redo(96)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="96" data-ch="A" onclick="answer(96,'A')"><span class="badge">A</span><span>角色 + 目标 + 结构</span></button><button class="opt" data-no="96" data-ch="B" onclick="answer(96,'B')"><span class="badge">B</span><span>仅一个函数</span></button><button class="opt" data-no="96" data-ch="C" onclick="answer(96,'C')"><span class="badge">C</span><span>一张图片</span></button><button class="opt" data-no="96" data-ch="D" onclick="answer(96,'D')"><span class="badge">D</span><span>一个数据库表</span></button></div>
+      <div class="result" id="r96" hidden></div>
+    </article>
+    <article class="q" id="q97">
+      <div class="qhead"><span class="qnum">97</span><span class="qtext">任务相互独立、需大规模并行生成 100 张图，应选？</span><button class="redo" onclick="redo(97)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="97" data-ch="A" onclick="answer(97,'A')"><span class="badge">A</span><span>循环节点</span></button><button class="opt" data-no="97" data-ch="B" onclick="answer(97,'B')"><span class="badge">B</span><span>批处理节点</span></button><button class="opt" data-no="97" data-ch="C" onclick="answer(97,'C')"><span class="badge">C</span><span>变量聚合节点</span></button><button class="opt" data-no="97" data-ch="D" onclick="answer(97,'D')"><span class="badge">D</span><span>选择器节点</span></button></div>
+      <div class="result" id="r97" hidden></div>
+    </article>
+    <article class="q" id="q98">
+      <div class="qhead"><span class="qnum">98</span><span class="qtext">Coze AI 编程的核心闭环是？</span><button class="redo" onclick="redo(98)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="98" data-ch="A" onclick="answer(98,'A')"><span class="badge">A</span><span>编写→编译→运行</span></button><button class="opt" data-no="98" data-ch="B" onclick="answer(98,'B')"><span class="badge">B</span><span>描述→预览→对话修正</span></button><button class="opt" data-no="98" data-ch="C" onclick="answer(98,'C')"><span class="badge">C</span><span>设计→编码→测试</span></button><button class="opt" data-no="98" data-ch="D" onclick="answer(98,'D')"><span class="badge">D</span><span>需求→采购→上线</span></button></div>
+      <div class="result" id="r98" hidden></div>
+    </article>
+    <article class="q" id="q99">
+      <div class="qhead"><span class="qnum">99</span><span class="qtext">智能体发布后修改提示词，必须重新发布才能生效吗？</span><button class="redo" onclick="redo(99)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="99" data-ch="A" onclick="answer(99,'A')"><span class="badge">A</span><span>否，知识库/提示词支持热更新</span></button><button class="opt" data-no="99" data-ch="B" onclick="answer(99,'B')"><span class="badge">B</span><span>是，必须重新发布</span></button><button class="opt" data-no="99" data-ch="C" onclick="answer(99,'C')"><span class="badge">C</span><span>无法修改</span></button><button class="opt" data-no="99" data-ch="D" onclick="answer(99,'D')"><span class="badge">D</span><span>只能等下一年</span></button></div>
+      <div class="result" id="r99" hidden></div>
+    </article>
+    <article class="q" id="q100">
+      <div class="qhead"><span class="qnum">100</span><span class="qtext">关于智能体安全护栏，合理的建议是？</span><button class="redo" onclick="redo(100)" hidden>重做</button></div>
+      <div class="opts"><button class="opt" data-no="100" data-ch="A" onclick="answer(100,'A')"><span class="badge">A</span><span>权限最小化 + 高风险决策保留人工兜底</span></button><button class="opt" data-no="100" data-ch="B" onclick="answer(100,'B')"><span class="badge">B</span><span>授予无限权限</span></button><button class="opt" data-no="100" data-ch="C" onclick="answer(100,'C')"><span class="badge">C</span><span>全权委托 AI 决策</span></button><button class="opt" data-no="100" data-ch="D" onclick="answer(100,'D')"><span class="badge">D</span><span>关闭所有日志</span></button></div>
+      <div class="result" id="r100" hidden></div>
+    </article>
+  <div class="foot">共 100 题 · 信息系统分析与设计 70 题 / 智能体 30 题 · 自测数据仅保存在当前页面</div>
+</main>
+<script>
+const DATA=[{"no":1,"text":"系统最本质的定义特征是？","options":["由若干独立要素简单叠加而成的集合","具有可测量物理边界的封闭实体","由相互联系和相互制约的若干组成部分结合成的、具有特定功能的有机整体","能通过数学公式精确描述其输入输出关系的黑箱"],"answer":"C","explain":"系统是由相互联系、相互制约的要素构成的有机整体，强调结构与功能涌现，而非简单叠加。","category":"isad"},{"no":2,"text":"按复杂程度分类，系统的九个等级由低到高可归纳为三个层次，正确的是？","options":["生物—物理—人类社会及宇宙","物理—生物—人类社会及宇宙","化学—生物—人类社会及宇宙","生物—化学—人类社会及宇宙"],"answer":"B","explain":"系统按复杂程度由低到高为物理、生物、人类社会及宇宙三个层次。","category":"isad"},{"no":3,"text":"WSR 方法论依次确立的实践准则是？","options":["通人理—明事理—懂物理","明事理—懂物理—通人理","懂物理—明事理—通人理","懂物理—通人理—明事理"],"answer":"C","explain":"WSR 方法论依次是懂物理、明事理、通人理，不可颠倒。","category":"isad"},{"no":4,"text":"最能体现数据与信息、知识、智慧之间增值关系的是？","options":["数据经过处理成为信息，信息经过分析成为知识，知识指导行动形成智慧","数据就是智慧","信息和知识之间没有联系","智慧是数据的简单集合"],"answer":"A","explain":"数据处理成信息，信息经分析成知识，知识指导行动形成智慧，体现逐级增值。","category":"isad"},{"no":5,"text":"以客户为中心，为企业销售、客户服务和决策支持提供管理平台的系统是？","options":["ERP 系统","CRM 系统","SCM 系统","OA 系统"],"answer":"B","explain":"CRM 以客户为中心，覆盖销售、客户服务与决策支持。","category":"isad"},{"no":6,"text":"关于信息、管理和信息系统三者关系，正确的是？","options":["信息是手段，管理是目的，信息系统是主体","信息是主体，管理是手段，信息系统是目的","信息是目的，管理是主体，信息系统是手段","信息是主体，管理是目的，信息系统是手段"],"answer":"D","explain":"信息是主体，管理是目的，信息系统是实现管理的手段。","category":"isad"},{"no":7,"text":"下列哪一项不属于信息系统建设的\"技术复杂性\"范畴？","options":["计算机硬件与软件技术快速演进与兼容性挑战","组织内不同部门间管理思想与制度惯例的差异性","人工智能算法在决策支持中的可解释性与可靠性问题","多源异构数据采集、清洗与实时存储的技术集成难度"],"answer":"B","explain":"部门间管理思想与制度差异属于组织复杂性，而非技术复杂性。","category":"isad"},{"no":8,"text":"系统方法在信息系统建设中的应用不包括？","options":["自由生命周期阶段与反复迭代相结合","还原论与整体论相结合","微观分析与宏观综合相结合","定性判断与定量计算相结合"],"answer":"A","explain":"系统方法强调生命周期阶段与反复迭代结合，并非“自由”生命周期。","category":"isad"},{"no":9,"text":"描述一个职位从\"发布\"到\"关闭\"所经历的多种状态及其触发事件的 UML 图是？","options":["用例图","顺序图","状态图","类图"],"answer":"C","explain":"状态图刻画对象在事件触发下的状态迁移。","category":"isad"},{"no":10,"text":"SOA 强调服务具有\"对外定义良好的接口和契约\"，这一特性主要体现的原则是？","options":["松耦合","平台无关性","服务重用","接口契约化"],"answer":"D","explain":"对外定义良好的接口和契约直接体现接口契约化原则。","category":"isad"},{"no":11,"text":"系统规划质量与开发质量共同决定系统成效。最可能导致\"混乱的系统\"的组合是？","options":["好的规划 + 好的开发","好的规划 + 差的开发","差的规划 + 好的开发","差的规划 + 差的开发"],"answer":"D","explain":"规划与开发双差必然导致系统混乱。","category":"isad"},{"no":12,"text":"信息系统规划的技术与方法不包括？","options":["战略目标集转移法（SST）","企业系统规划法（BSP）","价值生命周期分析法","关键成功因素法（CSF）"],"answer":"C","explain":"经典规划方法含 SST、BSP、CSF 等，价值生命周期分析法不在其列。","category":"isad"},{"no":13,"text":"IT 治理的根本目的是？","options":["提升 IT 部门的技术研发能力","实现信息技术的商业价值，并支撑组织业务战略","降低信息化建设的硬件采购成本","确保 CIO 拥有最高行政决策权"],"answer":"B","explain":"IT 治理旨在实现商业价值并支撑组织业务战略。","category":"isad"},{"no":14,"text":"系统分析师在系统分析阶段的主要任务是？","options":["编写系统设计说明书","充分理解用户需求并用系统分析说明书表达","进行系统实施","负责系统维护"],"answer":"B","explain":"系统分析师的核心任务是理解需求并用系统分析说明书表达。","category":"isad"},{"no":15,"text":"关于系统需求，描述正确的是？","options":["功能性需求主要涉及性能、可靠性和安全性等质量特性","技术性需求是系统必须完成的活动或过程","功能性需求是根据业务过程和业务规则确定的","技术性需求与业务流程无关"],"answer":"C","explain":"功能性需求由业务过程与业务规则确定。","category":"isad"},{"no":16,"text":"用例建模中，参与者（Actor）指的是？","options":["系统内部的模块","系统之外与系统进行交互的任何事物","仅指系统管理员","仅指数据库"],"answer":"B","explain":"参与者是系统之外与系统交互的任何事物，不限于人或角色。","category":"isad"},{"no":17,"text":"关于用例的前置条件和后置条件，正确的是？","options":["前置条件是用例结束后系统需要保证成立的条件","后置条件是用例开始前系统需要保证为真的条件","前置条件不满足时，用例无法被启动","所有用例都必须同时具备前置和后置条件"],"answer":"C","explain":"前置条件是启动用例前必须满足的条件，不满足则无法启动。","category":"isad"},{"no":18,"text":"代码片段 int add(int a,int b) 与 double add(double a,double b) 体现的是？","options":["动态多态（运行时多态）","静态多态（编译时多态）","既不是动态也不是静态多态","混合多态"],"answer":"B","explain":"同名方法参数类型不同在编译期决定调用，属于静态多态。","category":"isad"},{"no":19,"text":"最适合采用\"规格说明（Specification）\"而非建立多个子类建模的场景是？","options":["不同出版社的图书有不同封面设计规范","医生职称分住院、主治、副主任、主任医师且随年限晋升","商品分电子产品、服装、食品且各有专属属性","课程类型分必修、选修、实践且一经设定不可更改"],"answer":"B","explain":"属性随年限等状态变化宜用规格说明刻画，而非大量子类。","category":"isad"},{"no":20,"text":"关于 UML 状态图中的初态（initial state），正确的是？","options":["可以有多个初态，表示对象可能从多种方式被创建","初态用空心圆表示","初态是复合状态的一种特例","初态有且仅有一个，用实心圆表示"],"answer":"D","explain":"UML 状态图中有且仅有一个初态，用实心圆表示。","category":"isad"},{"no":21,"text":"系统设计的目标包括？","options":["功能、效率、可靠性、工作质量、可变更性、经济性","硬件配置、网络速度、用户数量","界面美观、用户反馈、市场占有率","开发人员数量、开发周期、测试用例数量"],"answer":"A","explain":"设计目标包括功能、效率、可靠性、工作质量、可变更性与经济性。","category":"isad"},{"no":22,"text":"信息系统设计内容通常包括的五大部分是？","options":["应用架构、接口层、业务逻辑层、数据层、技术架构设计","应用架构、用户体验、业务逻辑层、数据层、技术架构设计","应用架构、接口层、业务逻辑层、数据层、测试架构设计","应用架构、接口层、业务逻辑层、数据层、网络架构设计"],"answer":"A","explain":"五大设计内容为应用架构、接口层、业务逻辑层、数据层与技术架构。","category":"isad"},{"no":23,"text":"被认为是最高级别的内聚类型是？","options":["偶然内聚","通信内聚","功能内聚","逻辑内聚"],"answer":"C","explain":"功能内聚要求模块只完成单一功能，是最高级别内聚。","category":"isad"},{"no":24,"text":"关于\"架构\"与\"结构\"的关系，正确的是？","options":["架构是结构的具体实现，结构是架构的抽象表达","架构与结构完全等价，可互换使用","架构是高层抽象的设计决策，相同架构下允许存在多种具体结构","结构决定架构，架构必须严格遵循结构的物理约束"],"answer":"C","explain":"架构是高层设计决策，同一架构下允许存在多种具体结构。","category":"isad"},{"no":25,"text":"下列框架中，不属于微服务架构支持框架的是？","options":["Spring Cloud","Dubbo","Django","Istio"],"answer":"C","explain":"Django 是通用 Web 框架，不属于典型微服务支持框架。","category":"isad"},{"no":26,"text":"信息系统接口层设计主要涵盖的两类接口是？","options":["硬件接口与软件接口","内部接口与外部接口","软件系统与人的接口、软件系统与软件系统之间的接口","同步接口与异步接口"],"answer":"C","explain":"接口层包括软件系统与人的接口、软件系统与软件系统的接口。","category":"isad"},{"no":27,"text":"UML 顺序图中，表示对象实例化（如调用 new 操作符）的消息类型是？","options":["返回消息","自身消息","create 消息","嵌套消息"],"answer":"C","explain":"顺序图中 create 消息用于表示对象实例化。","category":"isad"},{"no":28,"text":"Christopher Alexander 对\"模式\"的经典定义强调其由哪三部分构成？","options":["目标、路径、结果","环境、问题、解决方案","上下文、动机、实现","抽象、封装、继承"],"answer":"B","explain":"Alexander 定义模式由环境、问题与解决方案三部分构成。","category":"isad"},{"no":29,"text":"面向服务设计中，关于\"系统操作\"最准确的定义是？","options":["系统内部模块间调用函数接口，与外部用户无关","代表一个外部请求，是系统为完成某项任务而执行的一组动作","等同于数据库中的一条 SQL 语句","指微服务容器的启动与销毁，属于运维行为"],"answer":"B","explain":"系统操作代表外部请求，是系统完成某项任务的一组动作。","category":"isad"},{"no":30,"text":"服务设计应遵循的原则不包括？","options":["领域驱动和独立数据存储原则","单一职责和开源原则","单一职责和闭包原则","两张披萨和轻量级通信原则"],"answer":"B","explain":"开源与否不是服务设计原则，其余三项均为典型原则。","category":"isad"},{"no":31,"text":"关系数据模型的主要特点是？","options":["用二维表格表示实体和实体之间的联系","用树形结构表示实体关系","用图结构表示实体关系","用文档结构表示实体关系"],"answer":"A","explain":"关系模型以二维表表示实体以及实体之间的联系。","category":"isad"},{"no":32,"text":"关于 Hibernate 框架，正确的是？","options":["Java 语言下解决对象关系映射（ORM）的开源框架","只能用于 NoSQL 数据库","不支持 XML 文件配置映射关系","不支持持久化操作"],"answer":"A","explain":"Hibernate 是 Java 生态中解决对象关系映射的开源框架。","category":"isad"},{"no":33,"text":"关于测试和调试，正确的是？","options":["测试是发现缺陷，调试是定位并排除缺陷","测试和调试都只能由程序员完成","调试主要由测试工程师完成","测试是定位缺陷，调试是发现缺陷"],"answer":"A","explain":"测试的目的是发现缺陷，调试是定位并排除缺陷。","category":"isad"},{"no":34,"text":"自动化测试的主要效益不包括？","options":["测试具有一致性和可重复性","节约人力，提高测试效率","让产品更快交付","增加人工测试的复杂度"],"answer":"D","explain":"自动化测试提升一致性与效率，不会增加人工测试复杂度。","category":"isad"},{"no":35,"text":"信息系统运维从服务视角出发，其核心依据是供方与需方之间达成的？","options":["服务水平协议（SLA）","软件许可协议（EULA）","数据安全责任书","系统验收备忘录"],"answer":"A","explain":"SLA（服务水平协议）是运维服务的依据与边界。","category":"isad"},{"no":36,"text":"属于大数据技术数据存储层的是？","options":["HDFS","Kafka","Storm","Logstash"],"answer":"A","explain":"HDFS 是分布式文件系统，属于大数据存储层。","category":"isad"},{"no":37,"text":"信息系统生命周期的正确阶段顺序是？","options":["规划→需求→设计→实施→维护","设计→规划→需求→实施→维护","需求→实施→设计→规划→维护","维护→规划→需求→设计→实施"],"answer":"A","explain":"生命周期顺序为规划→需求→设计→实施→维护。","category":"isad"},{"no":38,"text":"战略规划方法中，\"关键成功因素法\"对应的英文缩写是？","options":["SST","BSP","CSF","MIS"],"answer":"C","explain":"关键成功因素法的英文缩写是 CSF。","category":"isad"},{"no":39,"text":"可行性分析的\"核心四维\"通常不包括？","options":["技术可行性","经济可行性","操作可行性","文化可行性"],"answer":"D","explain":"常见可行性四维是技术、经济、操作与法律/隐私，不含文化可行性。","category":"isad"},{"no":40,"text":"新旧系统并行运行以降低风险的系统转换策略是？","options":["直接切换","并行转换","试点转换","分段转换"],"answer":"B","explain":"并行转换让新旧系统同时运行，风险最低但成本较高。","category":"isad"},{"no":41,"text":"项目范围无控制地扩大称为？","options":["范围蔓延（Scope Creep）","范围基准","里程碑","关键路径"],"answer":"A","explain":"范围无控制扩大即范围蔓延（Scope Creep）。","category":"isad"},{"no":42,"text":"不属于常用需求获取方法的是？","options":["访谈与问卷","观察与文档分析","直接凭空猜测","原型与对话式探索"],"answer":"C","explain":"需求获取依赖访谈、观察、文档与原型，凭空猜测不是方法。","category":"isad"},{"no":43,"text":"功能需求主要回答的问题是？","options":["系统必须做什么","系统做得有多好","系统用什么语言写","系统卖多少钱"],"answer":"A","explain":"功能需求回答“系统必须做什么”。","category":"isad"},{"no":44,"text":"用户故事“作为学生，我想查询课程大纲，以便提前预习”中，“作为学生”部分是？","options":["角色","目标","价值","系统"],"answer":"A","explain":"用户故事“作为…”指明角色，中间是目标，“以便…”是价值。","category":"isad"},{"no":45,"text":"下列工具中，属于结构化需求分析而非面向对象方法的是？","options":["数据流图 DFD","用例图","UML 类图","状态图"],"answer":"A","explain":"DFD 是结构化分析的核心工具，用例图与 UML 图属于面向对象方法。","category":"isad"},{"no":46,"text":"需求规格说明书 SRS 常用的标准模板是？","options":["IEEE 830","ISO 9001","HTTP 1.1","SQL 92"],"answer":"A","explain":"IEEE 830 是经典的软件需求规格说明标准模板。","category":"isad"},{"no":47,"text":"用例（Use Case）的要素通常不包括？","options":["参与者","目标与主成功场景","扩展（异常分支）","代码实现细节"],"answer":"D","explain":"用例描述系统与参与者的交互，不记载代码级实现细节。","category":"isad"},{"no":48,"text":"“模块内紧密相关、模块间依赖尽量少”描述的是？","options":["高内聚低耦合","高耦合低内聚","紧耦合","单体架构"],"answer":"A","explain":"这是高内聚低耦合的定义，是模块独立性的设计准则。","category":"isad"},{"no":49,"text":"结构化设计中，耦合越低、内聚越高意味着？","options":["模块独立性越好","运行速度越快","界面越漂亮","代码行数越多"],"answer":"A","explain":"耦合与内聚共同衡量模块独立性，与运行速度、行数无直接关系。","category":"isad"},{"no":50,"text":"软件架构风格中，B/S 指的是？","options":["浏览器/服务器","后端/前端","业务/系统","备份/存储"],"answer":"A","explain":"B/S 即 Browser/Server，客户端通过浏览器访问服务器。","category":"isad"},{"no":51,"text":"IPO 图主要描述的是？","options":["模块的输入—处理—输出逻辑","公司组织架构","网络拓扑","用户画像"],"answer":"A","explain":"IPO 即 Input-Process-Output，描述模块的数据变换逻辑。","category":"isad"},{"no":52,"text":"面向对象设计的 SOLID 原则不包含？","options":["单一职责","开闭原则","依赖倒置","数据库第三范式"],"answer":"D","explain":"第三范式属于关系数据设计，不是 SOLID 原则。","category":"isad"},{"no":53,"text":"瀑布式开发方法属于哪一类？","options":["结构化（生命周期法）","敏捷","DevOps","低代码"],"answer":"A","explain":"瀑布模型按阶段顺序推进，是结构化生命周期法的典型代表。","category":"isad"},{"no":54,"text":"敏捷 / Scrum 强调？","options":["迭代增量、用户故事、看板","一次性交付全部","无版本控制","拒绝沟通"],"answer":"A","explain":"敏捷以短周期迭代、用户故事与可视化看板为核心实践。","category":"isad"},{"no":55,"text":"架构模式 MVC 主要强调？","options":["关注点分离（视图/控制器/模型）","把所有代码写一起","只用数据库","取消界面"],"answer":"A","explain":"MVC 通过模型、视图、控制器分工实现关注点分离。","category":"isad"},{"no":56,"text":"原型法中，“抛弃型原型”主要用于？","options":["验证需求","作为最终系统","替代测试","压缩代码"],"answer":"A","explain":"抛弃型原型只为澄清与验证需求，验证后即丢弃。","category":"isad"},{"no":57,"text":"低代码的理论基础 MDD 是指？","options":["模型驱动开发","手动部署","内存数据库","多端分发"],"answer":"A","explain":"MDD 即 Model-Driven Development，把模型作为开发核心资产。","category":"isad"},{"no":58,"text":"项目需要复杂图形界面与多步骤业务流程时，应优先选？","options":["智能体","低代码应用","纯大模型对话","知识库"],"answer":"B","explain":"低代码应用具备独立 UI 与流程编排能力，更适合复杂界面与业务步骤。","category":"isad"},{"no":59,"text":"下列通常不属于软件测试级别的是？","options":["单元测试","集成测试","验收测试","界面美化测试"],"answer":"D","explain":"通常的测试级别是单元、集成、系统与验收测试。","category":"isad"},{"no":60,"text":"黑盒测试常用技术是？","options":["等价类划分与边界值分析","语句覆盖","分支覆盖","代码审查"],"answer":"A","explain":"等价类与边界值是不看代码的黑盒设计技术，覆盖与审查属于白盒或静态检查。","category":"isad"},{"no":61,"text":"PMBOK 十大知识领域不包括？","options":["范围管理","进度管理","质量管理","烹饪管理"],"answer":"D","explain":"PMBOK 含范围、进度、质量等领域，不包括烹饪管理。","category":"isad"},{"no":62,"text":"V 模型的核心思想是？","options":["每个开发阶段对应一级测试，测试左移","只写代码不测试","测试放在最后","取消设计"],"answer":"A","explain":"V 模型强调开发阶段与测试阶段对应，测试设计提前。","category":"isad"},{"no":63,"text":"综合项目（Capstone）的定位是？","options":["需求→设计→实现→测试的全流程闭环","只写一份文档","仅做演示 PPT","无需测试"],"answer":"A","explain":"综合项目要求走完生命周期闭环并交付可运行成果。","category":"isad"},{"no":64,"text":"按层级与目标分类，下列系统中决策支持能力最强的是？","options":["事务处理系统 TPS","管理信息系统 MIS","决策支持系统 DSS","三者相同"],"answer":"C","explain":"TPS 面向日常事务，MIS 面向管理控制，DSS 专门支撑半结构化决策。","category":"isad"},{"no":65,"text":"在“输入—处理—输出”一般模型中，反馈的主要作用是？","options":["增加冗余输出","将输出回送为输入，用于自我修正与控制","替代输入环节","删除历史数据"],"answer":"B","explain":"反馈把输出回送输入端，形成闭环以修正与控制。","category":"isad"},{"no":66,"text":"数据字典对数据流程图中的“处理过程”应如何处理？","options":["给出详细补充描述","直接忽略","合并到外部实体","作为数据存储"],"answer":"A","explain":"数据字典的作用正是对 DFD 四类成分作详细定义。","category":"isad"},{"no":67,"text":"系统运行中因外部环境变化而进行的修改属于？","options":["纠错性维护","适应性维护","完善性维护","预防性维护"],"answer":"B","explain":"适应性维护是为适应环境变化而做的修改。","category":"isad"},{"no":68,"text":"信息系统审计的主要目标是？","options":["评价系统的安全性与合规性","编写业务代码","设计用户界面","采购硬件"],"answer":"A","explain":"审计关注系统是否安全、合规、可控并可追溯。","category":"isad"},{"no":69,"text":"信息系统监理“三控两管一协调”中的“三控”指？","options":["质量、进度、投资控制","人员、设备、场地控制","需求、设计、测试控制","风险、成本、合同控制"],"answer":"A","explain":"三控即质量控制、进度控制与投资控制。","category":"isad"},{"no":70,"text":"诺兰阶段模型中，信息系统发展走向成熟的标志是？","options":["数据管理成为核心","停止投资","取消 IT 部门","仅保留单机应用"],"answer":"A","explain":"诺兰模型认为成熟阶段以数据资源统一管理为特征。","category":"isad"},{"no":71,"text":"对\"智能体\"最恰当的描述是？","options":["只能按固定脚本执行的程序","以大语言模型为认知核心，能感知、决策并采取行动的软件系统","不需要任何数据的程序","等同于传统数据库"],"answer":"B","explain":"智能体以大模型为认知核心，能感知环境、决策并采取行动。","category":"agent"},{"no":72,"text":"智能体的\"记忆\"能力最接近信息系统中的哪类职能？","options":["数据采集","信息处理","数据存储与知识管理","结果输出"],"answer":"C","explain":"记忆能力对应信息系统中的存储与知识管理职能。","category":"agent"},{"no":73,"text":"智能体\"感知—决策—行动\"循环与瀑布式开发的根本区别是？","options":["无需需求分析","它是带反馈的自适应闭环，可据环境变化调整","瀑布式也能自动修正计划","二者没有区别"],"answer":"B","explain":"智能体是带反馈的自适应闭环，瀑布是线性计划驱动。","category":"agent"},{"no":74,"text":"\"提示词即策略（prompt as policy）\"意指？","options":["提示词决定大模型的行为策略","提示词是登录密码","策略与提示词无关","提示词仅用于排版"],"answer":"A","explain":"提示词决定大模型的行为策略，故称提示词即策略。","category":"agent"},{"no":75,"text":"学界刻画智能体行为属性的\"四要素\"通常不包括？","options":["自主性","反应性","社会性","盈利性"],"answer":"D","explain":"智能体行为四要素为自主性、反应性、社会性与主动性，不含盈利性。","category":"agent"},{"no":76,"text":"本课程统一选用扣子（Coze）作为实践平台，主要原因是？","options":["需要大量编程基础","零代码友好、知识库能力强、国内合规可落地","仅支持英文","没有发布渠道"],"answer":"B","explain":"Coze 零代码友好、知识库能力强且国内合规易落地。","category":"agent"},{"no":77,"text":"智能体项目立项时，数据合规问题主要属于哪类可行性？","options":["技术可行性","经济可行性","法律可行性","操作可行性"],"answer":"C","explain":"数据合规涉及法律与隐私，归入法律可行性。","category":"agent"},{"no":78,"text":"最小可行智能体（MVP）的核心目的是？","options":["一次性做全所有功能","先验证核心假设，再逐步扩展","省去测试环节","直接上线收费"],"answer":"B","explain":"MVP 先验证核心假设，再逐步扩展功能。","category":"agent"},{"no":79,"text":"调用大模型或插件时，通常消耗的是？","options":["电竞积分","平台积分（调用额度）","人民币现金直接扣除","不消耗任何资源"],"answer":"B","explain":"大模型与插件调用通常消耗平台积分或调用额度。","category":"agent"},{"no":80,"text":"智能体项目立项书通常应明确\"做什么\"与？","options":["\"不做什么\"（范围边界）","用户生日","公司股价","天气情况"],"answer":"A","explain":"立项书要同时明确“做什么”与“不做什么”。","category":"agent"},{"no":81,"text":"在 Coze 中，智能体的系统提示词最适合比作？","options":["一份可运行的需求规格说明书","数据库备份","服务器 IP","用户密码"],"answer":"A","explain":"系统提示词把需求固化为可执行的规格，故可比作可运行的 SRS。","category":"agent"},{"no":82,"text":"下列更适合做成固定\"工作流\"而非\"智能体\"的是？","options":["费用报销审批（<500 元由部门经理批准）","规划一次厦门之旅","撰写调研报告","开放闲聊助手"],"answer":"A","explain":"报销审批步骤明确、结果可控，适合固定工作流。","category":"agent"},{"no":83,"text":"对话式需求获取的本质是？","options":["自然语言提示即一种轻量级需求获取方式","完全不需要分析","只问用户要什么颜色","直接写代码"],"answer":"A","explain":"对话式需求获取以自然语言提示作为轻量需求表达方式。","category":"agent"},{"no":84,"text":"知识库《AI 辅助下的需求探索》提示词的主要用途是？","options":["把一句话需求补全为完整需求文档","生成图片","训练大模型","部署服务器"],"answer":"A","explain":"该知识库提示词用于把一句话需求补全为完整需求清单。","category":"agent"},{"no":85,"text":"希望智能体\"自动获取实时天气\"，应优先使用哪类组件？","options":["卡片","插件（天气 API）","变量","记忆库"],"answer":"B","explain":"实时天气需调用外部 API，应优先使用插件。","category":"agent"},{"no":86,"text":"关于工作流与对话流，正确的是？","options":["工作流适合步骤明确、结果可控；对话流能维持上下文，适合长时间连续交互","对话流不支持读取历史对话","工作流不支持插件节点","两者完全相同"],"answer":"A","explain":"工作流适合确定步骤，对话流依靠上下文维持连续交互。","category":"agent"},{"no":87,"text":"Coze 中\"人设与回复逻辑\"面板相当于智能体的？","options":["数据库备份","大脑 / 需求规格（定义角色与规则）","服务器 IP","用户密码"],"answer":"B","explain":"人设与回复逻辑定义智能体角色与规则，相当于其大脑。","category":"agent"},{"no":88,"text":"防御性设计强调为工作流增加？","options":["更多动画","异常 / 兜底分支（如选择器\"否则\"）","广告弹窗","隐藏按钮"],"answer":"B","explain":"防御性设计为工作流增加异常与兜底分支，应对失败路径。","category":"agent"},{"no":89,"text":"RAG 的正确流程顺序是？","options":["生成→检索→增强","检索→增强→生成","增强→生成→检索","生成→增强→检索"],"answer":"B","explain":"RAG 流程是先检索，再增强上下文，最后生成答案。","category":"agent"},{"no":90,"text":"\"校园专业代码查询\"助手的专业表存于 Excel，应选用哪类知识库？","options":["文本类型","表格类型","图片类型","任意均可"],"answer":"B","explain":"Excel 专业表是结构化数据，应选表格类型知识库。","category":"agent"},{"no":91,"text":"关于知识库召回与排序，正确的是？","options":["召回负责查全，排序负责查准","召回负责查准","排序负责查全","二者无关"],"answer":"A","explain":"召回扩大候选集以求查全，排序重排以求查准。","category":"agent"},{"no":92,"text":"从\"提示工程\"升级到\"上下文工程\"，关键是？","options":["系统化组织进入模型的全部上下文（指令 / 知识 / 工具 / 记忆 / 历史）","只写更长的提示词","关闭记忆","删除知识库"],"answer":"A","explain":"上下文工程系统组织指令、知识、工具、记忆与历史等全部上下文。","category":"agent"},{"no":93,"text":"希望智能体\"记住每位用户的昵称与学习进度\"并沉淀长期偏好画像，应优先使用？","options":["变量","官方插件","图片知识库","记忆库"],"answer":"D","explain":"昵称与进度可用变量，长期偏好画像应沉淀到记忆库。","category":"agent"},{"no":94,"text":"关于知识组织与多模态，下列说法错误的是？","options":["叙词表包含\"用 / 代 / 属 / 分 / 参\"规范关系","本体（Ontology）常用 OWL 等形式化语言描述","知识图谱本质上是实体—关系网络，支持推理与链接","多模态智能体只能处理图像，不能同时处理文本与音频"],"answer":"D","explain":"多模态智能体可联合处理文本、图像、音频等多种模态，D 说法错误。","category":"agent"},{"no":95,"text":"BPMN 是指？","options":["业务流程建模与标注（统一流程图形语言）","一种数据库","前端框架","操作系统"],"answer":"A","explain":"BPMN 是业务流程建模的标准图形语言。","category":"agent"},{"no":96,"text":"多智能体系统（MAS）中，一个 Agent 通常刻画为？","options":["角色 + 目标 + 结构","仅一个函数","一张图片","一个数据库表"],"answer":"A","explain":"Agent 建模通常从角色、目标与结构三方面刻画。","category":"agent"},{"no":97,"text":"任务相互独立、需大规模并行生成 100 张图，应选？","options":["循环节点","批处理节点","变量聚合节点","选择器节点"],"answer":"B","explain":"批处理节点适合彼此独立、可并行的批量任务。","category":"agent"},{"no":98,"text":"Coze AI 编程的核心闭环是？","options":["编写→编译→运行","描述→预览→对话修正","设计→编码→测试","需求→采购→上线"],"answer":"B","explain":"AI 编程以自然语言描述为起点，经预览与对话不断修正。","category":"agent"},{"no":99,"text":"智能体发布后修改提示词，必须重新发布才能生效吗？","options":["否，知识库/提示词支持热更新","是，必须重新发布","无法修改","只能等下一年"],"answer":"A","explain":"Coze 中提示词与知识库支持热更新，修改即时生效。","category":"agent"},{"no":100,"text":"关于智能体安全护栏，合理的建议是？","options":["权限最小化 + 高风险决策保留人工兜底","授予无限权限","全权委托 AI 决策","关闭所有日志"],"answer":"A","explain":"最小权限与人工兜底是可落地的安全治理基线。","category":"agent"}];
+const state={};
+function answer(no,ch){
+  if(state[no])return;
+  const q=DATA[no-1], correct=q.answer===ch;
+  state[no]={ch,correct};
+  const card=document.getElementById('q'+no);
+  card.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=true;
+    const L=b.dataset.ch;
+    if(L===q.answer)b.classList.add('correct');
+    else if(L===ch)b.classList.add('wrong');
+  });
+  const box=document.getElementById('r'+no);
+  box.hidden=false;
+  box.className='result'+(correct?'':' bad');
+  box.innerHTML='<b>'+(correct?'回答正确':'回答错误')+'</b>　正确答案：<b>'+q.answer+'</b><br><b>解析：</b>'+esc(q.explain);
+  card.querySelector('.redo').hidden=false;
+  update();
+}
+function redo(no){
+  delete state[no];
+  const card=document.getElementById('q'+no);
+  card.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
+  const box=document.getElementById('r'+no);box.hidden=true;box.innerHTML='';
+  card.querySelector('.redo').hidden=true;
+  update();
+}
+function resetAll(){Object.keys(state).forEach(redo);}
+function update(){
+  const vals=Object.values(state), done=vals.length, right=vals.filter(v=>v.correct).length;
+  document.getElementById('done').textContent=done;
+  document.getElementById('right').textContent=right;
+  document.getElementById('rate').textContent=done?Math.round(right/done*100)+'%':'—';
+  document.getElementById('prog').style.width=(done/DATA.length*100)+'%';
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+</script>
+</body>
+</html>
